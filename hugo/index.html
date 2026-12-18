@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Скейт · Позвоните Кузе</title>
+<link rel="icon" href="art/phone.svg">
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap top">
+<a class="brand" href="#play" aria-label="Позвоните Кузе"><img src="art/phone.svg" width="90" height="84" alt=""><span>Позвоните<b>Кузе!</b></span></a>
+<a href="#catalog"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2-2h.2"/></svg>Игры</a>
+<a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9l-1-4 18-3 1 4ZM7 5l3 3m3-4 3 3M10 13l4 2-4 2z"/></svg>Анимации</a>
+<button id="openMix" popovertarget="mixer" title="Микшер (M)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/><g fill="#11121b"><circle cx="6" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="8" cy="15" r="2"/></g></svg>Микшер</button><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="muted" d="m16 9 6 6m0-6-6 6"/></svg><span>Звук включён</span></button></div></header>
+<section id="mixer" popover aria-label="Микшер">
+<div class="mix-head"><strong>Микшер</strong><button popovertarget="mixer" popovertargetaction="hide" aria-label="Закрыть микшер">×</button></div>
+<div id="levels"></div>
+<div class="mix-foot"><button id="resetMix">Сбросить</button><span>Настройки сохраняются</span></div>
+</section>
+<main class="wrap">
+<div id="play">
+<div class="tv">
+<div class="bezel">
+<section id="screen">
+<canvas id="game" width="320" height="240" aria-label="Игровой экран"></canvas>
+<div id="overlay"><strong id="message">Загрузка…</strong><button id="resume" hidden>Продолжить</button></div>
+<div id="player" hidden><button id="toggle">Пауза</button><input id="seek" type="range" min="0" value="0" aria-label="Кадр"><span id="time"></span><button id="back">Закрыть</button></div>
+</section>
+</div>
+<div class="console"><i></i><div class="speaker"></div><div class="keys"><kbd>←</kbd><kbd>→</kbd> Манёвр <kbd>Пробел</kbd> Пауза <button id="full" title="На весь экран" aria-label="На весь экран">⛶</button></div>
+</div></div>
+<aside>
+<small>HUGO GOLD &nbsp; / &nbsp; 1998</small>
+<h1>Скейт</h1>
+<p>Объезжай камни, хватай мешки с золотом и держись левее бобра.</p>
+<fieldset id="settings"><legend>Режим игры</legend>
+<div class="tabs"><button id="tv" aria-pressed="true">ТВ</button><button id="arcade" aria-pressed="false">Аркада</button></div>
+<div class="row"><label for="seed">Seed</label><span id="variant"></span></div>
+<div class="seed"><input id="seed" required type="number" min="0" max="4294967295" value="0"><button id="another" title="Выбрать другую расстановку" aria-label="Другая расстановка">↻</button></div></fieldset>
+<label class="arrows"><input type="checkbox" id="arrows" checked> Стрелки управления</label>
+<label id="finalChoice">После победы <select id="final"><option value="random">Случайный финал</option><option value="">Без финала</option></select></label>
+<button class="primary" id="start" disabled>Играть</button>
+</aside>
+</div>
+<section id="catalog" class="shelf">
+<div class="shelf-head"><h2>Игры</h2>
+<nav id="editions" aria-label="Сборники"></nav>
+<div class="paging"><button id="prev" aria-label="Предыдущие игры">‹</button><button id="next" aria-label="Следующие игры">›</button></div></div>
+<nav id="library" aria-label="Выбор игры"></nav>
+</section>
+<section id="gallery" class="shelf"><h2>Анимации <span>04</span></h2><div id="cards"></div></section>
+</main>
+<script type="module" src="game.js"></script>
+</html>

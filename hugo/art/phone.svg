@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 98">
+<defs><linearGradient id="red" x2=".3" y2="1"><stop stop-color="#ffac58"/><stop offset=".34" stop-color="#ff4e32"/><stop offset=".84" stop-color="#e01e22"/><stop offset="1" stop-color="#9c1e30"/></linearGradient></defs>
+<g transform="rotate(-14 56 52)" stroke="#170e2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M23 36Q5 43 16 51T13 61Q5 69 21 75" fill="none"/>
+<path d="M35 30H77L80 46Q99 63 96 81Q64 93 18 81Q14 62 33 46Z" fill="url(#red)"/>
+<path d="M21 72Q55 81 92 72" fill="none" stroke="#9c1927" stroke-width="3"/>
+<ellipse cx="56" cy="56" rx="22" ry="16" fill="#ffdf92"/>
+<ellipse cx="56" cy="56" rx="9" ry="6" fill="#fa4235" stroke-width="2"/>
+<ellipse cx="56" cy="56" rx="15" ry="11" fill="none" stroke-dasharray=".4 7.8"/>
+<path d="M12 35Q9 6 56 7Q99 6 100 34Q100 41 81 39Q74 39 74 28Q56 21 38 28Q38 40 31 40Q9 42 12 35Z" fill="url(#red)"/>
+<path d="M22 24Q28 13 52 14M25 64l5-7" fill="none" stroke="#ffd696" stroke-width="5"/>
+</g>
+<path d="M9 31L3 19L14 25L12 9L24 24M87 9L92 1L93 11L106 7L98 18" fill="#ffdc45" stroke="#211937" stroke-width="2" stroke-linejoin="round"/></svg>

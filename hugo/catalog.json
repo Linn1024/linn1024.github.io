@@ -1,0 +1,5116 @@
+{
+ "train": {
+  "graphics/bg_tracks": [
+   "traindata/gfx/trackcb.til",
+   56,
+   false
+  ],
+  "graphics/bg_hugohitbuffer": [
+   "traindata/gfx/brase.til",
+   110,
+   false
+  ],
+  "graphics/hugo_tellonelife": [
+   "traindata/gfx/htalest.cgf",
+   14,
+   false
+  ],
+  "graphics/change_track_left_from_right": [
+   "traindata/gfx/skiftrm.cgf",
+   195,
+   false
+  ],
+  "graphics/change_track_right_from_middle": [
+   "traindata/gfx/skiftmr.cgf",
+   196,
+   false
+  ],
+  "graphics/change_track_right_from_left": [
+   "traindata/gfx/skiftlm.cgf",
+   196,
+   false
+  ],
+  "graphics/change_track_left_from_middle": [
+   "traindata/gfx/skiftml.cgf",
+   195,
+   false
+  ],
+  "graphics/track_closing_left": [
+   "traindata/gfx/mskinv.cgf",
+   92,
+   false
+  ],
+  "graphics/track_closing_middle": [
+   "traindata/gfx/mskinm.cgf",
+   91,
+   false
+  ],
+  "graphics/track_closing_right": [
+   "traindata/gfx/mskinh.cgf",
+   91,
+   false
+  ],
+  "graphics/buffer_front_left": [
+   "traindata/gfx/stopklv.cgf",
+   85,
+   false
+  ],
+  "graphics/buffer_front_middle": [
+   "traindata/gfx/stopklm.cgf",
+   85,
+   false
+  ],
+  "graphics/buffer_front_right": [
+   "traindata/gfx/stopklh.cgf",
+   85,
+   false
+  ],
+  "graphics/buffer_back_left": [
+   "traindata/gfx/stopklbv.cgf",
+   86,
+   false
+  ],
+  "graphics/buffer_back_middle": [
+   "traindata/gfx/stopklbm.cgf",
+   85,
+   false
+  ],
+  "graphics/buffer_back_right": [
+   "traindata/gfx/stopklbh.cgf",
+   85,
+   false
+  ],
+  "graphics/tm_track_straight_middle": [
+   "traindata/gfx/tsm.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_track_straight_left": [
+   "traindata/gfx/tsl.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_track_straight_right": [
+   "traindata/gfx/tsr.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_track_change_left_front": [
+   "traindata/gfx/tclf.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_track_change_right_front": [
+   "traindata/gfx/tcrf.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_track_change_left_back": [
+   "traindata/gfx/tclb.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_track_change_right_back": [
+   "traindata/gfx/tcrb.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_stop_front_side": [
+   "traindata/gfx/skfs.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_stop_front_middle": [
+   "traindata/gfx/skfm.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_stop_back_side": [
+   "traindata/gfx/skbs.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_stop_back_middle": [
+   "traindata/gfx/skbm.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_grass_left": [
+   "traindata/gfx/tgl.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_grass_middle": [
+   "traindata/gfx/tgm.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_grass_right": [
+   "traindata/gfx/tgr.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_train_left": [
+   "traindata/gfx/trainl.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_train_middle": [
+   "traindata/gfx/trainm.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_train_right": [
+   "traindata/gfx/trainr.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_hugo_left": [
+   "traindata/gfx/harrowl.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_hugo_middle": [
+   "traindata/gfx/harrowm.cgf",
+   1,
+   false
+  ],
+  "graphics/tm_hugo_right": [
+   "traindata/gfx/harrowr.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_live": [
+   "traindata/gfx/hugolive.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_score": [
+   "traindata/gfx/points.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_pile": [
+   "traindata/gfx/hugopile.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_catch": [
+   "traindata/gfx/hssack.cgf",
+   6,
+   false
+  ],
+  "graphics/hugo_turn": [
+   "traindata/gfx/hsturn.cgf",
+   6,
+   false
+  ],
+  "graphics/sack_uppost_left": [
+   "traindata/gfx/stolpoev.cgf",
+   120,
+   false
+  ],
+  "graphics/sack_uppost_right": [
+   "traindata/gfx/stolpoeh.cgf",
+   120,
+   false
+  ],
+  "graphics/sack_botpost_left": [
+   "traindata/gfx/stolpnv.cgf",
+   114,
+   false
+  ],
+  "graphics/sack_botpost_right": [
+   "traindata/gfx/stolpnh.cgf",
+   114,
+   false
+  ],
+  "graphics/sack_left": [
+   "traindata/gfx/sack4v.cgf",
+   120,
+   false
+  ],
+  "graphics/sack_right": [
+   "traindata/gfx/sack4h.cgf",
+   120,
+   false
+  ],
+  "graphics/hugo_cart_left": [
+   "traindata/gfx/vognv.cgf",
+   4,
+   false
+  ],
+  "graphics/hugo_cart_middle": [
+   "traindata/gfx/vognm.cgf",
+   4,
+   false
+  ],
+  "graphics/hugo_cart_right": [
+   "traindata/gfx/vognh.cgf",
+   4,
+   false
+  ],
+  "graphics/hugo_scart_left": [
+   "traindata/gfx/vogn_ipv.cgf",
+   2,
+   false
+  ],
+  "graphics/hugo_scart_middle": [
+   "traindata/gfx/vogn_ipm.cgf",
+   2,
+   false
+  ],
+  "graphics/hugo_scart_right": [
+   "traindata/gfx/vogn_iph.cgf",
+   2,
+   false
+  ],
+  "graphics/hugo_pump": [
+   "traindata/gfx/hspump.cgf",
+   12,
+   false
+  ],
+  "graphics/hugo_hit": [
+   "traindata/gfx/hsramme.cgf",
+   12,
+   false
+  ],
+  "graphics/hugo_hitloco": [
+   "traindata/gfx/hsgisp.cgf",
+   9,
+   false
+  ],
+  "graphics/hugo_smack": [
+   "traindata/gfx/hklask.cgf",
+   6,
+   false
+  ],
+  "graphics/hugo_smack_tail": [
+   "traindata/gfx/hklask2.cgf",
+   4,
+   false
+  ],
+  "graphics/hugo_flyv": [
+   "traindata/gfx/hvarm.cgf",
+   105,
+   false
+  ],
+  "graphics/hugo_bucketsync": [
+   "traindata/gfx/hvarmsc.cgf",
+   58,
+   false
+  ],
+  "graphics/hugo_endtalk": [
+   "traindata/gfx/hugoend.cgf",
+   17,
+   false
+  ],
+  "graphics/hugo_banke1": [
+   "traindata/gfx/hand1.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_banke2": [
+   "traindata/gfx/hand2.cgf",
+   1,
+   false
+  ],
+  "graphics/grass_left": [
+   "traindata/gfx/graesv.cgf",
+   8,
+   false
+  ],
+  "graphics/grass_middle": [
+   "traindata/gfx/graesm.cgf",
+   8,
+   false
+  ],
+  "graphics/grass_right": [
+   "traindata/gfx/graesh.cgf",
+   8,
+   false
+  ],
+  "graphics/in_movevognanim": [
+   "traindata/gfx/hssidea.cgf",
+   29,
+   false
+  ],
+  "graphics/in_vognanim": [
+   "traindata/gfx/hsside.cgf",
+   29,
+   false
+  ],
+  "graphics/in_scroll": [
+   "traindata/gfx/scrllay.cgf",
+   1,
+   false
+  ],
+  "graphics/in_skyer": [
+   "traindata/gfx/skyer1.cgf",
+   1,
+   false
+  ],
+  "graphics/tree1": [
+   "traindata/gfx/traea.cgf",
+   120,
+   false
+  ],
+  "graphics/tree2": [
+   "traindata/gfx/traeb.cgf",
+   108,
+   false
+  ],
+  "graphics/tree3": [
+   "traindata/gfx/traec.cgf",
+   93,
+   false
+  ],
+  "graphics/trainl": [
+   "traindata/gfx/togv.cgf",
+   46,
+   false
+  ],
+  "graphics/trainm": [
+   "traindata/gfx/togm.cgf",
+   41,
+   false
+  ],
+  "graphics/trainr": [
+   "traindata/gfx/togh.cgf",
+   46,
+   false
+  ],
+  "graphics/fence": [
+   "traindata/gfx/laage1.cgf",
+   77,
+   false
+  ],
+  "graphics/playerfont": [
+   "traindata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/playerback": [
+   "traindata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "syncs/sync_intro": [
+   "traindata/syncs/003-01.oos",
+   0,
+   false
+  ],
+  "syncs/sync_crashstart": [
+   "traindata/syncs/003-02.oos",
+   0,
+   false
+  ],
+  "syncs/sync_onelifeleft": [
+   "traindata/syncs/003-03.oos",
+   0,
+   false
+  ],
+  "syncs/sync_buckettalk": [
+   "traindata/syncs/003-05.oos",
+   0,
+   false
+  ],
+  "syncs/sync_lastlife": [
+   "traindata/syncs/003-06.oos",
+   0,
+   false
+  ],
+  "syncs/sync_gameover": [
+   "traindata/syncs/003-07.oos",
+   0,
+   false
+  ],
+  "syncs/sync_endtrack": [
+   "traindata/syncs/003-08.oos",
+   0,
+   false
+  ],
+  "speaks/syncsnd_start": [
+   "traindata/speaks/003-01.wav",
+   2763,
+   false
+  ],
+  "speaks/syncsnd_hitbufffer": [
+   "traindata/speaks/003-02.wav",
+   2740,
+   false
+  ],
+  "speaks/syncsnd_onelife": [
+   "traindata/speaks/003-03.wav",
+   3820,
+   false
+  ],
+  "speaks/syncsnd_hittrain": [
+   "traindata/speaks/003-04.wav",
+   2589,
+   false
+  ],
+  "speaks/syncsnd_buckettalk": [
+   "traindata/speaks/003-05.wav",
+   4342,
+   false
+  ],
+  "speaks/syncsnd_lastlife": [
+   "traindata/speaks/003-06.wav",
+   3019,
+   false
+  ],
+  "speaks/syncsnd_gameover": [
+   "traindata/speaks/003-07.wav",
+   9590,
+   false
+  ],
+  "speaks/syncsnd_reachedend": [
+   "traindata/speaks/003-08.wav",
+   4249,
+   false
+  ],
+  "soundeffects/snd_bonk": [
+   "traindata/sfx/bonk.wav",
+   1125,
+   false
+  ],
+  "soundeffects/snd_bum": [
+   "traindata/sfx/bum.wav",
+   891,
+   false
+  ],
+  "soundeffects/snd_baathorn": [
+   "traindata/sfx/baathorn.wav",
+   271,
+   false
+  ],
+  "soundeffects/snd_flyby": [
+   "traindata/sfx/flyby.wav",
+   3278,
+   false
+  ],
+  "soundeffects/snd_flyby2": [
+   "traindata/sfx/flyby2.wav",
+   3475,
+   false
+  ],
+  "soundeffects/snd_grydelaag": [
+   "traindata/sfx/grydelag.wav",
+   301,
+   false
+  ],
+  "soundeffects/snd_host": [
+   "traindata/sfx/host.wav",
+   300,
+   false
+  ],
+  "soundeffects/snd_haandtag": [
+   "traindata/sfx/haandtag.wav",
+   646,
+   false
+  ],
+  "soundeffects/snd_klik": [
+   "traindata/sfx/klik.wav",
+   274,
+   false
+  ],
+  "soundeffects/snd_monitor": [
+   "traindata/sfx/monitor.wav",
+   175,
+   false
+  ],
+  "soundeffects/snd_ouhv": [
+   "traindata/sfx/ouhv.wav",
+   491,
+   false
+  ],
+  "soundeffects/snd_piiiv": [
+   "traindata/sfx/piiiv.wav",
+   625,
+   false
+  ],
+  "soundeffects/snd_piiiv2": [
+   "traindata/sfx/piiiv.wav",
+   625,
+   false
+  ],
+  "soundeffects/snd_pivedyr": [
+   "traindata/sfx/pivedyr.wav",
+   326,
+   false
+  ],
+  "soundeffects/snd_skrab": [
+   "traindata/sfx/skrab.wav",
+   239,
+   false
+  ],
+  "soundeffects/snd_skramle": [
+   "traindata/sfx/skramle.wav",
+   849,
+   false
+  ],
+  "soundeffects/snd_skrid": [
+   "traindata/sfx/skrid-lp3.wav",
+   668,
+   false
+  ],
+  "soundeffects/snd_syde": [
+   "traindata/sfx/syde.wav",
+   2781,
+   false
+  ],
+  "soundeffects/snd_saek_ond": [
+   "traindata/sfx/saek-ond.wav",
+   3762,
+   false
+  ],
+  "soundeffects/snd_saek_super": [
+   "traindata/sfx/saek-super.wav",
+   1215,
+   false
+  ],
+  "soundeffects/snd_saek": [
+   "traindata/sfx/saek.wav",
+   1338,
+   false
+  ],
+  "soundeffects/snd_tog_loop": [
+   "traindata/sfx/tog-loop.wav",
+   2566,
+   true
+  ],
+  "soundeffects/snd_tude": [
+   "traindata/sfx/tude.wav",
+   1551,
+   false
+  ],
+  "soundeffects/snd_tudeby": [
+   "traindata/sfx/tudeby.wav",
+   5560,
+   false
+  ],
+  "soundeffects/snd_tudehorn": [
+   "traindata/sfx/tudehorn.wav",
+   2244,
+   false
+  ],
+  "soundeffects/snd_uuhva": [
+   "traindata/sfx/uuhva.wav",
+   477,
+   false
+  ],
+  "soundeffects/snd_woodsticks": [
+   "traindata/sfx/woodsticks.wav",
+   1455,
+   false
+  ]
+ },
+ "plane": {
+  "graphics/plane_turn": [
+   "planedata/gfx/ingame/plane.cgf",
+   29,
+   false
+  ],
+  "graphics/plane_propel": [
+   "planedata/gfx/ingame/plane_propel.cgf",
+   3,
+   false
+  ],
+  "graphics/plane_hugo": [
+   "planedata/gfx/ingame/plane_head.cgf",
+   53,
+   false
+  ],
+  "graphics/plane_rudder": [
+   "planedata/gfx/ingame/plane_rudder.cgf",
+   29,
+   false
+  ],
+  "graphics/plane_bomb": [
+   "planedata/gfx/ingame/plane_bomb.cgf",
+   3,
+   false
+  ],
+  "graphics/plane_petro": [
+   "planedata/gfx/ingame/plane_petro.cgf",
+   4,
+   false
+  ],
+  "graphics/plane_explo": [
+   "planedata/gfx/ingame/plane_explo.cgf",
+   3,
+   false
+  ],
+  "graphics/scores": [
+   "planedata/gfx/ingame/score.cgf",
+   10,
+   false
+  ],
+  "graphics/hugo_scorehead": [
+   "planedata/gfx/ingame/hugohead.cgf",
+   1,
+   false
+  ],
+  "graphics/arrows": [
+   "planedata/gfx/ingame/pile.cgf",
+   6,
+   false
+  ],
+  "graphics/cloud": [
+   "planedata/gfx/ingame/ob_cloud.cgf",
+   44,
+   false
+  ],
+  "graphics/sack_normal": [
+   "planedata/gfx/ingame/ob_gold1.cgf",
+   80,
+   false
+  ],
+  "graphics/sack_pickup": [
+   "planedata/gfx/ingame/ob_gold2.cgf",
+   80,
+   false
+  ],
+  "graphics/dynamite": [
+   "planedata/gfx/ingame/ob_bomb.cgf",
+   80,
+   false
+  ],
+  "graphics/thunder1": [
+   "planedata/gfx/ingame/ob_thun1.cgf",
+   80,
+   false
+  ],
+  "graphics/thunder2": [
+   "planedata/gfx/ingame/ob_thun2.cgf",
+   80,
+   false
+  ],
+  "graphics/plane_map": [
+   "planedata/gfx/map/map.cgf",
+   1,
+   false
+  ],
+  "graphics/map_icons": [
+   "planedata/gfx/map/map_stuff.cgf",
+   13,
+   false
+  ],
+  "graphics/intro_hugo": [
+   "planedata/gfx/intro/introhug.cgf",
+   1,
+   false
+  ],
+  "graphics/intro_hugosync": [
+   "planedata/gfx/intro/hintrsync.cgf",
+   12,
+   false
+  ],
+  "graphics/intro_launch": [
+   "planedata/gfx/intro/introlaunch.til",
+   40,
+   false
+  ],
+  "graphics/intro_background": [
+   "planedata/gfx/intro/intrback.cgf",
+   1,
+   false
+  ],
+  "graphics/intro_propel": [
+   "planedata/gfx/intro/introprp.cgf",
+   22,
+   false
+  ],
+  "graphics/outro_background": [
+   "planedata/gfx/outro/kranslot.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_parachute_out": [
+   "planedata/gfx/outro/hugoout.cgf",
+   33,
+   false
+  ],
+  "graphics/hugo_catapult_out": [
+   "planedata/gfx/outro/cataend.til",
+   32,
+   false
+  ],
+  "graphics/hugo_dropground_out": [
+   "planedata/gfx/outro/faldend.til",
+   41,
+   false
+  ],
+  "graphics/hugo_outro_sync": [
+   "planedata/gfx/outro/hugosync.cgf",
+   13,
+   false
+  ],
+  "graphics/plane_hitbomb": [
+   "planedata/gfx/bombcrash/flydyna.cgf",
+   49,
+   false
+  ],
+  "graphics/plane_crashground": [
+   "planedata/gfx/bombcrash/plane_hitground.til",
+   16,
+   false
+  ],
+  "graphics/hugo_talkhitbomb": [
+   "planedata/gfx/bombcrash/hugohitbombtalk.cgf",
+   13,
+   false
+  ],
+  "graphics/hugo_crashed": [
+   "planedata/gfx/bombcrash/hugo_crashed.til",
+   30,
+   false
+  ],
+  "graphics/plane_hitcloud": [
+   "planedata/gfx/cldcrash/flylyn.lzp",
+   43,
+   false
+  ],
+  "graphics/crash_cloud": [
+   "planedata/gfx/cldcrash/crash_cloud.til",
+   45,
+   false
+  ],
+  "graphics/hugo_crashcloud": [
+   "planedata/gfx/cldcrash/hugocrashedcloud.til",
+   25,
+   false
+  ],
+  "graphics/hugo_synccloud": [
+   "planedata/gfx/cldcrash/cldsync.cgf",
+   12,
+   false
+  ],
+  "graphics/gascrash_stop": [
+   "planedata/gfx/gascrash/gascrash1.lzp",
+   84,
+   false
+  ],
+  "graphics/gascrash_crash": [
+   "planedata/gfx/gascrash/gascrash2.lzp",
+   12,
+   false
+  ],
+  "graphics/gascrash_catapult": [
+   "planedata/gfx/gascrash/gascrash3.lzp",
+   30,
+   false
+  ],
+  "graphics/gascrash_smoke": [
+   "planedata/gfx/gascrash/gascrash4.lzp",
+   21,
+   false
+  ],
+  "graphics/gascrash_plane": [
+   "planedata/gfx/gascrash/gascrash5.lzp",
+   15,
+   false
+  ],
+  "graphics/gascrash_scrollout": [
+   "planedata/gfx/gascrash/gasscr1.cgf",
+   1,
+   false
+  ],
+  "graphics/gascrash_scrollin": [
+   "planedata/gfx/gascrash/gasscr2.cgf",
+   1,
+   false
+  ],
+  "graphics/playerfont": [
+   "planedata/gfx/player/font.cgf",
+   126,
+   false
+  ],
+  "graphics/playerback": [
+   "planedata/gfx/player/background.lbm",
+   0,
+   false
+  ],
+  "graphics/hugo_telllives": [
+   "planedata/gfx/hugotalk/hugotale.cgf",
+   15,
+   false
+  ],
+  "graphics/hugo_hand1": [
+   "planedata/gfx/hugotalk/hand1.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_hand2": [
+   "planedata/gfx/hugotalk/hand2.cgf",
+   1,
+   false
+  ],
+  "syncs/sync_introtalk": [
+   "planedata/syncs/004-01.oos",
+   0,
+   false
+  ],
+  "syncs/sync_talkhitcloud": [
+   "planedata/syncs/004-05.oos",
+   0,
+   false
+  ],
+  "syncs/sync_dieonce": [
+   "planedata/syncs/004-06.oos",
+   0,
+   false
+  ],
+  "syncs/sync_talkhitdynamite": [
+   "planedata/syncs/004-07.oos",
+   0,
+   false
+  ],
+  "syncs/sync_lastlife": [
+   "planedata/syncs/004-08.oos",
+   0,
+   false
+  ],
+  "syncs/sync_gameover": [
+   "planedata/syncs/004-09.oos",
+   0,
+   false
+  ],
+  "syncs/sync_levelcomplete": [
+   "planedata/syncs/004-10.oos",
+   0,
+   false
+  ],
+  "speaks/speak_introtalk": [
+   "planedata/speaks/004-01.wav",
+   2842,
+   false
+  ],
+  "speaks/speak_introtakeoff": [
+   "planedata/speaks/004-02.wav",
+   3491,
+   false
+  ],
+  "speaks/speak_fallhitcloud": [
+   "planedata/speaks/004-03.wav",
+   169,
+   false
+  ],
+  "speaks/speak_fallhitchair": [
+   "planedata/speaks/004-04.wav",
+   1071,
+   false
+  ],
+  "speaks/speak_talkhitcloud": [
+   "planedata/speaks/004-05.wav",
+   3548,
+   false
+  ],
+  "speaks/speak_dieonce": [
+   "planedata/speaks/004-06.wav",
+   3441,
+   false
+  ],
+  "speaks/speak_talkhitdynamite": [
+   "planedata/speaks/004-07.wav",
+   5352,
+   false
+  ],
+  "speaks/speak_lastlife": [
+   "planedata/speaks/004-08.wav",
+   2969,
+   false
+  ],
+  "speaks/speak_gameover": [
+   "planedata/speaks/004-09.wav",
+   9479,
+   false
+  ],
+  "speaks/speak_levelcomplete": [
+   "planedata/speaks/004-10.wav",
+   4134,
+   false
+  ],
+  "soundeffects/sfx_alarm": [
+   "planedata/sfx/alarm.wav",
+   540,
+   false
+  ],
+  "soundeffects/sfx_bump": [
+   "planedata/sfx/bump.wav",
+   478,
+   false
+  ],
+  "soundeffects/sfx_hugo_knock": [
+   "planedata/sfx/knock.wav",
+   168,
+   false
+  ],
+  "soundeffects/sfx_fjeder": [
+   "planedata/sfx/fjeder.wav",
+   1112,
+   false
+  ],
+  "soundeffects/sfx_stork": [
+   "planedata/sfx/stork.wav",
+   3179,
+   false
+  ],
+  "soundeffects/sfx_thunder": [
+   "planedata/sfx/thunder.wav",
+   3470,
+   false
+  ],
+  "soundeffects/sfx_bag": [
+   "planedata/sfx/bag-norm.wav",
+   1372,
+   false
+  ],
+  "soundeffects/sfx_knirk": [
+   "planedata/sfx/hengsel.wav",
+   586,
+   true
+  ],
+  "soundeffects/sfx_hexehyl": [
+   "planedata/sfx/hexehyl.wav",
+   964,
+   false
+  ],
+  "soundeffects/sfx_hexehyl2": [
+   "planedata/sfx/hexehyl2.wav",
+   1762,
+   false
+  ],
+  "soundeffects/sfx_wind": [
+   "planedata/sfx/st-vind-lp.wav",
+   3669,
+   true
+  ],
+  "soundeffects/sfx_knage": [
+   "planedata/sfx/st-knage-lp.wav",
+   3111,
+   true
+  ],
+  "soundeffects/sfx_para": [
+   "planedata/sfx/para.wav",
+   2490,
+   false
+  ],
+  "soundeffects/sfx_motor": [
+   "planedata/sfx/st-motor1-lp.wav",
+   4063,
+   true
+  ],
+  "soundeffects/sfx_motor2": [
+   "planedata/sfx/st-motor2-lp.wav",
+   2543,
+   true
+  ],
+  "soundeffects/sfx_scylla": [
+   "planedata/sfx/scylla.wav",
+   3692,
+   false
+  ],
+  "soundeffects/sfx_flyby": [
+   "planedata/sfx/st-flyby.wav",
+   2467,
+   false
+  ],
+  "soundeffects/sfx_flyby2": [
+   "planedata/sfx/st-flyby2.wav",
+   2855,
+   false
+  ],
+  "soundeffects/sfx_kickstart": [
+   "planedata/sfx/kickstart1.wav",
+   1042,
+   false
+  ],
+  "soundeffects/sfx_kickstart2": [
+   "planedata/sfx/kickstart2.wav",
+   1162,
+   false
+  ],
+  "soundeffects/sfx_kickstart3": [
+   "planedata/sfx/kickstart3.wav",
+   730,
+   false
+  ],
+  "soundeffects/sfx_explo": [
+   "planedata/sfx/xplo.wav",
+   1767,
+   false
+  ],
+  "soundeffects/sfx_explo2": [
+   "planedata/sfx/xplo2.wav",
+   2087,
+   false
+  ],
+  "soundeffects/sfx_explo3": [
+   "planedata/sfx/xplo3.wav",
+   1984,
+   false
+  ],
+  "soundeffects/sfx_rumle": [
+   "planedata/sfx/rumle.wav",
+   2942,
+   true
+  ],
+  "soundeffects/sfx_rumle2": [
+   "planedata/sfx/rumle2.wav",
+   5098,
+   true
+  ],
+  "soundeffects/sfx_rumle3": [
+   "planedata/sfx/rumle3.wav",
+   315,
+   true
+  ],
+  "soundeffects/sfx_klik": [
+   "planedata/sfx/klik.wav",
+   303,
+   false
+  ],
+  "soundeffects/sfx_crash": [
+   "planedata/sfx/crash.wav",
+   3309,
+   false
+  ],
+  "soundeffects/sfx_skid": [
+   "planedata/sfx/skid.wav",
+   1802,
+   false
+  ]
+ },
+ "mountain": {
+  "graphics/playerfont": [
+   "mountaindata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/playerback": [
+   "mountaindata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "graphics/background": [
+   "mountaindata/gfx/back.cgf",
+   1,
+   false
+  ],
+  "graphics/forest": [
+   "mountaindata/gfx/forest.cgf",
+   1,
+   false
+  ],
+  "graphics/clouds": [
+   "mountaindata/gfx/clouds.cgf",
+   1,
+   false
+  ],
+  "graphics/china": [
+   "mountaindata/gfx/china.cgf",
+   1,
+   false
+  ],
+  "graphics/shortcutanm1": [
+   "mountaindata/gfx/shortcu1.lzp",
+   30,
+   false
+  ],
+  "graphics/shortcutanm2": [
+   "mountaindata/gfx/shortcu2.lzp",
+   5,
+   false
+  ],
+  "graphics/shortcutanm3": [
+   "mountaindata/gfx/shortcu3.lzp",
+   20,
+   false
+  ],
+  "graphics/shortcutanm4": [
+   "mountaindata/gfx/shortcu4.lzp",
+   50,
+   false
+  ],
+  "graphics/shortcutanm5": [
+   "mountaindata/gfx/shortcu5.lzp",
+   20,
+   false
+  ],
+  "graphics/shortspkanm": [
+   "mountaindata/gfx/shortspk.til",
+   14,
+   false
+  ],
+  "graphics/mountainanm": [
+   "mountaindata/gfx/mount.cgf",
+   10,
+   false
+  ],
+  "graphics/mountainholeanm": [
+   "mountaindata/gfx/mounhole.cgf",
+   50,
+   false
+  ],
+  "graphics/mountainplatanm": [
+   "mountaindata/gfx/mounplat.cgf",
+   60,
+   false
+  ],
+  "graphics/boulderanm": [
+   "mountaindata/gfx/boulder.cgf",
+   40,
+   false
+  ],
+  "graphics/goldanm": [
+   "mountaindata/gfx/gold.cgf",
+   60,
+   false
+  ],
+  "graphics/hugorunanm": [
+   "mountaindata/gfx/hugorun.cgf",
+   8,
+   false
+  ],
+  "graphics/numberanm": [
+   "mountaindata/gfx/numbers.cgf",
+   10,
+   false
+  ],
+  "graphics/timeanm": [
+   "mountaindata/gfx/time.cgf",
+   16,
+   false
+  ],
+  "graphics/lifeanm": [
+   "mountaindata/gfx/lifes.cgf",
+   3,
+   false
+  ],
+  "graphics/hugojumpholeanm": [
+   "mountaindata/gfx/hophul.cgf",
+   5,
+   false
+  ],
+  "graphics/hugojumpoutanm": [
+   "mountaindata/gfx/hopud.cgf",
+   7,
+   false
+  ],
+  "graphics/arrowanm": [
+   "mountaindata/gfx/arrows.cgf",
+   6,
+   false
+  ],
+  "graphics/bouldercrashanm": [
+   "mountaindata/gfx/bcrash.cgf",
+   66,
+   false
+  ],
+  "graphics/fallsideanm": [
+   "mountaindata/gfx/fallside.cgf",
+   8,
+   false
+  ],
+  "graphics/hugotalkanm": [
+   "mountaindata/gfx/hugotalk.cgf",
+   14,
+   false
+  ],
+  "graphics/hugoknockanm": [
+   "mountaindata/gfx/knock.cgf",
+   2,
+   false
+  ],
+  "graphics/rocktalkanm": [
+   "mountaindata/gfx/rocktalk.cgf",
+   12,
+   false
+  ],
+  "graphics/endspkanm": [
+   "mountaindata/gfx/endtalk.til",
+   14,
+   false
+  ],
+  "graphics/fallholeanm": [
+   "mountaindata/gfx/fallhole.til",
+   60,
+   false
+  ],
+  "graphics/hugofallanm": [
+   "mountaindata/gfx/hugofall.til",
+   12,
+   false
+  ],
+  "graphics/hugotreeanm": [
+   "mountaindata/gfx/hugotree.til",
+   19,
+   false
+  ],
+  "graphics/startsceneanm": [
+   "mountaindata/gfx/start.til",
+   14,
+   false
+  ],
+  "graphics/treemouthanm": [
+   "mountaindata/gfx/treemout.cgf",
+   12,
+   false
+  ],
+  "graphics/timeout1anm": [
+   "mountaindata/gfx/timeout1.cgf",
+   15,
+   false
+  ],
+  "graphics/timeout2anm": [
+   "mountaindata/gfx/timeout2.cgf",
+   30,
+   false
+  ],
+  "sound/step1": [
+   "mountaindata/sfx/step1.wav",
+   417,
+   false
+  ],
+  "sound/step2": [
+   "mountaindata/sfx/step2.wav",
+   406,
+   false
+  ],
+  "sound/step3": [
+   "mountaindata/sfx/step3.wav",
+   363,
+   false
+  ],
+  "sound/step4": [
+   "mountaindata/sfx/step4.wav",
+   251,
+   false
+  ],
+  "sound/gold": [
+   "mountaindata/sfx/gold.wav",
+   1379,
+   false
+  ],
+  "sound/shortpjeew": [
+   "mountaindata/sfx/spjeew.wav",
+   1078,
+   false
+  ],
+  "sound/longpjeew": [
+   "mountaindata/sfx/lpjeew.wav",
+   1747,
+   false
+  ],
+  "sound/honk": [
+   "mountaindata/sfx/honk.wav",
+   278,
+   false
+  ],
+  "sound/shortcutarrow": [
+   "mountaindata/sfx/shortcut.wav",
+   660,
+   false
+  ],
+  "sound/ambience1": [
+   "mountaindata/sfx/ambient1.wav",
+   6177,
+   true
+  ],
+  "sound/ambience2": [
+   "mountaindata/sfx/ambient2.wav",
+   3183,
+   false
+  ],
+  "sound/ambience3": [
+   "mountaindata/sfx/ambient3.wav",
+   2494,
+   false
+  ],
+  "sound/jumpplatform": [
+   "mountaindata/sfx/jumpplat.wav",
+   792,
+   false
+  ],
+  "sound/urgh2": [
+   "mountaindata/sfx/urgh2.wav",
+   698,
+   false
+  ],
+  "sound/hittree": [
+   "mountaindata/sfx/hittree.wav",
+   1795,
+   false
+  ],
+  "sound/dingsnd": [
+   "mountaindata/sfx/ding.wav",
+   1052,
+   false
+  ],
+  "sound/firesnd": [
+   "mountaindata/sfx/fire.wav",
+   1266,
+   false
+  ],
+  "sound/gunoutsnd": [
+   "mountaindata/sfx/gunout.wav",
+   1247,
+   false
+  ],
+  "sound/heromusicsnd": [
+   "mountaindata/sfx/heromus.wav",
+   9876,
+   false
+  ],
+  "sound/pullupsnd": [
+   "mountaindata/sfx/pullup.wav",
+   4952,
+   false
+  ],
+  "sound/suck1snd": [
+   "mountaindata/sfx/suck1.wav",
+   904,
+   false
+  ],
+  "sound/suck2snd": [
+   "mountaindata/sfx/suck2.wav",
+   642,
+   false
+  ],
+  "sound/suckhitsnd": [
+   "mountaindata/sfx/suckhit.wav",
+   863,
+   false
+  ],
+  "sound/laughsnd": [
+   "mountaindata/sfx/witch.wav",
+   4050,
+   false
+  ],
+  "sound/holecrashsnd": [
+   "mountaindata/sfx/hcrash.wav",
+   3154,
+   false
+  ],
+  "sound/chinasnd": [
+   "mountaindata/sfx/china.wav",
+   2292,
+   false
+  ],
+  "sound/knocksnd": [
+   "mountaindata/sfx/knock.wav",
+   192,
+   false
+  ],
+  "sound/rumblesnd": [
+   "mountaindata/sfx/rumble.wav",
+   4809,
+   true
+  ],
+  "sound/rockrollsnd": [
+   "mountaindata/sfx/rockroll.wav",
+   2885,
+   false
+  ],
+  "sound/rockhitsnd": [
+   "mountaindata/sfx/hitrock.wav",
+   2932,
+   false
+  ],
+  "sound/littlerock1snd": [
+   "mountaindata/sfx/litrock1.wav",
+   879,
+   false
+  ],
+  "sound/littlerock2snd": [
+   "mountaindata/sfx/litrock2.wav",
+   1071,
+   false
+  ],
+  "sound/urgh1": [
+   "mountaindata/speaks/006-05.wav",
+   398,
+   false
+  ],
+  "sound/fallholespk": [
+   "mountaindata/speaks/006-02.wav",
+   400,
+   false
+  ],
+  "sound/jumpplatformspk": [
+   "mountaindata/speaks/006-09.wav",
+   702,
+   false
+  ],
+  "sound/jumpholespk": [
+   "mountaindata/speaks/006-10.wav",
+   477,
+   false
+  ],
+  "sound/rockspitspk": [
+   "mountaindata/speaks/006-13.wav",
+   400,
+   false
+  ],
+  "sound/endspk": [
+   "mountaindata/speaks/006-16.wav",
+   4121,
+   false
+  ],
+  "sound/rocktalkspk": [
+   "mountaindata/speaks/006-14.wav",
+   3889,
+   false
+  ],
+  "sound/shortcutspk": [
+   "mountaindata/speaks/006-11.wav",
+   2902,
+   false
+  ],
+  "sound/startscenespk": [
+   "mountaindata/speaks/006-01.wav",
+   3437,
+   false
+  ],
+  "sound/treespk": [
+   "mountaindata/speaks/006-07.wav",
+   6351,
+   false
+  ],
+  "sound/fallspk": [
+   "mountaindata/speaks/006-02b.wav",
+   2093,
+   false
+  ],
+  "sound/chinaspk": [
+   "mountaindata/speaks/006-03.wav",
+   4232,
+   false
+  ],
+  "sound/die1spk": [
+   "mountaindata/speaks/006-04.wav",
+   3169,
+   false
+  ],
+  "sound/die2spk": [
+   "mountaindata/speaks/006-08.wav",
+   3053,
+   false
+  ],
+  "sound/die3spk": [
+   "mountaindata/speaks/006-15.wav",
+   9548,
+   false
+  ],
+  "sound/higherlevelspk": [
+   "mountaindata/speaks/006-12.wav",
+   2504,
+   false
+  ],
+  "sync/endsync": [
+   "mountaindata/sync/006-16.oos",
+   0,
+   false
+  ],
+  "sync/rocktalksync": [
+   "mountaindata/sync/006-14.oos",
+   0,
+   false
+  ],
+  "sync/shortcutsync": [
+   "mountaindata/sync/006-11.oos",
+   0,
+   false
+  ],
+  "sync/startscenesync": [
+   "mountaindata/sync/006-01.oos",
+   0,
+   false
+  ],
+  "sync/treesync": [
+   "mountaindata/sync/006-07.oos",
+   0,
+   false
+  ],
+  "sync/die1sync": [
+   "mountaindata/sync/006-04.oos",
+   0,
+   false
+  ],
+  "sync/die2sync": [
+   "mountaindata/sync/006-08.oos",
+   0,
+   false
+  ],
+  "sync/die3sync": [
+   "mountaindata/sync/006-15.oos",
+   0,
+   false
+  ],
+  "sync/higherlevelsync": [
+   "mountaindata/sync/006-12.oos",
+   0,
+   false
+  ]
+ },
+ "lumberjack": {
+  "sound/alarm": [
+   "lumberjackdata/sndfx/alarm!.wav",
+   231,
+   false
+  ],
+  "sound/bump": [
+   "lumberjackdata/sndfx/bump.wav",
+   735,
+   false
+  ],
+  "sound/ondtrae_1": [
+   "lumberjackdata/sndfx/gnide.wav",
+   840,
+   false
+  ],
+  "sound/ondtrae_3": [
+   "lumberjackdata/sndfx/gnide2.wav",
+   1260,
+   false
+  ],
+  "sound/ild": [
+   "lumberjackdata/sndfx/ild-lp.wav",
+   7024,
+   true
+  ],
+  "sound/knase": [
+   "lumberjackdata/sndfx/knase.wav",
+   548,
+   false
+  ],
+  "sound/banke": [
+   "lumberjackdata/sndfx/knock.wav",
+   169,
+   false
+  ],
+  "sound/ko": [
+   "lumberjackdata/sndfx/ko.wav",
+   1462,
+   false
+  ],
+  "sound/plask": [
+   "lumberjackdata/sndfx/plask2.wav",
+   4621,
+   false
+  ],
+  "sound/punch": [
+   "lumberjackdata/sndfx/punch.wav",
+   816,
+   false
+  ],
+  "sound/el": [
+   "lumberjackdata/sndfx/servo-lp.wav",
+   1197,
+   false
+  ],
+  "sound/penge": [
+   "lumberjackdata/sndfx/st-bag-norm.wav",
+   1351,
+   false
+  ],
+  "sound/fugle": [
+   "lumberjackdata/sndfx/st-fugle-lp.wav",
+   5056,
+   true
+  ],
+  "sound/gurgle": [
+   "lumberjackdata/sndfx/st-gurgle.wav",
+   1785,
+   false
+  ],
+  "sound/scylia": [
+   "lumberjackdata/sndfx/st-scylla.wav",
+   3721,
+   false
+  ],
+  "sound/vand": [
+   "lumberjackdata/sndfx/st-sub-lp.wav",
+   5477,
+   true
+  ],
+  "sound/stamme_ruller_2": [
+   "lumberjackdata/sndfx/st-tubular.wav",
+   2327,
+   false
+  ],
+  "sound/vand2": [
+   "lumberjackdata/sndfx/st-vand1.wav",
+   2984,
+   false
+  ],
+  "sound/stor_hugo_vand": [
+   "lumberjackdata/sndfx/st-vand3-lp.wav",
+   1869,
+   true
+  ],
+  "sound/torden": [
+   "lumberjackdata/sndfx/thunder.wav",
+   3529,
+   false
+  ],
+  "sound/lande": [
+   "lumberjackdata/sndfx/wood.wav",
+   1701,
+   false
+  ],
+  "sound/stamme_ruller_1": [
+   "lumberjackdata/sndfx/woodblock.wav",
+   5329,
+   false
+  ],
+  "sound/ondtrae_2": [
+   "lumberjackdata/sndfx/wush.wav",
+   563,
+   false
+  ],
+  "sound/dizzy": [
+   "lumberjackdata/sndfx/dizzy.wav",
+   5914,
+   false
+  ],
+  "speaks/start_snak": [
+   "lumberjackdata/speak/010-01.wav",
+   2996,
+   false
+  ],
+  "speaks/doed_1": [
+   "lumberjackdata/speak/010-02.wav",
+   2972,
+   false
+  ],
+  "speaks/synke": [
+   "lumberjackdata/speak/010-04.wav",
+   414,
+   false
+  ],
+  "speaks/gedde": [
+   "lumberjackdata/speak/010-05.wav",
+   2729,
+   false
+  ],
+  "speaks/doed_2": [
+   "lumberjackdata/speak/010-06.wav",
+   2981,
+   false
+  ],
+  "speaks/svirpe": [
+   "lumberjackdata/speak/010-07.wav",
+   432,
+   false
+  ],
+  "speaks/elg": [
+   "lumberjackdata/speak/010-08.wav",
+   1494,
+   false
+  ],
+  "speaks/doed_3": [
+   "lumberjackdata/speak/010-09.wav",
+   7157,
+   false
+  ],
+  "speaks/stamme_ruller": [
+   "lumberjackdata/speak/010-10.wav",
+   2592,
+   false
+  ],
+  "speaks/slut_snak": [
+   "lumberjackdata/speak/010-11.wav",
+   2977,
+   false
+  ],
+  "syncs/start_snak": [
+   "lumberjackdata/sync/010-01.oos",
+   0,
+   false
+  ],
+  "syncs/doed_1": [
+   "lumberjackdata/sync/010-02.oos",
+   0,
+   false
+  ],
+  "syncs/doed_2": [
+   "lumberjackdata/sync/010-06.oos",
+   0,
+   false
+  ],
+  "syncs/doed_3": [
+   "lumberjackdata/sync/010-09.oos",
+   0,
+   false
+  ],
+  "syncs/slut_snak": [
+   "lumberjackdata/sync/010-11.oos",
+   0,
+   false
+  ],
+  "graphics/vand": [
+   "lumberjackdata/gfx/vand.cgf",
+   24,
+   false
+  ],
+  "graphics/start_billede": [
+   "lumberjackdata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "graphics/font": [
+   "lumberjackdata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/big_mouth_back": [
+   "lumberjackdata/gfx/bighugobackv.lzp",
+   24,
+   false
+  ],
+  "graphics/big_mouth": [
+   "lumberjackdata/gfx/bighugoremap.cgf",
+   16,
+   false
+  ],
+  "graphics/gedde": [
+   "lumberjackdata/gfx/hugofalderi_final.lzp",
+   55,
+   false
+  ],
+  "graphics/stamme_ruller": [
+   "lumberjackdata/gfx/hugoroterer+v.lzp",
+   58,
+   false
+  ],
+  "graphics/scylia": [
+   "lumberjackdata/gfx/scyllaspellfin.lzp",
+   36,
+   false
+  ],
+  "graphics/svup_l": [
+   "lumberjackdata/gfx/svup&elgudtilvv.lzp",
+   87,
+   false
+  ],
+  "graphics/svup_r": [
+   "lumberjackdata/gfx/svup&elgudtilhv.lzp",
+   87,
+   false
+  ],
+  "graphics/eng": [
+   "lumberjackdata/gfx/eng.lzp",
+   24,
+   false
+  ],
+  "graphics/skov": [
+   "lumberjackdata/gfx/skov.lzp",
+   24,
+   false
+  ],
+  "graphics/eng_svirpegren_r": [
+   "lumberjackdata/gfx/engsvupgrenh+.cgf",
+   160,
+   false
+  ],
+  "graphics/eng_svirpegren_l": [
+   "lumberjackdata/gfx/engsvupgrenv+.cgf",
+   160,
+   false
+  ],
+  "graphics/skov_svirpegren_r": [
+   "lumberjackdata/gfx/skovsvupgrenh+.cgf",
+   160,
+   false
+  ],
+  "graphics/skov_svirpegren_l": [
+   "lumberjackdata/gfx/skovsvupgrenv+.cgf",
+   160,
+   false
+  ],
+  "graphics/gren_r": [
+   "lumberjackdata/gfx/grenh2.cgf",
+   160,
+   false
+  ],
+  "graphics/gren_l": [
+   "lumberjackdata/gfx/grenv2.cgf",
+   160,
+   false
+  ],
+  "graphics/penge_l": [
+   "lumberjackdata/gfx/saek2v2.cgf",
+   160,
+   false
+  ],
+  "graphics/penge_r": [
+   "lumberjackdata/gfx/saek2h2.cgf",
+   160,
+   false
+  ],
+  "graphics/pile": [
+   "lumberjackdata/gfx/pile.cgf",
+   4,
+   false
+  ],
+  "graphics/hugo_danse_m": [
+   "lumberjackdata/gfx/dance_m.cgf",
+   6,
+   false
+  ],
+  "graphics/hugo_danse_l": [
+   "lumberjackdata/gfx/stand_v.cgf",
+   3,
+   false
+  ],
+  "graphics/hugo_danse_r": [
+   "lumberjackdata/gfx/stand_h.cgf",
+   3,
+   false
+  ],
+  "graphics/hugo_synker_r": [
+   "lumberjackdata/gfx/faldeh.cgf",
+   4,
+   false
+  ],
+  "graphics/hugo_synker_l": [
+   "lumberjackdata/gfx/faldev.cgf",
+   4,
+   false
+  ],
+  "graphics/hugo_tager_l": [
+   "lumberjackdata/gfx/hghugotagersaekv+.cgf",
+   2,
+   false
+  ],
+  "graphics/hugo_tager_r": [
+   "lumberjackdata/gfx/hghugotagersaekh+.cgf",
+   2,
+   false
+  ],
+  "graphics/hugo_hop_rm": [
+   "lumberjackdata/gfx/hugo_hm.cgf",
+   14,
+   false
+  ],
+  "graphics/hugo_hop_lm": [
+   "lumberjackdata/gfx/hugo_vm.cgf",
+   14,
+   false
+  ],
+  "graphics/hugo_hop_mr": [
+   "lumberjackdata/gfx/hugo_mh.cgf",
+   14,
+   false
+  ],
+  "graphics/hugo_hop_ml": [
+   "lumberjackdata/gfx/hugo_mv.cgf",
+   14,
+   false
+  ],
+  "graphics/hugo_vender": [
+   "lumberjackdata/gfx/hghugovenderrundt.cgf",
+   13,
+   false
+  ],
+  "graphics/stamme_r_m": [
+   "lumberjackdata/gfx/stamr_m.cgf",
+   196,
+   false
+  ],
+  "graphics/stamme_r_r": [
+   "lumberjackdata/gfx/stamr_r.cgf",
+   196,
+   false
+  ],
+  "graphics/stamme_r_l": [
+   "lumberjackdata/gfx/stamr_l.cgf",
+   196,
+   false
+  ],
+  "graphics/stamme_r_m_dy": [
+   "lumberjackdata/gfx/stammer_m_dyk.cgf",
+   8,
+   false
+  ],
+  "graphics/stamme_r_l_dy": [
+   "lumberjackdata/gfx/stammer_l_dyk.cgf",
+   8,
+   false
+  ],
+  "graphics/stamme_r_r_dy": [
+   "lumberjackdata/gfx/stammer_r_dyk.cgf",
+   8,
+   false
+  ],
+  "graphics/stamme_m": [
+   "lumberjackdata/gfx/stam_m.cgf",
+   196,
+   false
+  ],
+  "graphics/stamme_r": [
+   "lumberjackdata/gfx/stam_r.cgf",
+   196,
+   false
+  ],
+  "graphics/stamme_l": [
+   "lumberjackdata/gfx/stam_l.cgf",
+   196,
+   false
+  ],
+  "graphics/stamme_l_dy": [
+   "lumberjackdata/gfx/stamme_l_dyk.cgf",
+   7,
+   false
+  ],
+  "graphics/stamme_r_dy": [
+   "lumberjackdata/gfx/stamme_r_dyk.cgf",
+   7,
+   false
+  ],
+  "graphics/stamme_m_dy": [
+   "lumberjackdata/gfx/stamme_m_dyk.cgf",
+   7,
+   false
+  ],
+  "graphics/hugo_start_snak": [
+   "lumberjackdata/gfx/startmth.cgf",
+   13,
+   false
+  ],
+  "graphics/hugo_slut_snak": [
+   "lumberjackdata/gfx/slutmundframes.cgf",
+   13,
+   false
+  ],
+  "graphics/hugo_fra_mole": [
+   "lumberjackdata/gfx/hghoptilstamme.cgf",
+   16,
+   false
+  ],
+  "graphics/numre": [
+   "lumberjackdata/gfx/numbers.cgf",
+   11,
+   false
+  ],
+  "graphics/eng_ondtrae_r": [
+   "lumberjackdata/gfx/ondttrae_heng-zoomclip.cgf",
+   160,
+   false
+  ],
+  "graphics/eng_ondtrae_l": [
+   "lumberjackdata/gfx/ondttrae_veng-zoomclip.cgf",
+   160,
+   false
+  ],
+  "graphics/skov_ondtrae_r": [
+   "lumberjackdata/gfx/ondttrae_hskov-zoomclip.cgf",
+   160,
+   false
+  ],
+  "graphics/skov_ondtrae_l": [
+   "lumberjackdata/gfx/ondttrae_vskov-zoomclip.cgf",
+   160,
+   false
+  ],
+  "graphics/mole": [
+   "lumberjackdata/gfx/mole.lzp",
+   4,
+   false
+  ],
+  "graphics/eng_skov_overgang": [
+   "lumberjackdata/gfx/eng-skov_overg.lzp",
+   57,
+   false
+  ],
+  "graphics/skov_eng_overgang": [
+   "lumberjackdata/gfx/skov-eng_overg.lzp",
+   50,
+   false
+  ],
+  "graphics/slut_baggrund": [
+   "lumberjackdata/gfx/kulisse.lzp",
+   35,
+   false
+  ]
+ },
+ "scuba": {
+  "graphics/playerfont": [
+   "scubadata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/pile": [
+   "scubadata/gfx/pile.cgf",
+   8,
+   false
+  ],
+  "graphics/waitplayer": [
+   "scubadata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "graphics/player": [
+   "scubadata/gfx/player.cgf",
+   2,
+   false
+  ],
+  "graphics/brospeechanm": [
+   "scubadata/gfx/badbrotale2.lzp",
+   12,
+   false
+  ],
+  "graphics/brojumpanm": [
+   "scubadata/gfx/jump&splash.lzp",
+   25,
+   false
+  ],
+  "graphics/slutsekvensanm": [
+   "scubadata/gfx/slutsekvens.lzp",
+   79,
+   false
+  ],
+  "graphics/slutsekvenstaleanm": [
+   "scubadata/gfx/slutsekvenstale2.lzp",
+   12,
+   false
+  ],
+  "graphics/knockanm": [
+   "scubadata/gfx/knockknock.cgf",
+   2,
+   false
+  ],
+  "graphics/hugodeathtalk": [
+   "scubadata/gfx/dykstortale.cgf",
+   14,
+   false
+  ],
+  "graphics/hugoliv": [
+   "scubadata/gfx/liv.cgf",
+   3,
+   false
+  ],
+  "graphics/hugodrejvenstreanm": [
+   "scubadata/gfx/drejevenstre.cgf",
+   8,
+   false
+  ],
+  "graphics/hugodrejhojreanm": [
+   "scubadata/gfx/drejehojre.cgf",
+   8,
+   false
+  ],
+  "graphics/splitvenstreanm": [
+   "scubadata/gfx/splitvenstre.cgf",
+   88,
+   false
+  ],
+  "graphics/splithojreanm": [
+   "scubadata/gfx/splithojre.cgf",
+   88,
+   false
+  ],
+  "graphics/hugoscore": [
+   "scubadata/gfx/tal.cgf",
+   10,
+   false
+  ],
+  "graphics/airmeteranm": [
+   "scubadata/gfx/airmeter2.cgf",
+   71,
+   false
+  ],
+  "graphics/hugosugluftanm": [
+   "scubadata/gfx/pumpeluft.cgf",
+   8,
+   false
+  ],
+  "graphics/hugovendvenstreanm": [
+   "scubadata/gfx/hugovendv.cgf",
+   8,
+   false
+  ],
+  "graphics/hugovendhojreanm": [
+   "scubadata/gfx/hugovendh.cgf",
+   8,
+   false
+  ],
+  "graphics/hugosvomvenstreanm": [
+   "scubadata/gfx/hugosvomv.cgf",
+   8,
+   false
+  ],
+  "graphics/hugosvomhojreanm": [
+   "scubadata/gfx/hugosvomh.cgf",
+   8,
+   false
+  ],
+  "graphics/baggrundanm": [
+   "scubadata/gfx/baggrund9.lzp",
+   24,
+   false
+  ],
+  "graphics/hugosvommidtanm": [
+   "scubadata/gfx/hugosvomm.cgf",
+   8,
+   false
+  ],
+  "graphics/krabbeanm": [
+   "scubadata/gfx/krabbezoomnycut.cgf",
+   71,
+   false
+  ],
+  "graphics/kistevenstreanm": [
+   "scubadata/gfx/kistev.cgf",
+   72,
+   false
+  ],
+  "graphics/kistehojreanm": [
+   "scubadata/gfx/kisteh.cgf",
+   72,
+   false
+  ],
+  "graphics/blaksprutteanm": [
+   "scubadata/gfx/blaksprutte.cgf",
+   74,
+   false
+  ],
+  "graphics/blaksekvensanm": [
+   "scubadata/gfx/blaeksekv.lzp",
+   40,
+   false
+  ],
+  "graphics/blaksekvenstaleanm": [
+   "scubadata/gfx/blaeksekvtale.lzp",
+   12,
+   false
+  ],
+  "graphics/blakskyanm": [
+   "scubadata/gfx/blaksky5.cgf",
+   6,
+   false
+  ],
+  "graphics/bolgeanm": [
+   "scubadata/gfx/boelge8.cgf",
+   8,
+   false
+  ],
+  "graphics/emptybabyanm": [
+   "scubadata/gfx/emptybaby2.cgf",
+   16,
+   false
+  ],
+  "graphics/fiskanm": [
+   "scubadata/gfx/fiskzoom.cgf",
+   87,
+   false
+  ],
+  "graphics/fiskmundanm": [
+   "scubadata/gfx/fiskmund.cgf",
+   8,
+   false
+  ],
+  "graphics/wfall1anm": [
+   "scubadata/gfx/wfall1.lzp",
+   24,
+   false
+  ],
+  "graphics/wfall2anm": [
+   "scubadata/gfx/wfall2.lzp",
+   15,
+   false
+  ],
+  "graphics/wfall3anm": [
+   "scubadata/gfx/wfall3.lzp",
+   16,
+   false
+  ],
+  "graphics/wfalltalkanm": [
+   "scubadata/gfx/vandmund.lzp",
+   12,
+   false
+  ],
+  "graphics/krabbidanm": [
+   "scubadata/gfx/krabbid.lzp",
+   27,
+   false
+  ],
+  "graphics/bobbleblowanm": [
+   "scubadata/gfx/bobbleblow.lzp",
+   25,
+   false
+  ],
+  "graphics/fiskemaveanm": [
+   "scubadata/gfx/fiskemavetale.lzp",
+   12,
+   false
+  ],
+  "sound/knock": [
+   "scubadata/sndfx/bank.wav",
+   211,
+   false
+  ],
+  "sound/pjask1": [
+   "scubadata/sndfx/pjask1.wav",
+   807,
+   false
+  ],
+  "sound/pjask2": [
+   "scubadata/sndfx/pjask2.wav",
+   1023,
+   false
+  ],
+  "sound/pjask3": [
+   "scubadata/sndfx/pjask3.wav",
+   1297,
+   false
+  ],
+  "sound/pjask4": [
+   "scubadata/sndfx/pjask4.wav",
+   983,
+   false
+  ],
+  "sound/brusen": [
+   "scubadata/sndfx/brusen-st-lp.wav",
+   1538,
+   true
+  ],
+  "sound/blaekskysfx": [
+   "scubadata/sndfx/prut.wav",
+   2413,
+   false
+  ],
+  "sound/krabbebidsfxfjeder": [
+   "scubadata/sndfx/fjeder.wav",
+   840,
+   false
+  ],
+  "sound/krabbebidsfxwurp": [
+   "scubadata/sndfx/flute.wav",
+   600,
+   false
+  ],
+  "sound/bobbleblowsfx": [
+   "scubadata/sndfx/blop.wav",
+   246,
+   false
+  ],
+  "sound/fiskmundsfxbid": [
+   "scubadata/sndfx/smaske.wav",
+   1450,
+   false
+  ],
+  "sound/fiskmundsfxsynk": [
+   "scubadata/sndfx/glup.wav",
+   748,
+   false
+  ],
+  "sound/fiskmavesfxboevs": [
+   "scubadata/sndfx/burp.wav",
+   928,
+   false
+  ],
+  "sound/hugosugluftsfx": [
+   "scubadata/sndfx/lunte.wav",
+   2635,
+   false
+  ],
+  "sound/kistesfx": [
+   "scubadata/sndfx/bag_hmmm-st.wav",
+   2763,
+   false
+  ],
+  "sound/introsfxzoo": [
+   "scubadata/sndfx/zoo-st-lp.wav",
+   2815,
+   true
+  ],
+  "sound/introsfxritz": [
+   "scubadata/sndfx/ritz.wav",
+   440,
+   false
+  ],
+  "sound/introsfxplask": [
+   "scubadata/sndfx/plask.wav",
+   2597,
+   false
+  ],
+  "sound/introsfxfugle": [
+   "scubadata/sndfx/fugle.wav",
+   2426,
+   true
+  ],
+  "sound/hugofalder": [
+   "scubadata/sndfx/hexehyl.wav",
+   1709,
+   false
+  ],
+  "sound/waternoise": [
+   "scubadata/sndfx/noise-st-lp.wav",
+   2798,
+   true
+  ],
+  "sound/moveupordownsfx": [
+   "scubadata/sndfx/sonar-st.wav",
+   1650,
+   true
+  ],
+  "sound/rislensfx": [
+   "scubadata/sndfx/rislen-st-lp.wav",
+   2635,
+   false
+  ],
+  "sound/undervandsfx": [
+   "scubadata/sndfx/undervand2.wav",
+   2395,
+   true
+  ],
+  "sound/sirenesfx": [
+   "scubadata/sndfx/sirene.wav",
+   2174,
+   true
+  ],
+  "sound/hugospytter": [
+   "scubadata/sndfx/bph!.wav",
+   109,
+   false
+  ],
+  "sound/blaeksugsfx": [
+   "scubadata/sndfx/udskyl.wav",
+   2939,
+   false
+  ],
+  "sound/introspeak": [
+   "scubadata/sndfx/008-01.wav",
+   2616,
+   false
+  ],
+  "sound/blaekspruttespeak": [
+   "scubadata/sndfx/008-03.wav",
+   3078,
+   false
+  ],
+  "sound/outtherespeak": [
+   "scubadata/sndfx/008-04.wav",
+   2833,
+   false
+  ],
+  "sound/fiskemavespeak": [
+   "scubadata/sndfx/008-05.wav",
+   3280,
+   false
+  ],
+  "sound/lastchancespeak": [
+   "scubadata/sndfx/008-06.wav",
+   2839,
+   false
+  ],
+  "sound/waterfallspeak": [
+   "scubadata/sndfx/008-07.wav",
+   2243,
+   false
+  ],
+  "sound/kaputspeak": [
+   "scubadata/sndfx/008-08.wav",
+   5936,
+   false
+  ],
+  "sound/endscenespeak": [
+   "scubadata/sndfx/008-09.wav",
+   3226,
+   false
+  ],
+  "sound/noairspeak": [
+   "scubadata/sndfx/008-10.wav",
+   2916,
+   false
+  ],
+  "sound/krabbespeak": [
+   "scubadata/sndfx/008-11.wav",
+   826,
+   false
+  ],
+  "syncs/sync_intro": [
+   "scubadata/sync/008-01.oos",
+   0,
+   false
+  ],
+  "syncs/sync_blaeksprutte": [
+   "scubadata/sync/008-03.oos",
+   0,
+   false
+  ],
+  "syncs/sync_outthere": [
+   "scubadata/sync/008-04.oos",
+   0,
+   false
+  ],
+  "syncs/sync_fiskemave": [
+   "scubadata/sync/008-05.oos",
+   0,
+   false
+  ],
+  "syncs/sync_lastchance": [
+   "scubadata/sync/008-06.oos",
+   0,
+   false
+  ],
+  "syncs/sync_waterfall": [
+   "scubadata/sync/008-07.oos",
+   0,
+   false
+  ],
+  "syncs/sync_kaput": [
+   "scubadata/sync/008-08.oos",
+   0,
+   false
+  ],
+  "syncs/sync_endscene": [
+   "scubadata/sync/008-09.oos",
+   0,
+   false
+  ]
+ },
+ "forest": {
+  "graphics/palette_game": [
+   "forestdata/gfx/palette.iff",
+   0,
+   false
+  ],
+  "graphics/bg_hillsday": [
+   "forestdata/gfx/hillsday.cgf",
+   1,
+   false
+  ],
+  "graphics/bg_hillsnight": [
+   "forestdata/gfx/hillsngt.cgf",
+   1,
+   false
+  ],
+  "graphics/bg_trees": [
+   "forestdata/gfx/paratrees.cgf",
+   1,
+   false
+  ],
+  "graphics/bg_spooky_trees": [
+   "forestdata/gfx/spooky.cgf",
+   1,
+   false
+  ],
+  "graphics/bg_ground": [
+   "forestdata/gfx/paraground.cgf",
+   1,
+   false
+  ],
+  "graphics/grass": [
+   "forestdata/gfx/grass.cgf",
+   1,
+   false
+  ],
+  "graphics/leaves1": [
+   "forestdata/gfx/leaves1.cgf",
+   1,
+   false
+  ],
+  "graphics/leaves2": [
+   "forestdata/gfx/leaves2.cgf",
+   1,
+   false
+  ],
+  "graphics/scoreboard": [
+   "forestdata/gfx/scorebrd.iff",
+   0,
+   false
+  ],
+  "graphics/end_mountain": [
+   "forestdata/gfx/wall.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_flyv": [
+   "forestdata/gfx/hugoflyv.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_side": [
+   "forestdata/gfx/hugoside.cgf",
+   8,
+   false
+  ],
+  "graphics/hugo_crawl": [
+   "forestdata/gfx/kravle.cgf",
+   8,
+   false
+  ],
+  "graphics/hugo_jump": [
+   "forestdata/gfx/hugohop.cgf",
+   3,
+   false
+  ],
+  "graphics/hugo_scared": [
+   "forestdata/gfx/scared.cgf",
+   8,
+   false
+  ],
+  "graphics/hugo_end": [
+   "forestdata/gfx/hugoend.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_intrap": [
+   "forestdata/gfx/caught.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_telllives": [
+   "forestdata/gfx/hugo_hello.cgf",
+   16,
+   false
+  ],
+  "graphics/hugo_hand1": [
+   "forestdata/gfx/hand1.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_hand2": [
+   "forestdata/gfx/hand2.cgf",
+   1,
+   false
+  ],
+  "graphics/tree": [
+   "forestdata/gfx/branch-swing.cgf",
+   8,
+   false
+  ],
+  "graphics/lone_tree": [
+   "forestdata/gfx/lonetree.cgf",
+   1,
+   false
+  ],
+  "graphics/rock": [
+   "forestdata/gfx/stone.cgf",
+   8,
+   false
+  ],
+  "graphics/sack": [
+   "forestdata/gfx/saek.cgf",
+   4,
+   false
+  ],
+  "graphics/trap": [
+   "forestdata/gfx/faelde.cgf",
+   6,
+   false
+  ],
+  "graphics/catapult": [
+   "forestdata/gfx/catapult.cgf",
+   8,
+   false
+  ],
+  "graphics/hit_rock": [
+   "forestdata/gfx/hgrock.til",
+   59,
+   false
+  ],
+  "graphics/hugo_lookrock": [
+   "forestdata/gfx/hugo-rock.til",
+   15,
+   false
+  ],
+  "graphics/hit_rock_sync": [
+   "forestdata/gfx/msyncrck.til",
+   16,
+   false
+  ],
+  "graphics/catapult_fly": [
+   "forestdata/gfx/hgkatfly.til",
+   190,
+   false
+  ],
+  "graphics/catapult_airtalk": [
+   "forestdata/gfx/catapult-speak.til",
+   14,
+   false
+  ],
+  "graphics/catapult_hang": [
+   "forestdata/gfx/hgkathng.til",
+   11,
+   false
+  ],
+  "graphics/catapult_hangspeak": [
+   "forestdata/gfx/hanging_mouth.cgf",
+   12,
+   false
+  ],
+  "graphics/hugohitlog": [
+   "forestdata/gfx/branch-groggy.til",
+   41,
+   false
+  ],
+  "graphics/hugohitlog_talk": [
+   "forestdata/gfx/branch-speak.til",
+   16,
+   false
+  ],
+  "graphics/foot1": [
+   "forestdata/gfx/foot1.cgf",
+   1,
+   false
+  ],
+  "graphics/foot2": [
+   "forestdata/gfx/foot2.cgf",
+   1,
+   false
+  ],
+  "graphics/saks_die1": [
+   "forestdata/gfx/hgsaks.cgf",
+   1,
+   false
+  ],
+  "graphics/saks_die2": [
+   "forestdata/gfx/hgsaks2.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_traptalk": [
+   "forestdata/gfx/traptalk.til",
+   14,
+   false
+  ],
+  "graphics/hugo_traphurt": [
+   "forestdata/gfx/trap-hurts.til",
+   8,
+   false
+  ],
+  "graphics/trap_stars": [
+   "forestdata/gfx/hurts.cgf",
+   4,
+   false
+  ],
+  "graphics/score_numbers": [
+   "forestdata/gfx/scores.cgf",
+   1,
+   false
+  ],
+  "graphics/hugo_lives": [
+   "forestdata/gfx/hugostat.cgf",
+   1,
+   false
+  ],
+  "graphics/sculla_hand1": [
+   "forestdata/gfx/heks1.cgf",
+   1,
+   false
+  ],
+  "graphics/sculla_hand2": [
+   "forestdata/gfx/heks2.cgf",
+   1,
+   false
+  ],
+  "graphics/arrows": [
+   "forestdata/gfx/arrows.cgf",
+   5,
+   false
+  ],
+  "graphics/playerfont": [
+   "forestdata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/playerback": [
+   "forestdata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "soundeffects/sfx_bg_atmosphere": [
+   "forestdata/sfx/atmos-lp.wav",
+   5503,
+   true
+  ],
+  "soundeffects/sfx_bg_atmosphere_evil": [
+   "forestdata/sfx/water-lp.wav",
+   6548,
+   true
+  ],
+  "soundeffects/sfx_trap_ring": [
+   "forestdata/sfx/riiing-lp.wav",
+   1449,
+   false
+  ],
+  "soundeffects/sfx_lightning_warning": [
+   "forestdata/sfx/warning.wav",
+   4077,
+   false
+  ],
+  "soundeffects/sfx_hugo_knock": [
+   "forestdata/sfx/knock.wav",
+   200,
+   false
+  ],
+  "soundeffects/sfx_hugo_hittrap": [
+   "forestdata/sfx/crunch.wav",
+   836,
+   false
+  ],
+  "soundeffects/sfx_lightning": [
+   "forestdata/sfx/lightning.wav",
+   3066,
+   false
+  ],
+  "soundeffects/sfx_hugo_launch": [
+   "forestdata/sfx/skriid.wav",
+   1739,
+   false
+  ],
+  "soundeffects/sfx_sack_normal": [
+   "forestdata/sfx/sack-norm.wav",
+   1366,
+   false
+  ],
+  "soundeffects/sfx_sack_bonus": [
+   "forestdata/sfx/sack.wav",
+   1228,
+   false
+  ],
+  "soundeffects/sfx_tree_swush": [
+   "forestdata/sfx/wush.wav",
+   253,
+   false
+  ],
+  "soundeffects/sfx_hugo_hitlog": [
+   "forestdata/sfx/bell.wav",
+   2475,
+   false
+  ],
+  "soundeffects/sfx_catapult_eject": [
+   "forestdata/sfx/fjeder.wav",
+   1251,
+   false
+  ],
+  "soundeffects/sfx_birds": [
+   "forestdata/sfx/birds-lp.wav",
+   3644,
+   false
+  ],
+  "soundeffects/sfx_hugo_foothurt": [
+   "forestdata/sfx/timpani.wav",
+   1050,
+   false
+  ],
+  "soundeffects/sfx_hugo_hitscreen": [
+   "forestdata/sfx/hit_screen.wav",
+   252,
+   false
+  ],
+  "soundeffects/sfx_hugo_screenklir": [
+   "forestdata/sfx/klirr.wav",
+   1133,
+   false
+  ],
+  "soundeffects/sfx_hugo_crash": [
+   "forestdata/sfx/kineser.wav",
+   1733,
+   false
+  ],
+  "soundeffects/sfx_hugo_hangstart": [
+   "forestdata/sfx/knage-start.wav",
+   377,
+   false
+  ],
+  "soundeffects/sfx_hugo_hang": [
+   "forestdata/sfx/knage-lp.wav",
+   1614,
+   false
+  ],
+  "soundeffects/sfx_hugo_walk0": [
+   "forestdata/sfx/fumle0.wav",
+   1404,
+   false
+  ],
+  "soundeffects/sfx_hugo_walk1": [
+   "forestdata/sfx/fumle1.wav",
+   923,
+   false
+  ],
+  "soundeffects/sfx_hugo_walk2": [
+   "forestdata/sfx/fumle2.wav",
+   924,
+   false
+  ],
+  "soundeffects/sfx_hugo_walk3": [
+   "forestdata/sfx/fumle3.wav",
+   512,
+   false
+  ],
+  "soundeffects/sfx_hugo_walk4": [
+   "forestdata/sfx/fumle4.wav",
+   911,
+   false
+  ],
+  "soundeffects/sfx_rockroll": [
+   "forestdata/sfx/rumle-lp.wav",
+   4911,
+   false
+  ],
+  "syncs/sync_start": [
+   "forestdata/syncs/005-01.oos",
+   0,
+   false
+  ],
+  "syncs/sync_rock": [
+   "forestdata/syncs/005-02.oos",
+   0,
+   false
+  ],
+  "syncs/sync_dieonce": [
+   "forestdata/syncs/005-03.oos",
+   0,
+   false
+  ],
+  "syncs/sync_trap": [
+   "forestdata/syncs/005-04.oos",
+   0,
+   false
+  ],
+  "syncs/sync_lastlife": [
+   "forestdata/syncs/005-05.oos",
+   0,
+   false
+  ],
+  "syncs/sync_catapult_talktop": [
+   "forestdata/syncs/005-08.oos",
+   0,
+   false
+  ],
+  "syncs/sync_catapult_hang": [
+   "forestdata/syncs/005-10.oos",
+   0,
+   false
+  ],
+  "syncs/sync_hitlog": [
+   "forestdata/syncs/005-11.oos",
+   0,
+   false
+  ],
+  "syncs/sync_gameover": [
+   "forestdata/syncs/005-12.oos",
+   0,
+   false
+  ],
+  "syncs/sync_levelcompleted": [
+   "forestdata/syncs/005-13.oos",
+   0,
+   false
+  ],
+  "speaks/speak_start": [
+   "forestdata/speaks/005-01.wav",
+   2763,
+   false
+  ],
+  "speaks/speak_rock": [
+   "forestdata/speaks/005-02.wav",
+   3529,
+   false
+  ],
+  "speaks/speak_dieonce": [
+   "forestdata/speaks/005-03.wav",
+   3866,
+   false
+  ],
+  "speaks/speak_trap": [
+   "forestdata/speaks/005-04.wav",
+   4853,
+   false
+  ],
+  "speaks/speak_lastlife": [
+   "forestdata/speaks/005-05.wav",
+   3019,
+   false
+  ],
+  "speaks/speak_catapult_up": [
+   "forestdata/speaks/005-06.wav",
+   2430,
+   false
+  ],
+  "speaks/speak_catapult_hit": [
+   "forestdata/speaks/005-07.wav",
+   383,
+   false
+  ],
+  "speaks/speak_catapult_talktop": [
+   "forestdata/speaks/005-08.wav",
+   2926,
+   false
+  ],
+  "speaks/speak_catapult_down": [
+   "forestdata/speaks/005-09.wav",
+   4156,
+   false
+  ],
+  "speaks/speak_catapult_hang": [
+   "forestdata/speaks/005-10.wav",
+   3924,
+   false
+  ],
+  "speaks/speak_hitlog": [
+   "forestdata/speaks/005-11.wav",
+   8452,
+   false
+  ],
+  "speaks/speak_gameover": [
+   "forestdata/speaks/005-12.wav",
+   9659,
+   false
+  ],
+  "speaks/speak_levelcompleted": [
+   "forestdata/speaks/005-13.wav",
+   4191,
+   false
+  ]
+ },
+ "icecavern": {
+  "graphics/font": [
+   "icecaverndata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/lysvenstre": [
+   "icecaverndata/gfx/lysvenstre.cgf",
+   11,
+   false
+  ],
+  "graphics/lyshojre": [
+   "icecaverndata/gfx/lyshojre.cgf",
+   11,
+   false
+  ],
+  "graphics/hoph1": [
+   "icecaverndata/gfx/hoph1.cgf",
+   14,
+   false
+  ],
+  "graphics/hoph2": [
+   "icecaverndata/gfx/hoph2_02tw.cgf",
+   13,
+   false
+  ],
+  "graphics/hoph3": [
+   "icecaverndata/gfx/hoph3.cgf",
+   14,
+   false
+  ],
+  "graphics/hopv1": [
+   "icecaverndata/gfx/hopv1.cgf",
+   14,
+   false
+  ],
+  "graphics/hopv2": [
+   "icecaverndata/gfx/hopv2_02tw.cgf",
+   13,
+   false
+  ],
+  "graphics/hopv3": [
+   "icecaverndata/gfx/hopv3.cgf",
+   14,
+   false
+  ],
+  "graphics/vase1": [
+   "icecaverndata/gfx/vase1.cgf",
+   10,
+   false
+  ],
+  "graphics/vase2": [
+   "icecaverndata/gfx/vase2.cgf",
+   10,
+   false
+  ],
+  "graphics/vase3": [
+   "icecaverndata/gfx/vase3.cgf",
+   10,
+   false
+  ],
+  "graphics/pole": [
+   "icecaverndata/gfx/poles.cgf",
+   4,
+   false
+  ],
+  "graphics/hopind21": [
+   "icecaverndata/gfx/hopind21.cgf",
+   11,
+   false
+  ],
+  "graphics/hopind32": [
+   "icecaverndata/gfx/hopind32.cgf",
+   11,
+   false
+  ],
+  "graphics/hopud12": [
+   "icecaverndata/gfx/hopud12.cgf",
+   11,
+   false
+  ],
+  "graphics/hopud23": [
+   "icecaverndata/gfx/hopud23.cgf",
+   11,
+   false
+  ],
+  "graphics/bokseh1": [
+   "icecaverndata/gfx/blh_cut_02tw.cgf",
+   8,
+   false
+  ],
+  "graphics/bokseh2": [
+   "icecaverndata/gfx/bmh_cut_02tw.cgf",
+   8,
+   false
+  ],
+  "graphics/bokseh3": [
+   "icecaverndata/gfx/bsh_cut_02tw.cgf",
+   8,
+   false
+  ],
+  "graphics/boksev1": [
+   "icecaverndata/gfx/blv_cut_02tw.cgf",
+   8,
+   false
+  ],
+  "graphics/boksev2": [
+   "icecaverndata/gfx/bmv_cut_02tw.cgf",
+   8,
+   false
+  ],
+  "graphics/boksev3": [
+   "icecaverndata/gfx/bsv_cut_02tw.cgf",
+   8,
+   false
+  ],
+  "graphics/stenh": [
+   "icecaverndata/gfx/hojresten.cgf",
+   13,
+   false
+  ],
+  "graphics/stenv": [
+   "icecaverndata/gfx/venstresten.cgf",
+   13,
+   false
+  ],
+  "graphics/tavle": [
+   "icecaverndata/gfx/pufmedrulle.cgf",
+   12,
+   false
+  ],
+  "graphics/smaating": [
+   "icecaverndata/gfx/smaating.cgf",
+   13,
+   false
+  ],
+  "graphics/pile": [
+   "icecaverndata/gfx/pile.cgf",
+   8,
+   false
+  ],
+  "graphics/vendhf1": [
+   "icecaverndata/gfx/vendhf1.cgf",
+   6,
+   false
+  ],
+  "graphics/vendhf2": [
+   "icecaverndata/gfx/vendhf2.cgf",
+   6,
+   false
+  ],
+  "graphics/vendhf3": [
+   "icecaverndata/gfx/vendhf3.cgf",
+   6,
+   false
+  ],
+  "graphics/vendvf1": [
+   "icecaverndata/gfx/vendvf1.cgf",
+   6,
+   false
+  ],
+  "graphics/vendvf2": [
+   "icecaverndata/gfx/vendvf2.cgf",
+   6,
+   false
+  ],
+  "graphics/vendvf3": [
+   "icecaverndata/gfx/vendvf3.cgf",
+   6,
+   false
+  ],
+  "graphics/vendhb1": [
+   "icecaverndata/gfx/vendhb1.cgf",
+   1,
+   false
+  ],
+  "graphics/vendhb2": [
+   "icecaverndata/gfx/vendhb2.cgf",
+   1,
+   false
+  ],
+  "graphics/vendhb3": [
+   "icecaverndata/gfx/vendhb3.cgf",
+   1,
+   false
+  ],
+  "graphics/vendvb1": [
+   "icecaverndata/gfx/vendvb1.cgf",
+   1,
+   false
+  ],
+  "graphics/vendvb2": [
+   "icecaverndata/gfx/vendvb2.cgf",
+   1,
+   false
+  ],
+  "graphics/vendvb3": [
+   "icecaverndata/gfx/vendvb3.cgf",
+   1,
+   false
+  ],
+  "graphics/hopind1": [
+   "icecaverndata/gfx/hopind1.cgf",
+   1,
+   false
+  ],
+  "graphics/hopud3": [
+   "icecaverndata/gfx/hopud3.cgf",
+   1,
+   false
+  ],
+  "graphics/slut_hop": [
+   "icecaverndata/gfx/hoptilud.cgf",
+   11,
+   false
+  ],
+  "graphics/slut_tale": [
+   "icecaverndata/gfx/sluttale.cgf",
+   12,
+   false
+  ],
+  "graphics/slut_pile": [
+   "icecaverndata/gfx/slutpile.cgf",
+   7,
+   false
+  ],
+  "graphics/end_baggrund": [
+   "icecaverndata/gfx/slutbane.iff",
+   0,
+   false
+  ],
+  "graphics/laase": [
+   "icecaverndata/gfx/laase.cgf",
+   5,
+   false
+  ],
+  "graphics/slut_smaating": [
+   "icecaverndata/gfx/smaa.cgf",
+   12,
+   false
+  ],
+  "graphics/ramme": [
+   "icecaverndata/gfx/ramme.raw",
+   0,
+   false
+  ],
+  "graphics/gate": [
+   "icecaverndata/gfx/gate.cgf",
+   20,
+   false
+  ],
+  "graphics/hugobig": [
+   "icecaverndata/gfx/hugobig.cgf",
+   16,
+   false
+  ],
+  "graphics/score": [
+   "icecaverndata/gfx/score.cgf",
+   13,
+   false
+  ],
+  "graphics/start_tale": [
+   "icecaverndata/gfx/startspk_02tw.cgf",
+   12,
+   false
+  ],
+  "graphics/sack": [
+   "icecaverndata/gfx/sack.cgf",
+   6,
+   false
+  ],
+  "graphics/mellem_billede": [
+   "icecaverndata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "graphics/hoppeforkerthojre": [
+   "icecaverndata/gfx/hoppeforkerthojre.lzp",
+   29,
+   false
+  ],
+  "graphics/hoppeforkertvenstre": [
+   "icecaverndata/gfx/hoppeforkertvenstre.lzp",
+   29,
+   false
+  ],
+  "graphics/ramtafboksehojre": [
+   "icecaverndata/gfx/ramtafboksehojre.lzp",
+   24,
+   false
+  ],
+  "graphics/ramtafboksevenstre": [
+   "icecaverndata/gfx/ramtafboksevenstre.lzp",
+   24,
+   false
+  ],
+  "graphics/ramtafsten": [
+   "icecaverndata/gfx/ramtafsten.lzp",
+   29,
+   false
+  ],
+  "sound/bokse_ramme": [
+   "icecaverndata/sndfx/ba-22.wav",
+   462,
+   false
+  ],
+  "sound/laas_aabne": [
+   "icecaverndata/sndfx/ba-24.wav",
+   1793,
+   false
+  ],
+  "sound/vase": [
+   "icecaverndata/sndfx/ba-24.wav",
+   1793,
+   true
+  ],
+  "sound/penge": [
+   "icecaverndata/sndfx/ca-57st.wav",
+   1369,
+   false
+  ],
+  "sound/smaa_00": [
+   "icecaverndata/sndfx/da-4.wav",
+   1627,
+   false
+  ],
+  "sound/bokse_brag": [
+   "icecaverndata/sndfx/da-95.wav",
+   3020,
+   false
+  ],
+  "sound/smaa_04": [
+   "icecaverndata/sndfx/ea-118st.wav",
+   2501,
+   false
+  ],
+  "sound/smaa_06": [
+   "icecaverndata/sndfx/ea-129.wav",
+   1123,
+   false
+  ],
+  "sound/bokse_svirpe": [
+   "icecaverndata/sndfx/ea-51.wav",
+   207,
+   false
+  ],
+  "sound/bokse_rumle": [
+   "icecaverndata/sndfx/fa-155.wav",
+   649,
+   true
+  ],
+  "sound/sten_brag": [
+   "icecaverndata/sndfx/ga-39.wav",
+   2940,
+   false
+  ],
+  "sound/smaa_01": [
+   "icecaverndata/sndfx/ia-111.wav",
+   522,
+   false
+  ],
+  "sound/smaa_02": [
+   "icecaverndata/sndfx/ia-112.wav",
+   1127,
+   false
+  ],
+  "sound/smaa_03": [
+   "icecaverndata/sndfx/ia-113.wav",
+   263,
+   false
+  ],
+  "sound/smaa_05": [
+   "icecaverndata/sndfx/ia-115.wav",
+   1064,
+   false
+  ],
+  "sound/smaa_07": [
+   "icecaverndata/sndfx/ia-117.wav",
+   1093,
+   false
+  ],
+  "sound/smaa_09": [
+   "icecaverndata/sndfx/ia-118.wav",
+   705,
+   false
+  ],
+  "sound/smaa_10": [
+   "icecaverndata/sndfx/ia-119.wav",
+   655,
+   false
+  ],
+  "sound/smaa_11": [
+   "icecaverndata/sndfx/ia-120.wav",
+   582,
+   false
+  ],
+  "sound/klirre": [
+   "icecaverndata/sndfx/ia-56.wav",
+   4803,
+   true
+  ],
+  "sound/pole_ned": [
+   "icecaverndata/sndfx/ia-59st.wav",
+   2521,
+   false
+  ],
+  "sound/pole_ned_v": [
+   "icecaverndata/sndfx/ia-59l.wav",
+   2521,
+   false
+  ],
+  "sound/pole_ned_h": [
+   "icecaverndata/sndfx/ia-59r.wav",
+   2521,
+   false
+  ],
+  "sound/lande": [
+   "icecaverndata/sndfx/ia-62.wav",
+   1308,
+   false
+  ],
+  "sound/sten_rammer": [
+   "icecaverndata/sndfx/ia-67.wav",
+   2880,
+   false
+  ],
+  "sound/hugo_falder": [
+   "icecaverndata/sndfx/ia-68.wav",
+   4320,
+   false
+  ],
+  "sound/vasetaget": [
+   "icecaverndata/sndfx/ia-70.wav",
+   5762,
+   false
+  ],
+  "sound/gate_open": [
+   "icecaverndata/sndfx/ia-82.wav",
+   429,
+   false
+  ],
+  "sound/sten_rumle": [
+   "icecaverndata/sndfx/ia-83.wav",
+   1070,
+   true
+  ],
+  "sound/falde_brag": [
+   "icecaverndata/sndfx/ia-85.wav",
+   900,
+   false
+  ],
+  "sound/smaa_08": [
+   "icecaverndata/sndfx/ia-90.wav",
+   589,
+   false
+  ],
+  "sound/banke": [
+   "icecaverndata/sndfx/scrnbank.wav",
+   191,
+   false
+  ],
+  "speaks/start_snak": [
+   "icecaverndata/speak/009-01.wav",
+   2990,
+   false
+  ],
+  "speaks/bokse": [
+   "icecaverndata/speak/009-02.wav",
+   2815,
+   false
+  ],
+  "speaks/hugo_doed_1": [
+   "icecaverndata/speak/009-03.wav",
+   3518,
+   false
+  ],
+  "speaks/falde": [
+   "icecaverndata/speak/009-04.wav",
+   3169,
+   false
+  ],
+  "speaks/ramt": [
+   "icecaverndata/speak/009-05.wav",
+   1164,
+   false
+  ],
+  "speaks/hugo_doed_2": [
+   "icecaverndata/speak/009-06.wav",
+   2851,
+   false
+  ],
+  "speaks/hugo_doed_3": [
+   "icecaverndata/speak/009-07.wav",
+   9490,
+   false
+  ],
+  "speaks/slut_snak_indledning": [
+   "icecaverndata/speak/009-08.wav",
+   2704,
+   false
+  ],
+  "speaks/slut_snak_rigtig": [
+   "icecaverndata/speak/009-09.wav",
+   5178,
+   false
+  ],
+  "speaks/slut_snak_forkert": [
+   "icecaverndata/speak/009-10.wav",
+   4452,
+   false
+  ],
+  "syncs/start_snak": [
+   "icecaverndata/sync/009-01.oos",
+   0,
+   false
+  ],
+  "syncs/hugo_doed_1": [
+   "icecaverndata/sync/009-03.oos",
+   0,
+   false
+  ],
+  "syncs/hugo_doed_2": [
+   "icecaverndata/sync/009-06.oos",
+   0,
+   false
+  ],
+  "syncs/hugo_doed_3": [
+   "icecaverndata/sync/009-07.oos",
+   0,
+   false
+  ],
+  "syncs/slut_snak_indledning": [
+   "icecaverndata/sync/009-08.oos",
+   0,
+   false
+  ],
+  "syncs/slut_snak_rigtig": [
+   "icecaverndata/sync/009-09.oos",
+   0,
+   false
+  ],
+  "syncs/slut_snak_forkert": [
+   "icecaverndata/sync/009-10.oos",
+   0,
+   false
+  ]
+ },
+ "labyrinth": {
+  "graphics/player_screen": [
+   "labyrinthdata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "graphics/font": [
+   "labyrinthdata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/baggrundmskinneranm": [
+   "labyrinthdata/gfx/baggrund_m.sand&skinner.til",
+   12,
+   false
+  ],
+  "graphics/baggrundmsandanm": [
+   "labyrinthdata/gfx/baggrund_m.sand4.til",
+   12,
+   false
+  ],
+  "graphics/brobaggrund": [
+   "labyrinthdata/gfx/_baggrund5.til",
+   11,
+   false
+  ],
+  "graphics/hulibro": [
+   "labyrinthdata/gfx/kloefthul.til",
+   3,
+   false
+  ],
+  "graphics/doorroombackground": [
+   "labyrinthdata/gfx/doorroombackground.til",
+   4,
+   false
+  ],
+  "graphics/exit": [
+   "labyrinthdata/gfx/udgang_cut.cgf",
+   96,
+   false
+  ],
+  "graphics/hugotalks": [
+   "labyrinthdata/gfx/hugobig.cgf",
+   16,
+   false
+  ],
+  "graphics/jumpright": [
+   "labyrinthdata/gfx/hugojumpsright.cgf",
+   11,
+   false
+  ],
+  "graphics/jumpleft": [
+   "labyrinthdata/gfx/hugojumpsleft.cgf",
+   11,
+   false
+  ],
+  "graphics/dangerahead": [
+   "labyrinthdata/gfx/udenfareligeud.cgf",
+   72,
+   false
+  ],
+  "graphics/dangerright": [
+   "labyrinthdata/gfx/hojreudenfare.cgf",
+   72,
+   false
+  ],
+  "graphics/dangerleft": [
+   "labyrinthdata/gfx/venstreudenfare.cgf",
+   72,
+   false
+  ],
+  "graphics/talanm": [
+   "labyrinthdata/gfx/tal.cgf",
+   11,
+   false
+  ],
+  "graphics/gulepileanm": [
+   "labyrinthdata/gfx/gulepile.cgf",
+   3,
+   false
+  ],
+  "graphics/pileanm": [
+   "labyrinthdata/gfx/pile.cgf",
+   4,
+   false
+  ],
+  "graphics/hugoturnsright": [
+   "labyrinthdata/gfx/hugoturnsrightwithbackground.cgf",
+   33,
+   false
+  ],
+  "graphics/hugoisrightturnright": [
+   "labyrinthdata/gfx/hugostandrturnsrback2.cgf",
+   22,
+   false
+  ],
+  "graphics/hugoturnsleft": [
+   "labyrinthdata/gfx/hugoturnsleftwithbackground.cgf",
+   33,
+   false
+  ],
+  "graphics/hugoisleftturnleft": [
+   "labyrinthdata/gfx/hugostandlturnslback2.cgf",
+   22,
+   false
+  ],
+  "graphics/hugoblowsright": [
+   "labyrinthdata/gfx/hugoblowshojre3.cgf",
+   68,
+   false
+  ],
+  "graphics/hugoblowsrightskinne": [
+   "labyrinthdata/gfx/hugoblowshojreskinne.cgf",
+   68,
+   false
+  ],
+  "graphics/hugoblowsleftskinne": [
+   "labyrinthdata/gfx/hugoblowsvenstreskinne.cgf",
+   68,
+   false
+  ],
+  "graphics/hugoblowsleft": [
+   "labyrinthdata/gfx/hugoblowsvenstre3.cgf",
+   68,
+   false
+  ],
+  "graphics/broanm": [
+   "labyrinthdata/gfx/bro4.cgf",
+   13,
+   false
+  ],
+  "graphics/brohulanm": [
+   "labyrinthdata/gfx/megahul.cgf",
+   90,
+   false
+  ],
+  "graphics/hugofalder": [
+   "labyrinthdata/gfx/faldened2.cgf",
+   42,
+   false
+  ],
+  "graphics/faldegennemhul": [
+   "labyrinthdata/gfx/faldegennemhul.cgf",
+   6,
+   false
+  ],
+  "graphics/hugowalksonbridge": [
+   "labyrinthdata/gfx/trold_femigang.cgf",
+   8,
+   false
+  ],
+  "graphics/hugojumps": [
+   "labyrinthdata/gfx/hopoverhul2.cgf",
+   18,
+   false
+  ],
+  "graphics/krydsmskinne": [
+   "labyrinthdata/gfx/krydsmskinner3.cgf",
+   96,
+   false
+  ],
+  "graphics/krydsmsand": [
+   "labyrinthdata/gfx/kryds5.cgf",
+   96,
+   false
+  ],
+  "graphics/hugowalksleft": [
+   "labyrinthdata/gfx/hugowalksleft2.cgf",
+   8,
+   false
+  ],
+  "graphics/hugowalksright": [
+   "labyrinthdata/gfx/hugowalksright2.cgf",
+   8,
+   false
+  ],
+  "graphics/hugosamlopleft": [
+   "labyrinthdata/gfx/hugosamlopvenstre2.cgf",
+   11,
+   false
+  ],
+  "graphics/hugosamlopright": [
+   "labyrinthdata/gfx/hugosamlopright2.cgf",
+   11,
+   false
+  ],
+  "graphics/dynamitanm": [
+   "labyrinthdata/gfx/dynamite_eksplo2.cgf",
+   98,
+   false
+  ],
+  "graphics/dynamitleftanm": [
+   "labyrinthdata/gfx/dynamitvenstreeksplo.cgf",
+   91,
+   false
+  ],
+  "graphics/goldrightanm": [
+   "labyrinthdata/gfx/goldright.cgf",
+   88,
+   false
+  ],
+  "graphics/guldanm": [
+   "labyrinthdata/gfx/goldleft.cgf",
+   89,
+   false
+  ],
+  "graphics/hugoscaredright": [
+   "labyrinthdata/gfx/hugoforskraekkeshoejre.cgf",
+   11,
+   false
+  ],
+  "graphics/hugoscaredleft": [
+   "labyrinthdata/gfx/hugoforskraekkes.cgf",
+   11,
+   false
+  ],
+  "graphics/endwall": [
+   "labyrinthdata/gfx/endwall3.cgf",
+   96,
+   false
+  ],
+  "graphics/wagonanm": [
+   "labyrinthdata/gfx/vogn2.cgf",
+   36,
+   false
+  ],
+  "graphics/wagondrivesby": [
+   "labyrinthdata/gfx/wagondrivesby.cgf",
+   4,
+   false
+  ],
+  "graphics/wagonforgrund": [
+   "labyrinthdata/gfx/forgrund.cgf",
+   2,
+   false
+  ],
+  "graphics/hugohitbywagonanm": [
+   "labyrinthdata/gfx/hugoturnswagon.cgf",
+   32,
+   false
+  ],
+  "graphics/hugowagonspeak": [
+   "labyrinthdata/gfx/hugowagonspeak.cgf",
+   12,
+   false
+  ],
+  "graphics/minemandanm": [
+   "labyrinthdata/gfx/minemand2.cgf",
+   11,
+   false
+  ],
+  "graphics/blinknumber": [
+   "labyrinthdata/gfx/blinknumber.cgf",
+   10,
+   false
+  ],
+  "graphics/dooranm": [
+   "labyrinthdata/gfx/door.cgf",
+   50,
+   false
+  ],
+  "graphics/megalemanm": [
+   "labyrinthdata/gfx/megalem.cgf",
+   9,
+   false
+  ],
+  "graphics/door2lockanm": [
+   "labyrinthdata/gfx/door2lock.cgf",
+   11,
+   false
+  ],
+  "graphics/door3lockanm": [
+   "labyrinthdata/gfx/door3lock.cgf",
+   11,
+   false
+  ],
+  "graphics/guldmoentbjerganm": [
+   "labyrinthdata/gfx/guldmoentbjerg3.cgf",
+   20,
+   false
+  ],
+  "graphics/behinddoor": [
+   "labyrinthdata/gfx/behinddoor2.cgf",
+   2,
+   false
+  ],
+  "graphics/hugolivanm": [
+   "labyrinthdata/gfx/hugolivcropped2.cgf",
+   4,
+   false
+  ],
+  "graphics/numbers": [
+   "labyrinthdata/gfx/numberscropped.cgf",
+   10,
+   false
+  ],
+  "graphics/removefuse": [
+   "labyrinthdata/gfx/removefuse.cgf",
+   2,
+   false
+  ],
+  "graphics/sparkanm": [
+   "labyrinthdata/gfx/spark.cgf",
+   3,
+   false
+  ],
+  "graphics/vendesigomvenstre": [
+   "labyrinthdata/gfx/trold_vendesigom.cgf",
+   8,
+   false
+  ],
+  "graphics/vendesigomhojre": [
+   "labyrinthdata/gfx/trold_vendesigom_flip.cgf",
+   8,
+   false
+  ],
+  "graphics/smalltalk": [
+   "labyrinthdata/gfx/hugosync.cgf",
+   12,
+   false
+  ],
+  "graphics/intropic": [
+   "labyrinthdata/gfx/intropic.raw",
+   0,
+   false
+  ],
+  "graphics/megahoved": [
+   "labyrinthdata/gfx/megahoved_explo.cgf",
+   35,
+   false
+  ],
+  "graphics/scoreboard": [
+   "labyrinthdata/gfx/scoreboard.cgf",
+   3,
+   false
+  ],
+  "graphics/arcademapanm": [
+   "labyrinthdata/gfx/arcademap.til",
+   2,
+   false
+  ],
+  "graphics/arcademaparrowsanm": [
+   "labyrinthdata/gfx/arcademaparrows.cgf",
+   4,
+   false
+  ],
+  "graphics/tvmaparrowsanm": [
+   "labyrinthdata/gfx/maparrows.cgf",
+   4,
+   false
+  ],
+  "graphics/tvmapwagonsanm": [
+   "labyrinthdata/gfx/tvmapwagons.cgf",
+   4,
+   false
+  ],
+  "graphics/hblownleft": [
+   "labyrinthdata/gfx/hblownl2.cgf",
+   12,
+   false
+  ],
+  "graphics/hblownright": [
+   "labyrinthdata/gfx/hblownr2.cgf",
+   12,
+   false
+  ],
+  "graphics/hblownrailleft": [
+   "labyrinthdata/gfx/hblownls2.cgf",
+   12,
+   false
+  ],
+  "graphics/hblownrailright": [
+   "labyrinthdata/gfx/hblownrs2.cgf",
+   12,
+   false
+  ],
+  "graphics/vogneksplosion": [
+   "labyrinthdata/gfx/eksplosion.lzp",
+   4,
+   false
+  ],
+  "graphics/river": [
+   "labyrinthdata/gfx/river.til",
+   3,
+   false
+  ],
+  "graphics/riverhead": [
+   "labyrinthdata/gfx/riverhead.cgf",
+   12,
+   false
+  ],
+  "sound/hugowalks": [
+   "labyrinthdata/sfx/run2-lp.wav",
+   2228,
+   true
+  ],
+  "sound/hugowalksonbridgesfx": [
+   "labyrinthdata/sfx/run-lp.wav",
+   2218,
+   true
+  ],
+  "sound/bridgebackgroundsfx": [
+   "labyrinthdata/sfx/afgrund-st-lp.wav",
+   5689,
+   true
+  ],
+  "sound/hugolands": [
+   "labyrinthdata/sfx/lander.wav",
+   623,
+   false
+  ],
+  "sound/hugocollectssfx": [
+   "labyrinthdata/sfx/guld-st.wav",
+   1422,
+   false
+  ],
+  "sound/dynamitesfx": [
+   "labyrinthdata/sfx/bang.wav",
+   2602,
+   false
+  ],
+  "sound/plingsfx": [
+   "labyrinthdata/sfx/pling.wav",
+   1797,
+   false
+  ],
+  "sound/pengesfx": [
+   "labyrinthdata/sfx/penge!.wav",
+   6480,
+   false
+  ],
+  "sound/knirkesfx": [
+   "labyrinthdata/sfx/knirke.wav",
+   3276,
+   false
+  ],
+  "sound/knocksfx": [
+   "labyrinthdata/sfx/bank!.wav",
+   219,
+   false
+  ],
+  "sound/vognsfx": [
+   "labyrinthdata/sfx/vogne-st-lp.wav",
+   3576,
+   false
+  ],
+  "sound/vogncrashsfx": [
+   "labyrinthdata/sfx/crash!-st.wav",
+   3424,
+   false
+  ],
+  "sound/no": [
+   "labyrinthdata/sfx/001-08.wav",
+   2661,
+   false
+  ],
+  "sound/riverspeak": [
+   "labyrinthdata/sfx/001-14.wav",
+   5352,
+   false
+  ],
+  "sound/mapexitspeak": [
+   "labyrinthdata/sfx/001-05.wav",
+   3224,
+   false
+  ],
+  "sound/vognspeak": [
+   "labyrinthdata/sfx/001-06.wav",
+   2926,
+   false
+  ],
+  "sound/introspeak": [
+   "labyrinthdata/sfx/001-01.wav",
+   4315,
+   false
+  ],
+  "sound/dynamitespeak": [
+   "labyrinthdata/sfx/001-02.wav",
+   2165,
+   false
+  ],
+  "sound/firstlifespeak": [
+   "labyrinthdata/sfx/001-03.wav",
+   2788,
+   false
+  ],
+  "sound/dideldi": [
+   "labyrinthdata/sfx/001-04.wav",
+   4910,
+   false
+  ],
+  "sound/secondlifespeak": [
+   "labyrinthdata/sfx/001-10.wav",
+   2945,
+   false
+  ],
+  "sound/gameoverspeak": [
+   "labyrinthdata/sfx/001-11.wav",
+   7156,
+   false
+  ],
+  "sound/foundthewayoutspeak": [
+   "labyrinthdata/sfx/001-09.wav",
+   3744,
+   false
+  ],
+  "sound/jubii": [
+   "labyrinthdata/sfx/001-12.wav",
+   973,
+   false
+  ],
+  "sound/argh": [
+   "labyrinthdata/sfx/001-13.wav",
+   2938,
+   false
+  ],
+  "sound/acrossbridgespeak": [
+   "labyrinthdata/sfx/001-15.wav",
+   3431,
+   false
+  ],
+  "sound/diamondspeak": [
+   "labyrinthdata/sfx/001-16.wav",
+   3471,
+   false
+  ],
+  "sound/goldspeak": [
+   "labyrinthdata/sfx/001-17.wav",
+   3660,
+   false
+  ],
+  "syncs/sync_river": [
+   "labyrinthdata/sync/001-14.oos",
+   0,
+   false
+  ],
+  "syncs/sync_mapexit": [
+   "labyrinthdata/sync/001-05.oos",
+   0,
+   false
+  ],
+  "syncs/sync_vogn": [
+   "labyrinthdata/sync/001-06.oos",
+   0,
+   false
+  ],
+  "syncs/sync_intro": [
+   "labyrinthdata/sync/001-01.oos",
+   0,
+   false
+  ],
+  "syncs/sync_dynamite": [
+   "labyrinthdata/sync/001-02.oos",
+   0,
+   false
+  ],
+  "syncs/sync_firstlife": [
+   "labyrinthdata/sync/001-03.oos",
+   0,
+   false
+  ],
+  "syncs/sync_foundthewayout": [
+   "labyrinthdata/sync/001-09.oos",
+   0,
+   false
+  ],
+  "syncs/sync_secondlife": [
+   "labyrinthdata/sync/001-10.oos",
+   0,
+   false
+  ],
+  "syncs/sync_gameover": [
+   "labyrinthdata/sync/001-11.oos",
+   0,
+   false
+  ],
+  "syncs/sync_acrossbridge": [
+   "labyrinthdata/sync/001-15.oos",
+   0,
+   false
+  ],
+  "syncs/sync_diamond": [
+   "labyrinthdata/sync/001-16.oos",
+   0,
+   false
+  ],
+  "syncs/sync_gold": [
+   "labyrinthdata/sync/001-17.oos",
+   0,
+   false
+  ]
+ },
+ "ropeintro": {
+  "graphics/intro1": [
+   "ropeintrodata/gfx/intro1.til",
+   206,
+   false
+  ],
+  "graphics/intro2": [
+   "ropeintrodata/gfx/intro2.til",
+   11,
+   false
+  ],
+  "graphics/intro3": [
+   "ropeintrodata/gfx/intro3.til",
+   20,
+   false
+  ],
+  "syncs/hugolina": [
+   "ropeintrodata/syncs/002-01.oos",
+   0,
+   false
+  ],
+  "syncs/scylla1": [
+   "ropeintrodata/syncs/002-03.oos",
+   0,
+   false
+  ],
+  "syncs/scylla2": [
+   "ropeintrodata/syncs/002-04.oos",
+   0,
+   false
+  ],
+  "soundeffects/hugoline": [
+   "ropeintrodata/sfx/002-01.wav",
+   4783,
+   false
+  ],
+  "soundeffects/morphsnak": [
+   "ropeintrodata/sfx/002-02.wav",
+   7732,
+   false
+  ],
+  "soundeffects/afskyliasnak1": [
+   "ropeintrodata/sfx/002-03.wav",
+   6397,
+   false
+  ],
+  "soundeffects/afskyliasnak2": [
+   "ropeintrodata/sfx/002-04.wav",
+   8696,
+   false
+  ],
+  "soundeffects/stemning": [
+   "ropeintrodata/sfx/ba-13.wav",
+   3820,
+   true
+  ],
+  "soundeffects/ridse": [
+   "ropeintrodata/sfx/ba-25.wav",
+   1743,
+   false
+  ],
+  "soundeffects/fingernegl": [
+   "ropeintrodata/sfx/ba-27.wav",
+   118,
+   false
+  ],
+  "soundeffects/fluff": [
+   "ropeintrodata/sfx/ba-70.wav",
+   147,
+   false
+  ],
+  "soundeffects/vidal": [
+   "ropeintrodata/sfx/vidal.wav",
+   630,
+   false
+  ]
+ },
+ "ropeoutro": {
+  "graphics/outro1": [
+   "ropeoutrodata/gfx/stairs.til",
+   52,
+   false
+  ],
+  "graphics/outro2": [
+   "ropeoutrodata/gfx/caselive.til",
+   353,
+   false
+  ],
+  "graphics/outro3": [
+   "ropeoutrodata/gfx/casedie.til",
+   296,
+   false
+  ],
+  "graphics/outro4": [
+   "ropeoutrodata/gfx/happy.til",
+   110,
+   false
+  ],
+  "graphics/score": [
+   "ropeoutrodata/gfx/score.cgf",
+   11,
+   false
+  ],
+  "graphics/tele": [
+   "ropeoutrodata/gfx/tele.cgf",
+   6,
+   false
+  ],
+  "graphics/hugo": [
+   "ropeoutrodata/gfx/hugo.cgf",
+   1,
+   false
+  ],
+  "graphics/playerfont": [
+   "ropeoutrodata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/playerback": [
+   "ropeoutrodata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "syncs/synchugostart": [
+   "ropeoutrodata/syncs/002-06.oos",
+   0,
+   false
+  ],
+  "syncs/synchugodie": [
+   "ropeoutrodata/syncs/002-09.oos",
+   0,
+   false
+  ],
+  "soundeffects/herervi": [
+   "ropeoutrodata/sfx/002-05.wav",
+   3725,
+   false
+  ],
+  "soundeffects/trappesnak": [
+   "ropeoutrodata/sfx/002-06.wav",
+   5500,
+   false
+  ],
+  "soundeffects/nukommerjeg": [
+   "ropeoutrodata/sfx/002-07.wav",
+   3448,
+   false
+  ],
+  "soundeffects/afskyliasnak": [
+   "ropeoutrodata/sfx/002-08.wav",
+   5456,
+   false
+  ],
+  "soundeffects/hugokatapult": [
+   "ropeoutrodata/sfx/002-09.wav",
+   2133,
+   false
+  ],
+  "soundeffects/hugoskydud": [
+   "ropeoutrodata/sfx/002-10.wav",
+   4029,
+   false
+  ],
+  "soundeffects/afskyliaskydud": [
+   "ropeoutrodata/sfx/002-11.wav",
+   3036,
+   false
+  ],
+  "soundeffects/hugolinetak": [
+   "ropeoutrodata/sfx/002-12.wav",
+   3373,
+   false
+  ],
+  "soundeffects/stemning": [
+   "ropeoutrodata/sfx/ba-13.wav",
+   3820,
+   false
+  ],
+  "soundeffects/fodtrin1": [
+   "ropeoutrodata/sfx/ba-15.wav",
+   385,
+   false
+  ],
+  "soundeffects/fodtrin2": [
+   "ropeoutrodata/sfx/ba-16.wav",
+   514,
+   false
+  ],
+  "soundeffects/hivireb": [
+   "ropeoutrodata/sfx/ba-17.wav",
+   402,
+   false
+  ],
+  "soundeffects/fjeder": [
+   "ropeoutrodata/sfx/ba-18.wav",
+   1261,
+   false
+  ],
+  "soundeffects/prepuf": [
+   "ropeoutrodata/sfx/ba-21.wav",
+   1620,
+   false
+  ],
+  "soundeffects/puf": [
+   "ropeoutrodata/sfx/ba-22.wav",
+   462,
+   false
+  ],
+  "soundeffects/tasttrykket": [
+   "ropeoutrodata/sfx/ba-24.wav",
+   1793,
+   false
+  ],
+  "soundeffects/prefanfare": [
+   "ropeoutrodata/sfx/ba-101.wav",
+   5418,
+   false
+  ],
+  "soundeffects/fanfare": [
+   "ropeoutrodata/sfx/ba-102.wav",
+   21060,
+   false
+  ],
+  "soundeffects/fugleskrig": [
+   "ropeoutrodata/sfx/ba-104.wav",
+   4200,
+   false
+  ],
+  "soundeffects/trappegrin": [
+   "ropeoutrodata/sfx/hexhaha.wav",
+   3235,
+   false
+  ],
+  "soundeffects/skrig": [
+   "ropeoutrodata/sfx/skrig.wav",
+   3406,
+   false
+  ],
+  "soundeffects/scorecounter": [
+   "ropeoutrodata/sfx/counter.wav",
+   93,
+   true
+  ]
+ },
+ "key": {
+  "graphics/gitter": [
+   "keydata/gfx/gitter.til",
+   48,
+   false
+  ],
+  "graphics/kugleend": [
+   "keydata/gfx/kugleend.til",
+   43,
+   false
+  ],
+  "graphics/sky": [
+   "keydata/gfx/sky.cgf",
+   75,
+   false
+  ],
+  "graphics/baggrund": [
+   "keydata/gfx/baggrund.til",
+   4,
+   false
+  ],
+  "graphics/stikkeind": [
+   "keydata/gfx/stikkein.til",
+   6,
+   false
+  ],
+  "graphics/timeglas": [
+   "keydata/gfx/timeglas.cgf",
+   48,
+   false
+  ],
+  "graphics/hop": [
+   "keydata/gfx/hop.cgf",
+   19,
+   false
+  ],
+  "graphics/kiste": [
+   "keydata/gfx/kistestill.cgf",
+   1,
+   false
+  ],
+  "graphics/key1": [
+   "keydata/gfx/key2.cgf",
+   54,
+   false
+  ],
+  "graphics/key2": [
+   "keydata/gfx/key3.cgf",
+   54,
+   false
+  ],
+  "graphics/key3": [
+   "keydata/gfx/key4.cgf",
+   54,
+   false
+  ],
+  "graphics/key4": [
+   "keydata/gfx/key5.cgf",
+   54,
+   false
+  ],
+  "graphics/key5": [
+   "keydata/gfx/key6.cgf",
+   54,
+   false
+  ],
+  "graphics/key6": [
+   "keydata/gfx/key7.cgf",
+   54,
+   false
+  ],
+  "graphics/key7": [
+   "keydata/gfx/key8.cgf",
+   54,
+   false
+  ],
+  "graphics/key8": [
+   "keydata/gfx/key9.cgf",
+   54,
+   false
+  ],
+  "graphics/key9": [
+   "keydata/gfx/key10.cgf",
+   54,
+   false
+  ],
+  "graphics/kistebsh": [
+   "keydata/gfx/kiste.cgf",
+   3,
+   false
+  ],
+  "graphics/kistehide": [
+   "keydata/gfx/kistehid.cgf",
+   1,
+   false
+  ],
+  "graphics/pladebag": [
+   "keydata/gfx/pladebag.cgf",
+   1,
+   false
+  ],
+  "graphics/keyglow": [
+   "keydata/gfx/keyglow.cgf",
+   4,
+   false
+  ],
+  "graphics/keyholes": [
+   "keydata/gfx/keyholes.cgf",
+   10,
+   false
+  ],
+  "graphics/score": [
+   "keydata/gfx/score.cgf",
+   11,
+   false
+  ],
+  "graphics/forgrund": [
+   "keydata/gfx/forgrund.cgf",
+   1,
+   false
+  ],
+  "graphics/ild": [
+   "keydata/gfx/ild.cgf",
+   4,
+   false
+  ],
+  "graphics/knapper": [
+   "keydata/gfx/knapper.cgf",
+   6,
+   false
+  ],
+  "graphics/twinkle": [
+   "keydata/gfx/twinkle.cgf",
+   4,
+   false
+  ],
+  "graphics/playerfont": [
+   "keydata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/playerback": [
+   "keydata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "soundeffects/fugleskrig": [
+   "keydata/sfx/05-23.wav",
+   2306,
+   false
+  ],
+  "soundeffects/vandplask": [
+   "keydata/sfx/05-47.wav",
+   4084,
+   true
+  ],
+  "soundeffects/knirke": [
+   "keydata/sfx/05-49.wav",
+   908,
+   false
+  ],
+  "soundeffects/doer": [
+   "keydata/sfx/05-50.wav",
+   409,
+   false
+  ],
+  "soundeffects/storknirke": [
+   "keydata/sfx/05-52.wav",
+   1452,
+   false
+  ],
+  "soundeffects/torden": [
+   "keydata/sfx/05-53.wav",
+   1096,
+   false
+  ],
+  "soundeffects/explode": [
+   "keydata/sfx/05-54.wav",
+   1961,
+   false
+  ],
+  "soundeffects/rasle": [
+   "keydata/sfx/05-56.wav",
+   613,
+   false
+  ],
+  "soundeffects/dumle": [
+   "keydata/sfx/05-59.wav",
+   3630,
+   false
+  ],
+  "soundeffects/bang": [
+   "keydata/sfx/05-60.wav",
+   1763,
+   false
+  ],
+  "soundeffects/snurre": [
+   "keydata/sfx/keysnd2.wav",
+   1775,
+   true
+  ],
+  "soundeffects/kor": [
+   "keydata/sfx/midi92.wav",
+   5052,
+   false
+  ],
+  "soundeffects/trykknap": [
+   "keydata/sfx/midi93.wav",
+   1793,
+   false
+  ],
+  "soundeffects/efterklang": [
+   "keydata/sfx/midi94.wav",
+   2055,
+   false
+  ],
+  "soundeffects/gasudslip": [
+   "keydata/sfx/midi95.wav",
+   4899,
+   false
+  ],
+  "soundeffects/gevinst": [
+   "keydata/sfx/midi96.wav",
+   6376,
+   false
+  ],
+  "soundeffects/fanfare": [
+   "keydata/sfx/midi97.wav",
+   9720,
+   false
+  ],
+  "soundeffects/lukhegn": [
+   "keydata/sfx/lukhegn.wav",
+   1919,
+   false
+  ],
+  "soundeffects/omringet": [
+   "keydata/sfx/omringet.wav",
+   2800,
+   false
+  ]
+ },
+ "witch": {
+  "graphics/m_dooropen": [
+   "witchdata/gfx/dooropen.til",
+   42,
+   false
+  ],
+  "graphics/m_happy": [
+   "witchdata/gfx/endscene.til",
+   96,
+   false
+  ],
+  "graphics/m_timeout": [
+   "witchdata/gfx/timeout.til",
+   49,
+   false
+  ],
+  "graphics/m_outro": [
+   "witchdata/gfx/outro.til",
+   36,
+   false
+  ],
+  "graphics/m_bombdie": [
+   "witchdata/gfx/bombdie.til",
+   32,
+   false
+  ],
+  "graphics/m_background": [
+   "witchdata/gfx/backpic.cgf",
+   1,
+   false
+  ],
+  "graphics/m_pladepalette": [
+   "witchdata/gfx/pladepal.cgf",
+   1,
+   false
+  ],
+  "graphics/m_lynpalette": [
+   "witchdata/gfx/lynpal.cgf",
+   1,
+   false
+  ],
+  "graphics/m_lyn": [
+   "witchdata/gfx/lyn.cgf",
+   108,
+   false
+  ],
+  "graphics/m_flammer": [
+   "witchdata/gfx/flammer.cgf",
+   4,
+   false
+  ],
+  "graphics/m_afskylia": [
+   "witchdata/gfx/afskylia.cgf",
+   15,
+   false
+  ],
+  "graphics/m_score": [
+   "witchdata/gfx/score.cgf",
+   10,
+   false
+  ],
+  "graphics/m_score2": [
+   "witchdata/gfx/score2.cgf",
+   10,
+   false
+  ],
+  "graphics/m_lifes": [
+   "witchdata/gfx/lifes.cgf",
+   3,
+   false
+  ],
+  "graphics/m_key": [
+   "witchdata/gfx/key.cgf",
+   8,
+   false
+  ],
+  "graphics/m_pile": [
+   "witchdata/gfx/pile.cgf",
+   8,
+   false
+  ],
+  "graphics/m_hopav": [
+   "witchdata/gfx/hopav.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopah": [
+   "witchdata/gfx/hopah.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopbv": [
+   "witchdata/gfx/hopbv.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopbh": [
+   "witchdata/gfx/hopbh.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopcv": [
+   "witchdata/gfx/hopcv.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopch": [
+   "witchdata/gfx/hopch.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopdv": [
+   "witchdata/gfx/hopdv.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopdh": [
+   "witchdata/gfx/hopdh.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopev": [
+   "witchdata/gfx/hopev.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopeh": [
+   "witchdata/gfx/hopeh.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopfv": [
+   "witchdata/gfx/hopfv.cgf",
+   14,
+   false
+  ],
+  "graphics/m_hopfh": [
+   "witchdata/gfx/hopfh.cgf",
+   14,
+   false
+  ],
+  "graphics/hitblockf": [
+   "witchdata/gfx/hit_f.cgf",
+   7,
+   false
+  ],
+  "graphics/hitblocke": [
+   "witchdata/gfx/hit_e.cgf",
+   7,
+   false
+  ],
+  "graphics/hitblockd": [
+   "witchdata/gfx/hit_d.cgf",
+   7,
+   false
+  ],
+  "graphics/hitblockc": [
+   "witchdata/gfx/hit_c.cgf",
+   7,
+   false
+  ],
+  "graphics/hitblockb": [
+   "witchdata/gfx/hit_b.cgf",
+   7,
+   false
+  ],
+  "graphics/hitblocka": [
+   "witchdata/gfx/hit_a.cgf",
+   7,
+   false
+  ],
+  "graphics/m_vendav": [
+   "witchdata/gfx/vendav.cgf",
+   5,
+   false
+  ],
+  "graphics/m_vendah": [
+   "witchdata/gfx/vendah.cgf",
+   5,
+   false
+  ],
+  "graphics/m_vendbv": [
+   "witchdata/gfx/vendbv.cgf",
+   5,
+   false
+  ],
+  "graphics/m_vendbh": [
+   "witchdata/gfx/vendbh.cgf",
+   5,
+   false
+  ],
+  "graphics/m_vendcv": [
+   "witchdata/gfx/vendcv.cgf",
+   5,
+   false
+  ],
+  "graphics/m_vendch": [
+   "witchdata/gfx/vendch.cgf",
+   5,
+   false
+  ],
+  "graphics/m_venddv": [
+   "witchdata/gfx/venddv.cgf",
+   5,
+   false
+  ],
+  "graphics/m_venddh": [
+   "witchdata/gfx/venddh.cgf",
+   5,
+   false
+  ],
+  "graphics/m_vendev": [
+   "witchdata/gfx/vendev.cgf",
+   5,
+   false
+  ],
+  "graphics/m_vendeh": [
+   "witchdata/gfx/vendeh.cgf",
+   5,
+   false
+  ],
+  "graphics/m_vendfv": [
+   "witchdata/gfx/vendfv.cgf",
+   5,
+   false
+  ],
+  "graphics/m_vendfh": [
+   "witchdata/gfx/vendfh.cgf",
+   5,
+   false
+  ],
+  "graphics/m_inda": [
+   "witchdata/gfx/inda.cgf",
+   10,
+   false
+  ],
+  "graphics/m_indb": [
+   "witchdata/gfx/indb.cgf",
+   10,
+   false
+  ],
+  "graphics/m_indc": [
+   "witchdata/gfx/indc.cgf",
+   10,
+   false
+  ],
+  "graphics/m_indd": [
+   "witchdata/gfx/indd.cgf",
+   10,
+   false
+  ],
+  "graphics/m_inde": [
+   "witchdata/gfx/inde.cgf",
+   10,
+   false
+  ],
+  "graphics/m_udb": [
+   "witchdata/gfx/udb.cgf",
+   10,
+   false
+  ],
+  "graphics/m_udc": [
+   "witchdata/gfx/udc.cgf",
+   10,
+   false
+  ],
+  "graphics/m_udd": [
+   "witchdata/gfx/udd.cgf",
+   10,
+   false
+  ],
+  "graphics/m_ude": [
+   "witchdata/gfx/ude.cgf",
+   10,
+   false
+  ],
+  "graphics/m_udf": [
+   "witchdata/gfx/udf.cgf",
+   10,
+   false
+  ],
+  "graphics/m_fliser": [
+   "witchdata/gfx/fliser.cgf",
+   36,
+   false
+  ],
+  "graphics/banga": [
+   "witchdata/gfx/bang_a.cgf",
+   17,
+   false
+  ],
+  "graphics/bangb": [
+   "witchdata/gfx/bang_b.cgf",
+   17,
+   false
+  ],
+  "graphics/bangc": [
+   "witchdata/gfx/bang_c.cgf",
+   17,
+   false
+  ],
+  "graphics/bangd": [
+   "witchdata/gfx/bang_d.cgf",
+   17,
+   false
+  ],
+  "graphics/bange": [
+   "witchdata/gfx/bang_e.cgf",
+   17,
+   false
+  ],
+  "graphics/bangf": [
+   "witchdata/gfx/bang_f.cgf",
+   17,
+   false
+  ],
+  "graphics/m_bombe": [
+   "witchdata/gfx/bombe.cgf",
+   2,
+   false
+  ],
+  "graphics/m_gitter": [
+   "witchdata/gfx/gitter.cgf",
+   36,
+   false
+  ],
+  "graphics/m_gnist": [
+   "witchdata/gfx/gnist.cgf",
+   8,
+   false
+  ],
+  "graphics/m_key1": [
+   "witchdata/gfx/key1.cgf",
+   8,
+   false
+  ],
+  "graphics/m_key2": [
+   "witchdata/gfx/key2.cgf",
+   8,
+   false
+  ],
+  "graphics/m_lunte": [
+   "witchdata/gfx/lunte.cgf",
+   30,
+   false
+  ],
+  "graphics/playerfont": [
+   "witchdata/gfx/font.cgf",
+   126,
+   false
+  ],
+  "graphics/playerback": [
+   "witchdata/gfx/background.lbm",
+   0,
+   false
+  ],
+  "syncs/sync01": [
+   "witchdata/syncs/024-01.oos",
+   0,
+   false
+  ],
+  "syncs/sync02": [
+   "witchdata/syncs/024-02.oos",
+   0,
+   false
+  ],
+  "syncs/sync03": [
+   "witchdata/syncs/024-03.oos",
+   0,
+   false
+  ],
+  "syncs/sync04": [
+   "witchdata/syncs/024-04.oos",
+   0,
+   false
+  ],
+  "syncs/sync06": [
+   "witchdata/syncs/024-06.oos",
+   0,
+   false
+  ],
+  "soundeffects/m_knirk": [
+   "witchdata/sfx/knirk.wav",
+   3170,
+   false
+  ],
+  "soundeffects/m_explo": [
+   "witchdata/sfx/explo.wav",
+   1759,
+   false
+  ],
+  "soundeffects/m_hop1": [
+   "witchdata/sfx/hop1.wav",
+   308,
+   false
+  ],
+  "soundeffects/m_hop2": [
+   "witchdata/sfx/hop2.wav",
+   369,
+   false
+  ],
+  "soundeffects/m_hop3": [
+   "witchdata/sfx/hop3.wav",
+   369,
+   false
+  ],
+  "soundeffects/m_hop4": [
+   "witchdata/sfx/hop4.wav",
+   308,
+   false
+  ],
+  "soundeffects/m_hulelyd": [
+   "witchdata/sfx/hulelyd.wav",
+   4946,
+   true
+  ],
+  "soundeffects/m_cikader": [
+   "witchdata/sfx/cikader.wav",
+   4458,
+   true
+  ],
+  "soundeffects/m_kvidr": [
+   "witchdata/sfx/kvidr.wav",
+   1271,
+   false
+  ],
+  "soundeffects/m_kvidr2": [
+   "witchdata/sfx/kvidr2.wav",
+   1289,
+   false
+  ],
+  "soundeffects/m_lyd1": [
+   "witchdata/sfx/lyd1.wav",
+   1341,
+   false
+  ],
+  "soundeffects/m_lyd2": [
+   "witchdata/sfx/lyd2.wav",
+   1858,
+   false
+  ],
+  "soundeffects/m_lyd3": [
+   "witchdata/sfx/lyd3.wav",
+   633,
+   false
+  ],
+  "soundeffects/m_lysfelt": [
+   "witchdata/sfx/lysfelt.wav",
+   1355,
+   false
+  ],
+  "soundeffects/m_rasle": [
+   "witchdata/sfx/rasle.wav",
+   1419,
+   false
+  ],
+  "soundeffects/m_rasle2": [
+   "witchdata/sfx/rasle2.wav",
+   1372,
+   false
+  ],
+  "soundeffects/m_stork": [
+   "witchdata/sfx/stork.wav",
+   3185,
+   false
+  ],
+  "soundeffects/m_saek": [
+   "witchdata/sfx/saek.wav",
+   1242,
+   false
+  ],
+  "soundeffects/m_torden1": [
+   "witchdata/sfx/torden1.wav",
+   2647,
+   false
+  ],
+  "soundeffects/m_torden2": [
+   "witchdata/sfx/torden2.wav",
+   2187,
+   false
+  ],
+  "soundeffects/m_taendstik": [
+   "witchdata/sfx/taendstik.wav",
+   1193,
+   false
+  ],
+  "soundeffects/m_speak01": [
+   "witchdata/sfx/024-01.wav",
+   8139,
+   false
+  ],
+  "soundeffects/m_speak02": [
+   "witchdata/sfx/024-02.wav",
+   4319,
+   false
+  ],
+  "soundeffects/m_speak03": [
+   "witchdata/sfx/024-03.wav",
+   3721,
+   false
+  ],
+  "soundeffects/m_speak04": [
+   "witchdata/sfx/024-04.wav",
+   3889,
+   false
+  ],
+  "soundeffects/m_speak05": [
+   "witchdata/sfx/024-05.wav",
+   3709,
+   false
+  ],
+  "soundeffects/m_speak06": [
+   "witchdata/sfx/024-06.wav",
+   1955,
+   false
+  ]
+ }
+}

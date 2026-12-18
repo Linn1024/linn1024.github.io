@@ -1,0 +1,85 @@
+import {host} from './gold_host.js'
+
+const instructions={
+ train:{description:'Меняй путь только на стрелочном переводе. Нажми ← или →, когда появится стрелка. Следи за картой справа, собирай мешки на крайних путях и избегай поездов и тупиков.',keys:['←','→']},
+ mountain:{description:'Перепрыгивай провалы, уклоняйся от валунов. По сигналу нажми ↑ на подъёмнике и доберись до вершины до истечения времени.',keys:['←','↑','→']},
+ lumberjack:{description:'Прыгай на подплывшие брёвна по стрелкам и собирай мешки с золотом. Не стой на месте слишком долго — бревно уйдёт под воду.',keys:['←','→']},
+ scuba:{description:'Меняй ряд клавишами ← и →. Чтобы вернуться в середину, нажми в обратную сторону и дождись конца движения. Из центра всплывай за воздухом на ↑. Нажми ↓, чтобы нырнуть.',keys:['←','↑','↓','→']},
+ forest:{description:'Перепрыгивай камни и ловушки, пригибайся под брёвнами и собирай золото. Остерегайся катапульты.',keys:['↑','↓']},
+ icecavern:{description:'Прыгай по указателям и не задерживайся на льду. Запомни три вазы и введи их номера у ворот клавишами 1–3.',keys:['↑','↓','→','1–3']},
+ labyrinth:{description:'Найди выход из шахты. Карта открывается клавишей 0 и стоит 100 очков в ТВ или 500 в Аркаде. На мосту прыгай ↑, затем выбери дверь.',keys:['←','↑','→','0','1–3']},
+ plane:{keys:['←','→','0'],
+  description:'Управляй самолётом, собирай синие шары и облетай красные шары и грозовые тучи. Удерживай ← или → для манёвра. Для карты нажми 0.'
+ }
+}
+const planeTitles={
+  Intro:'Взлёт',HitCloud:'Молния',HitBomb:'Аварийная посадка',GasCrash:'Кончился бензин',
+  Outro:'Финиш',life1:'Потеря жизни',life2:'Последний шанс',life3:'Игра окончена'
+}
+
+// Each scene replays the game's draw calls. Time is measured in simulation
+// ticks, which may change duration mid-scene, including during dialogue.
+export function goldGallery(t,scenes){
+ const cards=[]
+ const io=host(t)
+ const ids=t.game==='plane'?Object.keys(planeTitles):Object.keys(scenes)
+ for(const id of ids){
+  const title=t.game==='plane'?planeTitles[id]:id
+  const {length,pictures,events,times=[[0,20]]}=scenes[id]
+  const elapsed=[0]
+  let j=0
+  const frames=[]
+  const delays=new Map(times)
+  let delay=times[0][1]
+  for(let k=0;k<length;k++){
+   delay=delays.get(k)??delay
+   elapsed.push(elapsed[k]+delay)
+   while(j+1<pictures.length&&pictures[j+1][0]<=k)j++
+   frames.push(pictures[j][1])
+  }
+  // These scenes update only part of the previous canvas on some ticks.
+  const incremental=(t.game==='lumberjack'&&id==='Финиш')||(t.game==='icecavern'&&id==='Ворота')
+  function draw(k,fresh=false){
+   if(fresh){
+    t.ctx.clearRect(0,0,320,240)
+    if(incremental){
+     for(const [at,commands] of pictures){
+      if(at>k)break
+      paint(commands)
+     }
+     return
+    }
+   }
+   paint(frames[k])
+  }
+  function paint(commands){
+   for(const [file,index,x,y,clip] of commands){
+    if(file==='!text')io.label(index,x,y,clip)
+    else if(file==='fill')io.fill(index)
+    else{
+     if(clip)io.clips.set(file,clip)
+     else io.clips.delete(file)
+     io.paint(file,index,x,y)
+    }
+   }
+  }
+  function soundtrack(k,seek){
+   if(seek)io.stopAll()
+   for(const [at,op,...args] of events){
+    if(at>k)break
+    if(!seek&&at!==k)continue
+    if(op==='audio'){
+     const [name,volume,channel,offset=0]=args
+     const duration=t.durationMs[name],age=elapsed[k]-elapsed[at]+offset
+     if(age>=duration&&!t.loops.has(name))continue
+     if(seek&&events.some(([end,cmd,value])=>end>at&&end<=k&&
+       (cmd==='stopAll'||cmd==='stopFile'&&value===name||cmd==='stop'&&value===channel)))continue
+     io.audio(name,volume,channel,(age%duration)/1000)
+    }else io[op](...args)
+   }
+  }
+
+  cards.push([title,[{length,ms:elapsed[1],interval:k=>elapsed[k+1]-elapsed[k],draw,soundtrack}]])
+ }
+ return {...instructions[t.game],cards}
+}

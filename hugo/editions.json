@@ -1,0 +1,7880 @@
+{
+ "snowboard": {
+  "021-01.wav": [
+   "platin/snowboard/021-01.wav",
+   6923,
+   false
+  ],
+  "021-02.wav": [
+   "platin/snowboard/021-02.wav",
+   4121,
+   false
+  ],
+  "021-03.wav": [
+   "platin/snowboard/021-03.wav",
+   2829,
+   false
+  ],
+  "021-04.wav": [
+   "platin/snowboard/021-04.wav",
+   4353,
+   false
+  ],
+  "021-05.wav": [
+   "platin/snowboard/021-05.wav",
+   6415,
+   false
+  ],
+  "021-06.wav": [
+   "platin/snowboard/021-06.wav",
+   3737,
+   false
+  ],
+  "021-07.wav": [
+   "platin/snowboard/021-07.wav",
+   5948,
+   false
+  ],
+  "021-08.wav": [
+   "platin/snowboard/021-08.wav",
+   2631,
+   false
+  ],
+  "021-09.wav": [
+   "platin/snowboard/021-09.wav",
+   2764,
+   false
+  ],
+  "021-10.wav": [
+   "platin/snowboard/021-10.wav",
+   2900,
+   false
+  ],
+  "021-01.oos": [
+   "platin/snowboard/021-01.oos",
+   0,
+   false
+  ],
+  "021-02.oos": [
+   "platin/snowboard/021-02.oos",
+   0,
+   false
+  ],
+  "021-03.oos": [
+   "platin/snowboard/021-03.oos",
+   0,
+   false
+  ],
+  "021-04.oos": [
+   "platin/snowboard/021-04.oos",
+   0,
+   false
+  ],
+  "021-05.oos": [
+   "platin/snowboard/021-05.oos",
+   0,
+   false
+  ],
+  "021-06.oos": [
+   "platin/snowboard/021-06.oos",
+   0,
+   false
+  ],
+  "021-07.oos": [
+   "platin/snowboard/021-07.oos",
+   0,
+   false
+  ],
+  "021-09.oos": [
+   "platin/snowboard/021-09.oos",
+   0,
+   false
+  ],
+  "021-10.oos": [
+   "platin/snowboard/021-10.oos",
+   0,
+   false
+  ],
+  "afskyliatrykkerknap.lzp": [
+   "platin/snowboard/afskyliatrykkerknap.lzp",
+   0,
+   false
+  ],
+  "bagfra.lzp": [
+   "platin/snowboard/bagfra.lzp",
+   0,
+   false
+  ],
+  "ballhh.cgf": [
+   "platin/snowboard/ballhh.cgf",
+   0,
+   false
+  ],
+  "ballhm.cgf": [
+   "platin/snowboard/ballhm.cgf",
+   0,
+   false
+  ],
+  "ballhud.cgf": [
+   "platin/snowboard/ballhud.cgf",
+   0,
+   false
+  ],
+  "ballhv.cgf": [
+   "platin/snowboard/ballhv.cgf",
+   0,
+   false
+  ],
+  "ballvh.cgf": [
+   "platin/snowboard/ballvh.cgf",
+   0,
+   false
+  ],
+  "ballvm.cgf": [
+   "platin/snowboard/ballvm.cgf",
+   0,
+   false
+  ],
+  "ballvud.cgf": [
+   "platin/snowboard/ballvud.cgf",
+   0,
+   false
+  ],
+  "ballvv.cgf": [
+   "platin/snowboard/ballvv.cgf",
+   0,
+   false
+  ],
+  "beavzoom.cgf": [
+   "platin/snowboard/beavzoom.cgf",
+   0,
+   false
+  ],
+  "bighead.cgf": [
+   "platin/snowboard/bighead.cgf",
+   0,
+   false
+  ],
+  "diebeav.lzp": [
+   "platin/snowboard/diebeav.lzp",
+   0,
+   false
+  ],
+  "endback.lzp": [
+   "platin/snowboard/endback.lzp",
+   0,
+   false
+  ],
+  "hopoverkloeft.lzp": [
+   "platin/snowboard/hopoverkloeft.lzp",
+   0,
+   false
+  ],
+  "hugoh.cgf": [
+   "platin/snowboard/hugoh.cgf",
+   0,
+   false
+  ],
+  "hugoksne.cgf": [
+   "platin/snowboard/hugoksne.cgf",
+   0,
+   false
+  ],
+  "hugoksnh.cgf": [
+   "platin/snowboard/hugoksnh.cgf",
+   0,
+   false
+  ],
+  "hugom.cgf": [
+   "platin/snowboard/hugom.cgf",
+   0,
+   false
+  ],
+  "hugomoedersnemandvenstre.lzp": [
+   "platin/snowboard/hugomoedersnemandvenstre.lzp",
+   0,
+   false
+  ],
+  "hugoramh.cgf": [
+   "platin/snowboard/hugoramh.cgf",
+   0,
+   false
+  ],
+  "hugoramv.cgf": [
+   "platin/snowboard/hugoramv.cgf",
+   0,
+   false
+  ],
+  "hugoscream.cgf": [
+   "platin/snowboard/hugoscream.cgf",
+   0,
+   false
+  ],
+  "hugoscreamh.cgf": [
+   "platin/snowboard/hugoscreamh.cgf",
+   0,
+   false
+  ],
+  "hugoscreamm.cgf": [
+   "platin/snowboard/hugoscreamm.cgf",
+   0,
+   false
+  ],
+  "hugoscreamv.cgf": [
+   "platin/snowboard/hugoscreamv.cgf",
+   0,
+   false
+  ],
+  "hugostop.lzp": [
+   "platin/snowboard/hugostop.lzp",
+   0,
+   false
+  ],
+  "hugov.cgf": [
+   "platin/snowboard/hugov.cgf",
+   0,
+   false
+  ],
+  "kort1.cgf": [
+   "platin/snowboard/kort1.cgf",
+   0,
+   false
+  ],
+  "kort2.cgf": [
+   "platin/snowboard/kort2.cgf",
+   0,
+   false
+  ],
+  "kort3.cgf": [
+   "platin/snowboard/kort3.cgf",
+   0,
+   false
+  ],
+  "kort4.cgf": [
+   "platin/snowboard/kort4.cgf",
+   0,
+   false
+  ],
+  "kort80.cgf": [
+   "platin/snowboard/kort80.cgf",
+   0,
+   false
+  ],
+  "kortsne.cgf": [
+   "platin/snowboard/kortsne.cgf",
+   0,
+   false
+  ],
+  "kryds.cgf": [
+   "platin/snowboard/kryds.cgf",
+   0,
+   false
+  ],
+  "kurveh.lzp": [
+   "platin/snowboard/kurveh.lzp",
+   0,
+   false
+  ],
+  "kurvev.lzp": [
+   "platin/snowboard/kurvev.lzp",
+   0,
+   false
+  ],
+  "ligeud1.1.lzp": [
+   "platin/snowboard/ligeud1.1.lzp",
+   0,
+   false
+  ],
+  "ligeud1.2.lzp": [
+   "platin/snowboard/ligeud1.2.lzp",
+   0,
+   false
+  ],
+  "ligeud1.3.lzp": [
+   "platin/snowboard/ligeud1.3.lzp",
+   0,
+   false
+  ],
+  "ligeud1.4.lzp": [
+   "platin/snowboard/ligeud1.4.lzp",
+   0,
+   false
+  ],
+  "ligeud2.1.lzp": [
+   "platin/snowboard/ligeud2.1.lzp",
+   0,
+   false
+  ],
+  "ligeud2.2.lzp": [
+   "platin/snowboard/ligeud2.2.lzp",
+   0,
+   false
+  ],
+  "ligeud2.3.lzp": [
+   "platin/snowboard/ligeud2.3.lzp",
+   0,
+   false
+  ],
+  "ligeud2.4.lzp": [
+   "platin/snowboard/ligeud2.4.lzp",
+   0,
+   false
+  ],
+  "meter2.cgf": [
+   "platin/snowboard/meter2.cgf",
+   0,
+   false
+  ],
+  "meter3.cgf": [
+   "platin/snowboard/meter3.cgf",
+   0,
+   false
+  ],
+  "mundsync.cgf": [
+   "platin/snowboard/mundsync.cgf",
+   0,
+   false
+  ],
+  "pile.cgf": [
+   "platin/snowboard/pile.cgf",
+   0,
+   false
+  ],
+  "rampeh.cgf": [
+   "platin/snowboard/rampeh.cgf",
+   0,
+   false
+  ],
+  "rampev.cgf": [
+   "platin/snowboard/rampev.cgf",
+   0,
+   false
+  ],
+  "ramthoejre.lzp": [
+   "platin/snowboard/ramthoejre.lzp",
+   0,
+   false
+  ],
+  "ramtvenstre.lzp": [
+   "platin/snowboard/ramtvenstre.lzp",
+   0,
+   false
+  ],
+  "sackh.cgf": [
+   "platin/snowboard/sackh.cgf",
+   0,
+   false
+  ],
+  "sackm.cgf": [
+   "platin/snowboard/sackm.cgf",
+   0,
+   false
+  ],
+  "sackv.cgf": [
+   "platin/snowboard/sackv.cgf",
+   0,
+   false
+  ],
+  "sidefra.lzp": [
+   "platin/snowboard/sidefra.lzp",
+   0,
+   false
+  ],
+  "sigtekorn.cgf": [
+   "platin/snowboard/sigtekorn.cgf",
+   0,
+   false
+  ],
+  "slutmund.cgf": [
+   "platin/snowboard/slutmund.cgf",
+   0,
+   false
+  ],
+  "snebold.cgf": [
+   "platin/snowboard/snebold.cgf",
+   0,
+   false
+  ],
+  "snebold.lzp": [
+   "platin/snowboard/snebold.lzp",
+   0,
+   false
+  ],
+  "snekorn.cgf": [
+   "platin/snowboard/snekorn.cgf",
+   0,
+   false
+  ],
+  "snemand+back+hugo.lzp": [
+   "platin/snowboard/snemand+back+hugo.lzp",
+   0,
+   false
+  ],
+  "snemandgaarselv.lzp": [
+   "platin/snowboard/snemandgaarselv.lzp",
+   0,
+   false
+  ],
+  "snevejr.cgf": [
+   "platin/snowboard/snevejr.cgf",
+   0,
+   false
+  ],
+  "startbaggrund.lzp": [
+   "platin/snowboard/startbaggrund.lzp",
+   0,
+   false
+  ],
+  "startmund.cgf": [
+   "platin/snowboard/startmund.cgf",
+   0,
+   false
+  ],
+  "startmundfinal.cgf": [
+   "platin/snowboard/startmundfinal.cgf",
+   0,
+   false
+  ],
+  "sving1.1.lzp": [
+   "platin/snowboard/sving1.1.lzp",
+   0,
+   false
+  ],
+  "sving1.2.lzp": [
+   "platin/snowboard/sving1.2.lzp",
+   0,
+   false
+  ],
+  "sving1.3.lzp": [
+   "platin/snowboard/sving1.3.lzp",
+   0,
+   false
+  ],
+  "sving1.4.lzp": [
+   "platin/snowboard/sving1.4.lzp",
+   0,
+   false
+  ],
+  "sving2.1.lzp": [
+   "platin/snowboard/sving2.1.lzp",
+   0,
+   false
+  ],
+  "sving2.2.lzp": [
+   "platin/snowboard/sving2.2.lzp",
+   0,
+   false
+  ],
+  "sving2.3.lzp": [
+   "platin/snowboard/sving2.3.lzp",
+   0,
+   false
+  ],
+  "sving2.4.lzp": [
+   "platin/snowboard/sving2.4.lzp",
+   0,
+   false
+  ],
+  "takeh.cgf": [
+   "platin/snowboard/takeh.cgf",
+   0,
+   false
+  ],
+  "takem.cgf": [
+   "platin/snowboard/takem.cgf",
+   0,
+   false
+  ],
+  "takev.cgf": [
+   "platin/snowboard/takev.cgf",
+   0,
+   false
+  ],
+  "tal.cgf": [
+   "platin/snowboard/tal.cgf",
+   0,
+   false
+  ],
+  "tmundsnc.cgf": [
+   "platin/snowboard/tmundsnc.cgf",
+   0,
+   false
+  ],
+  "wrongw.lzp": [
+   "platin/snowboard/wrongw.lzp",
+   0,
+   false
+  ],
+  "bag-normal-st.wav": [
+   "platin/snowboard/bag-normal-st.wav",
+   1399,
+   false
+  ],
+  "bag-super-st.wav": [
+   "platin/snowboard/bag-super-st.wav",
+   1242,
+   false
+  ],
+  "bulder.wav": [
+   "platin/snowboard/bulder.wav",
+   2612,
+   false
+  ],
+  "count.wav": [
+   "platin/snowboard/count.wav",
+   89,
+   false
+  ],
+  "danger!.wav": [
+   "platin/snowboard/danger!.wav",
+   4075,
+   false
+  ],
+  "danger2!.wav": [
+   "platin/snowboard/danger2!.wav",
+   3918,
+   false
+  ],
+  "emptybottles-st.wav": [
+   "platin/snowboard/emptybottles-st.wav",
+   5178,
+   false
+  ],
+  "en-armet.wav": [
+   "platin/snowboard/en-armet.wav",
+   5676,
+   false
+  ],
+  "fly.wav": [
+   "platin/snowboard/fly.wav",
+   958,
+   false
+  ],
+  "fly2.wav": [
+   "platin/snowboard/fly2.wav",
+   399,
+   false
+  ],
+  "fly3.wav": [
+   "platin/snowboard/fly3.wav",
+   443,
+   false
+  ],
+  "glasbreak-st.wav": [
+   "platin/snowboard/glasbreak-st.wav",
+   2537,
+   false
+  ],
+  "harmonka.wav": [
+   "platin/snowboard/harmonka.wav",
+   356,
+   false
+  ],
+  "humm.wav": [
+   "platin/snowboard/humm.wav",
+   551,
+   false
+  ],
+  "kaste-c.wav": [
+   "platin/snowboard/kaste-c.wav",
+   659,
+   false
+  ],
+  "kaste-l.wav": [
+   "platin/snowboard/kaste-l.wav",
+   769,
+   false
+  ],
+  "kaste-r.wav": [
+   "platin/snowboard/kaste-r.wav",
+   697,
+   false
+  ],
+  "kaste.wav": [
+   "platin/snowboard/kaste.wav",
+   805,
+   false
+  ],
+  "kaste2.wav": [
+   "platin/snowboard/kaste2.wav",
+   853,
+   false
+  ],
+  "kffff.wav": [
+   "platin/snowboard/kffff.wav",
+   1513,
+   false
+  ],
+  "knock.wav": [
+   "platin/snowboard/knock.wav",
+   270,
+   false
+  ],
+  "kys.wav": [
+   "platin/snowboard/kys.wav",
+   520,
+   false
+  ],
+  "lavine-lp.wav": [
+   "platin/snowboard/lavine-lp.wav",
+   11868,
+   false
+  ],
+  "marimba-lp.wav": [
+   "platin/snowboard/marimba-lp.wav",
+   10021,
+   false
+  ],
+  "match1.wav": [
+   "platin/snowboard/match1.wav",
+   426,
+   false
+  ],
+  "match2.wav": [
+   "platin/snowboard/match2.wav",
+   594,
+   false
+  ],
+  "moent-rul.wav": [
+   "platin/snowboard/moent-rul.wav",
+   2536,
+   false
+  ],
+  "pop.wav": [
+   "platin/snowboard/pop.wav",
+   131,
+   false
+  ],
+  "scylla.wav": [
+   "platin/snowboard/scylla.wav",
+   4418,
+   false
+  ],
+  "snaske-lp.wav": [
+   "platin/snowboard/snaske-lp.wav",
+   1077,
+   false
+  ],
+  "sne-sus.wav": [
+   "platin/snowboard/sne-sus.wav",
+   13653,
+   false
+  ],
+  "sne-sus2-st-lp.wav": [
+   "platin/snowboard/sne-sus2-st-lp.wav",
+   13189,
+   false
+  ],
+  "upf-shl.wav": [
+   "platin/snowboard/upf-shl.wav",
+   1120,
+   false
+  ],
+  "wind-st-lp.wav": [
+   "platin/snowboard/wind-st-lp.wav",
+   8243,
+   false
+  ],
+  "wush.wav": [
+   "platin/snowboard/wush.wav",
+   1567,
+   false
+  ],
+  "wush1.wav": [
+   "platin/snowboard/wush1.wav",
+   776,
+   false
+  ],
+  "wush2.wav": [
+   "platin/snowboard/wush2.wav",
+   791,
+   false
+  ],
+  "xplo1-lo.wav": [
+   "platin/snowboard/xplo1-lo.wav",
+   2815,
+   false
+  ],
+  "xplo1-lofi.wav": [
+   "platin/snowboard/xplo1-lofi.wav",
+   2827,
+   false
+  ],
+  "xplo1.wav": [
+   "platin/snowboard/xplo1.wav",
+   2386,
+   false
+  ],
+  "xplo2.wav": [
+   "platin/snowboard/xplo2.wav",
+   2162,
+   false
+  ],
+  "xplo3.wav": [
+   "platin/snowboard/xplo3.wav",
+   4545,
+   false
+  ]
+ },
+ "balloon": {
+  "018-01.wav": [
+   "platin/balloon/018-01.wav",
+   4633,
+   false
+  ],
+  "018-02.wav": [
+   "platin/balloon/018-02.wav",
+   5565,
+   false
+  ],
+  "018-04.wav": [
+   "platin/balloon/018-04.wav",
+   5093,
+   false
+  ],
+  "018-05.wav": [
+   "platin/balloon/018-05.wav",
+   2252,
+   false
+  ],
+  "018-06.wav": [
+   "platin/balloon/018-06.wav",
+   4119,
+   false
+  ],
+  "018-07.wav": [
+   "platin/balloon/018-07.wav",
+   3135,
+   false
+  ],
+  "018-08.wav": [
+   "platin/balloon/018-08.wav",
+   2136,
+   false
+  ],
+  "018-09.wav": [
+   "platin/balloon/018-09.wav",
+   3303,
+   false
+  ],
+  "018-10.wav": [
+   "platin/balloon/018-10.wav",
+   2893,
+   false
+  ],
+  "018-11.wav": [
+   "platin/balloon/018-11.wav",
+   2661,
+   false
+  ],
+  "018-12.wav": [
+   "platin/balloon/018-12.wav",
+   3271,
+   false
+  ],
+  "018-13.wav": [
+   "platin/balloon/018-13.wav",
+   2856,
+   false
+  ],
+  "018-14.wav": [
+   "platin/balloon/018-14.wav",
+   2875,
+   false
+  ],
+  "018-15.wav": [
+   "platin/balloon/018-15.wav",
+   5939,
+   false
+  ],
+  "018-16.wav": [
+   "platin/balloon/018-16.wav",
+   3431,
+   false
+  ],
+  "018-17.wav": [
+   "platin/balloon/018-17.wav",
+   1165,
+   false
+  ],
+  "018-19.wav": [
+   "platin/balloon/018-19.wav",
+   2822,
+   false
+  ],
+  "018-02.oos": [
+   "platin/balloon/018-02.oos",
+   0,
+   false
+  ],
+  "018-05.oos": [
+   "platin/balloon/018-05.oos",
+   0,
+   false
+  ],
+  "018-06.oos": [
+   "platin/balloon/018-06.oos",
+   0,
+   false
+  ],
+  "018-07.oos": [
+   "platin/balloon/018-07.oos",
+   0,
+   false
+  ],
+  "018-08.oos": [
+   "platin/balloon/018-08.oos",
+   0,
+   false
+  ],
+  "018-09.oos": [
+   "platin/balloon/018-09.oos",
+   0,
+   false
+  ],
+  "018-10.oos": [
+   "platin/balloon/018-10.oos",
+   0,
+   false
+  ],
+  "018-13.oos": [
+   "platin/balloon/018-13.oos",
+   0,
+   false
+  ],
+  "018-14.oos": [
+   "platin/balloon/018-14.oos",
+   0,
+   false
+  ],
+  "018-15.oos": [
+   "platin/balloon/018-15.oos",
+   0,
+   false
+  ],
+  "018-16.oos": [
+   "platin/balloon/018-16.oos",
+   0,
+   false
+  ],
+  "2dbackground.cgf": [
+   "platin/balloon/2dbackground.cgf",
+   0,
+   false
+  ],
+  "2dgyngeny_final3.cgf": [
+   "platin/balloon/2dgyngeny_final3.cgf",
+   0,
+   false
+  ],
+  "2dgyngeny_maske3.cgf": [
+   "platin/balloon/2dgyngeny_maske3.cgf",
+   0,
+   false
+  ],
+  "2dhugostand.cgf": [
+   "platin/balloon/2dhugostand.cgf",
+   0,
+   false
+  ],
+  "2dkiggened.cgf": [
+   "platin/balloon/2dkiggened.cgf",
+   0,
+   false
+  ],
+  "2dpusteh.cgf": [
+   "platin/balloon/2dpusteh.cgf",
+   0,
+   false
+  ],
+  "2dpustev.cgf": [
+   "platin/balloon/2dpustev.cgf",
+   0,
+   false
+  ],
+  "2dsten1.cgf": [
+   "platin/balloon/2dsten1.cgf",
+   0,
+   false
+  ],
+  "2dsten2.cgf": [
+   "platin/balloon/2dsten2.cgf",
+   0,
+   false
+  ],
+  "3dgynge_bruges2.cgf": [
+   "platin/balloon/3dgynge_bruges2.cgf",
+   0,
+   false
+  ],
+  "3dgynge_kurv.cgf": [
+   "platin/balloon/3dgynge_kurv.cgf",
+   0,
+   false
+  ],
+  "3dstand.cgf": [
+   "platin/balloon/3dstand.cgf",
+   0,
+   false
+  ],
+  "background.lzp": [
+   "platin/balloon/background.lzp",
+   0,
+   false
+  ],
+  "background2.lzp": [
+   "platin/balloon/background2.lzp",
+   0,
+   false
+  ],
+  "baggrund_final.lzp": [
+   "platin/balloon/baggrund_final.lzp",
+   0,
+   false
+  ],
+  "ballondale.lzp": [
+   "platin/balloon/ballondale.lzp",
+   0,
+   false
+  ],
+  "banke_paa_skaerm.lzp": [
+   "platin/balloon/banke_paa_skaerm.lzp",
+   0,
+   false
+  ],
+  "banke_paa_skaerm_munde.cgf": [
+   "platin/balloon/banke_paa_skaerm_munde.cgf",
+   0,
+   false
+  ],
+  "droemme.lzp": [
+   "platin/balloon/droemme.lzp",
+   0,
+   false
+  ],
+  "eksplosion.cgf": [
+   "platin/balloon/eksplosion.cgf",
+   0,
+   false
+  ],
+  "flamme.cgf": [
+   "platin/balloon/flamme.cgf",
+   0,
+   false
+  ],
+  "flamme_lille.cgf": [
+   "platin/balloon/flamme_lille.cgf",
+   0,
+   false
+  ],
+  "flamme_stor.cgf": [
+   "platin/balloon/flamme_stor.cgf",
+   0,
+   false
+  ],
+  "hugosmallmund2.cgf": [
+   "platin/balloon/hugosmallmund2.cgf",
+   0,
+   false
+  ],
+  "hugo_hive.cgf": [
+   "platin/balloon/hugo_hive.cgf",
+   0,
+   false
+  ],
+  "hugo_negermund.cgf": [
+   "platin/balloon/hugo_negermund.cgf",
+   0,
+   false
+  ],
+  "hugo_pusteh.cgf": [
+   "platin/balloon/hugo_pusteh.cgf",
+   0,
+   false
+  ],
+  "hugo_pustev.cgf": [
+   "platin/balloon/hugo_pustev.cgf",
+   0,
+   false
+  ],
+  "hugo_setilbage.cgf": [
+   "platin/balloon/hugo_setilbage.cgf",
+   0,
+   false
+  ],
+  "hugo_setilbagev.cgf": [
+   "platin/balloon/hugo_setilbagev.cgf",
+   0,
+   false
+  ],
+  "hugo_venderundt.cgf": [
+   "platin/balloon/hugo_venderundt.cgf",
+   0,
+   false
+  ],
+  "intro.lzp": [
+   "platin/balloon/intro.lzp",
+   0,
+   false
+  ],
+  "intro_munde.cgf": [
+   "platin/balloon/intro_munde.cgf",
+   0,
+   false
+  ],
+  "koglekast_final+.lzp": [
+   "platin/balloon/koglekast_final+.lzp",
+   0,
+   false
+  ],
+  "marionet_final.lzp": [
+   "platin/balloon/marionet_final.lzp",
+   0,
+   false
+  ],
+  "ned_i_taagen.lzp": [
+   "platin/balloon/ned_i_taagen.lzp",
+   0,
+   false
+  ],
+  "negerbrand_final.lzp": [
+   "platin/balloon/negerbrand_final.lzp",
+   0,
+   false
+  ],
+  "outro.lzp": [
+   "platin/balloon/outro.lzp",
+   0,
+   false
+  ],
+  "outroflammecycle.cgf": [
+   "platin/balloon/outroflammecycle.cgf",
+   0,
+   false
+  ],
+  "outromunde.cgf": [
+   "platin/balloon/outromunde.cgf",
+   0,
+   false
+  ],
+  "overlaegger.lzp": [
+   "platin/balloon/overlaegger.lzp",
+   0,
+   false
+  ],
+  "overlaegger_mundsync.cgf": [
+   "platin/balloon/overlaegger_mundsync.cgf",
+   0,
+   false
+  ],
+  "overlaegger_pufsky.cgf": [
+   "platin/balloon/overlaegger_pufsky.cgf",
+   0,
+   false
+  ],
+  "pile.cgf": [
+   "platin/balloon/pile.cgf",
+   0,
+   false
+  ],
+  "scoretal.cgf": [
+   "platin/balloon/scoretal.cgf",
+   0,
+   false
+  ],
+  "stenskred.lzp": [
+   "platin/balloon/stenskred.lzp",
+   0,
+   false
+  ],
+  "stenskred_mundsync.cgf": [
+   "platin/balloon/stenskred_mundsync.cgf",
+   0,
+   false
+  ],
+  "stortale_final.cgf": [
+   "platin/balloon/stortale_final.cgf",
+   0,
+   false
+  ],
+  "underlaegger.lzp": [
+   "platin/balloon/underlaegger.lzp",
+   0,
+   false
+  ],
+  "underlaegger_krop2.cgf": [
+   "platin/balloon/underlaegger_krop2.cgf",
+   0,
+   false
+  ],
+  "underlaegger_munde2.cgf": [
+   "platin/balloon/underlaegger_munde2.cgf",
+   0,
+   false
+  ],
+  "zoommodgrensaekhoejre.cgf": [
+   "platin/balloon/zoommodgrensaekhoejre.cgf",
+   0,
+   false
+  ],
+  "zoommodgrensaekvenstre.cgf": [
+   "platin/balloon/zoommodgrensaekvenstre.cgf",
+   0,
+   false
+  ],
+  "zoommodhula.cgf": [
+   "platin/balloon/zoommodhula.cgf",
+   0,
+   false
+  ],
+  "zoommodhulb.cgf": [
+   "platin/balloon/zoommodhulb.cgf",
+   0,
+   false
+  ],
+  "zoommodhulsaekhoejre.cgf": [
+   "platin/balloon/zoommodhulsaekhoejre.cgf",
+   0,
+   false
+  ],
+  "zoommodhulsaekvenstre.cgf": [
+   "platin/balloon/zoommodhulsaekvenstre.cgf",
+   0,
+   false
+  ],
+  "zoommodovera.cgf": [
+   "platin/balloon/zoommodovera.cgf",
+   0,
+   false
+  ],
+  "19-17.wav": [
+   "platin/balloon/19-17.wav",
+   888,
+   false
+  ],
+  "28_banke.wav": [
+   "platin/balloon/28_banke.wav",
+   177,
+   false
+  ],
+  "aaaaa.wav": [
+   "platin/balloon/aaaaa.wav",
+   1658,
+   false
+  ],
+  "afgang.wav": [
+   "platin/balloon/afgang.wav",
+   525,
+   false
+  ],
+  "baggrund.wav": [
+   "platin/balloon/baggrund.wav",
+   3820,
+   false
+  ],
+  "baldingl.wav": [
+   "platin/balloon/baldingl.wav",
+   2724,
+   false
+  ],
+  "beethov.wav": [
+   "platin/balloon/beethov.wav",
+   3178,
+   false
+  ],
+  "biplane.wav": [
+   "platin/balloon/biplane.wav",
+   6182,
+   false
+  ],
+  "body1.wav": [
+   "platin/balloon/body1.wav",
+   662,
+   false
+  ],
+  "booooo.wav": [
+   "platin/balloon/booooo.wav",
+   3274,
+   false
+  ],
+  "crow3.wav": [
+   "platin/balloon/crow3.wav",
+   1497,
+   false
+  ],
+  "dco7.wav": [
+   "platin/balloon/dco7.wav",
+   1849,
+   false
+  ],
+  "dingle.wav": [
+   "platin/balloon/dingle.wav",
+   4074,
+   false
+  ],
+  "ex2.wav": [
+   "platin/balloon/ex2.wav",
+   4194,
+   false
+  ],
+  "fanfare.wav": [
+   "platin/balloon/fanfare.wav",
+   5800,
+   false
+  ],
+  "fire.wav": [
+   "platin/balloon/fire.wav",
+   4251,
+   false
+  ],
+  "flapre.wav": [
+   "platin/balloon/flapre.wav",
+   2516,
+   false
+  ],
+  "flush.wav": [
+   "platin/balloon/flush.wav",
+   1641,
+   false
+  ],
+  "hit4.wav": [
+   "platin/balloon/hit4.wav",
+   922,
+   false
+  ],
+  "hit7.wav": [
+   "platin/balloon/hit7.wav",
+   892,
+   false
+  ],
+  "htreeup.wav": [
+   "platin/balloon/htreeup.wav",
+   8001,
+   false
+  ],
+  "impact2.wav": [
+   "platin/balloon/impact2.wav",
+   300,
+   false
+  ],
+  "kravle.wav": [
+   "platin/balloon/kravle.wav",
+   251,
+   false
+  ],
+  "lsd.wav": [
+   "platin/balloon/lsd.wav",
+   9641,
+   false
+  ],
+  "majonet.wav": [
+   "platin/balloon/majonet.wav",
+   2305,
+   false
+  ],
+  "mtreerev.wav": [
+   "platin/balloon/mtreerev.wav",
+   5412,
+   false
+  ],
+  "punch2.wav": [
+   "platin/balloon/punch2.wav",
+   401,
+   false
+  ],
+  "pust.wav": [
+   "platin/balloon/pust.wav",
+   2199,
+   false
+  ],
+  "ritz.wav": [
+   "platin/balloon/ritz.wav",
+   1453,
+   false
+  ],
+  "rumble.wav": [
+   "platin/balloon/rumble.wav",
+   19910,
+   false
+  ],
+  "sfx115.wav": [
+   "platin/balloon/sfx115.wav",
+   91,
+   false
+  ],
+  "sfx128.wav": [
+   "platin/balloon/sfx128.wav",
+   1257,
+   false
+  ],
+  "sfx134.wav": [
+   "platin/balloon/sfx134.wav",
+   1361,
+   false
+  ],
+  "sfx135.wav": [
+   "platin/balloon/sfx135.wav",
+   2741,
+   false
+  ],
+  "sfx1352.wav": [
+   "platin/balloon/sfx1352.wav",
+   1492,
+   false
+  ],
+  "sfx147.wav": [
+   "platin/balloon/sfx147.wav",
+   2517,
+   false
+  ],
+  "sfx51.wav": [
+   "platin/balloon/sfx51.wav",
+   207,
+   false
+  ],
+  "sfx57.wav": [
+   "platin/balloon/sfx57.wav",
+   1369,
+   false
+  ],
+  "sfx64.wav": [
+   "platin/balloon/sfx64.wav",
+   770,
+   false
+  ],
+  "sfx86.wav": [
+   "platin/balloon/sfx86.wav",
+   4473,
+   false
+  ],
+  "slask.wav": [
+   "platin/balloon/slask.wav",
+   433,
+   false
+  ],
+  "spaende.wav": [
+   "platin/balloon/spaende.wav",
+   2260,
+   false
+  ],
+  "streak2.wav": [
+   "platin/balloon/streak2.wav",
+   404,
+   false
+  ],
+  "streak3.wav": [
+   "platin/balloon/streak3.wav",
+   480,
+   false
+  ],
+  "susen.wav": [
+   "platin/balloon/susen.wav",
+   7555,
+   false
+  ],
+  "svup.wav": [
+   "platin/balloon/svup.wav",
+   541,
+   false
+  ],
+  "taage2.wav": [
+   "platin/balloon/taage2.wav",
+   12825,
+   false
+  ],
+  "thunder.wav": [
+   "platin/balloon/thunder.wav",
+   6543,
+   false
+  ],
+  "tympani.wav": [
+   "platin/balloon/tympani.wav",
+   4335,
+   false
+  ],
+  "uiii.wav": [
+   "platin/balloon/uiii.wav",
+   992,
+   false
+  ],
+  "018-03.wav": [
+   "platin/balloon/018-03.wav",
+   999,
+   false
+  ],
+  "018-18.wav": [
+   "platin/balloon/018-18.wav",
+   1553,
+   false
+  ],
+  "018-20.wav": [
+   "platin/balloon/018-20.wav",
+   999,
+   false
+  ]
+ },
+ "dolmen": {
+  "019-01.oos": [
+   "platin/dolmen/019-01.oos",
+   0,
+   false
+  ],
+  "019-01.wav": [
+   "platin/dolmen/019-01.wav",
+   4315,
+   false
+  ],
+  "019-02.wav": [
+   "platin/dolmen/019-02.wav",
+   1835,
+   false
+  ],
+  "019-03.wav": [
+   "platin/dolmen/019-03.wav",
+   1265,
+   false
+  ],
+  "019-04.wav": [
+   "platin/dolmen/019-04.wav",
+   3617,
+   false
+  ],
+  "019-05.oos": [
+   "platin/dolmen/019-05.oos",
+   0,
+   false
+  ],
+  "019-05.wav": [
+   "platin/dolmen/019-05.wav",
+   1913,
+   false
+  ],
+  "019-05a.wav": [
+   "platin/dolmen/019-05a.wav",
+   2995,
+   false
+  ],
+  "019-05b.wav": [
+   "platin/dolmen/019-05b.wav",
+   3135,
+   false
+  ],
+  "019-06.oos": [
+   "platin/dolmen/019-06.oos",
+   0,
+   false
+  ],
+  "019-06.wav": [
+   "platin/dolmen/019-06.wav",
+   3031,
+   false
+  ],
+  "019-09.oos": [
+   "platin/dolmen/019-09.oos",
+   0,
+   false
+  ],
+  "019-09.wav": [
+   "platin/dolmen/019-09.wav",
+   2668,
+   false
+  ],
+  "019-10.oos": [
+   "platin/dolmen/019-10.oos",
+   0,
+   false
+  ],
+  "019-10.wav": [
+   "platin/dolmen/019-10.wav",
+   6435,
+   false
+  ],
+  "019-11.oos": [
+   "platin/dolmen/019-11.oos",
+   0,
+   false
+  ],
+  "019-11.wav": [
+   "platin/dolmen/019-11.wav",
+   3372,
+   false
+  ],
+  "019-12.oos": [
+   "platin/dolmen/019-12.oos",
+   0,
+   false
+  ],
+  "019-12.wav": [
+   "platin/dolmen/019-12.wav",
+   3392,
+   false
+  ],
+  "019-13.oos": [
+   "platin/dolmen/019-13.oos",
+   0,
+   false
+  ],
+  "019-13.wav": [
+   "platin/dolmen/019-13.wav",
+   3224,
+   false
+  ],
+  "arrival+both.lzp": [
+   "platin/dolmen/arrival+both.lzp",
+   0,
+   false
+  ],
+  "arrival+left.lzp": [
+   "platin/dolmen/arrival+left.lzp",
+   0,
+   false
+  ],
+  "arrival+right.lzp": [
+   "platin/dolmen/arrival+right.lzp",
+   0,
+   false
+  ],
+  "departure+both.lzp": [
+   "platin/dolmen/departure+both.lzp",
+   0,
+   false
+  ],
+  "departure+left.lzp": [
+   "platin/dolmen/departure+left.lzp",
+   0,
+   false
+  ],
+  "departure+right.lzp": [
+   "platin/dolmen/departure+right.lzp",
+   0,
+   false
+  ],
+  "buttons-hi.cgf": [
+   "platin/dolmen/buttons-hi.cgf",
+   0,
+   false
+  ],
+  "buttons.cgf": [
+   "platin/dolmen/buttons.cgf",
+   0,
+   false
+  ],
+  "lives.cgf": [
+   "platin/dolmen/lives.cgf",
+   0,
+   false
+  ],
+  "numbers.cgf": [
+   "platin/dolmen/numbers.cgf",
+   0,
+   false
+  ],
+  "cabin+tunnel+down.lzp": [
+   "platin/dolmen/cabin+tunnel+down.lzp",
+   0,
+   false
+  ],
+  "cabin+tunnel+up.lzp": [
+   "platin/dolmen/cabin+tunnel+up.lzp",
+   0,
+   false
+  ],
+  "cabin+wall+down.lzp": [
+   "platin/dolmen/cabin+wall+down.lzp",
+   0,
+   false
+  ],
+  "cabin+wall+up.lzp": [
+   "platin/dolmen/cabin+wall+up.lzp",
+   0,
+   false
+  ],
+  "nocabin+down.lzp": [
+   "platin/dolmen/nocabin+down.lzp",
+   0,
+   false
+  ],
+  "nocabin+up.lzp": [
+   "platin/dolmen/nocabin+up.lzp",
+   0,
+   false
+  ],
+  "tongue-remover.cgf": [
+   "platin/dolmen/tongue-remover.cgf",
+   0,
+   false
+  ],
+  "hugo.cgf": [
+   "platin/dolmen/hugo.cgf",
+   0,
+   false
+  ],
+  "lift-tiles.cgf": [
+   "platin/dolmen/lift-tiles.cgf",
+   0,
+   false
+  ],
+  "map-background.cgf": [
+   "platin/dolmen/map-background.cgf",
+   0,
+   false
+  ],
+  "map-tiles.cgf": [
+   "platin/dolmen/map-tiles.cgf",
+   0,
+   false
+  ],
+  "water-tiles.cgf": [
+   "platin/dolmen/water-tiles.cgf",
+   0,
+   false
+  ],
+  "sack.cgf": [
+   "platin/dolmen/sack.cgf",
+   0,
+   false
+  ],
+  "skull.cgf": [
+   "platin/dolmen/skull.cgf",
+   0,
+   false
+  ],
+  "death-by-dragon.lzp": [
+   "platin/dolmen/death-by-dragon.lzp",
+   0,
+   false
+  ],
+  "death-by-skull+match.cgf": [
+   "platin/dolmen/death-by-skull+match.cgf",
+   0,
+   false
+  ],
+  "death-by-skull+speak.lzp": [
+   "platin/dolmen/death-by-skull+speak.lzp",
+   0,
+   false
+  ],
+  "death-by-skull.lzp": [
+   "platin/dolmen/death-by-skull.lzp",
+   0,
+   false
+  ],
+  "death-by-water+speak.lzp": [
+   "platin/dolmen/death-by-water+speak.lzp",
+   0,
+   false
+  ],
+  "death-by-water.lzp": [
+   "platin/dolmen/death-by-water.lzp",
+   0,
+   false
+  ],
+  "intro+speak.lzp": [
+   "platin/dolmen/intro+speak.lzp",
+   0,
+   false
+  ],
+  "intro.lzp": [
+   "platin/dolmen/intro.lzp",
+   0,
+   false
+  ],
+  "outro+speak.lzp": [
+   "platin/dolmen/outro+speak.lzp",
+   0,
+   false
+  ],
+  "outro.lzp": [
+   "platin/dolmen/outro.lzp",
+   0,
+   false
+  ],
+  "player-introduction.cgf": [
+   "platin/dolmen/player-introduction.cgf",
+   0,
+   false
+  ],
+  "post-death+knock.cgf": [
+   "platin/dolmen/post-death+knock.cgf",
+   0,
+   false
+  ],
+  "post-death+speak.cgf": [
+   "platin/dolmen/post-death+speak.cgf",
+   0,
+   false
+  ],
+  "dragon-left+attack.lzp": [
+   "platin/dolmen/dragon-left+attack.lzp",
+   0,
+   false
+  ],
+  "dragon-left.lzp": [
+   "platin/dolmen/dragon-left.lzp",
+   0,
+   false
+  ],
+  "dragon-right+attack.lzp": [
+   "platin/dolmen/dragon-right+attack.lzp",
+   0,
+   false
+  ],
+  "dragon-right.lzp": [
+   "platin/dolmen/dragon-right.lzp",
+   0,
+   false
+  ],
+  "lift-cabin+tunnel.lzp": [
+   "platin/dolmen/lift-cabin+tunnel.lzp",
+   0,
+   false
+  ],
+  "lift-cabin+wall.lzp": [
+   "platin/dolmen/lift-cabin+wall.lzp",
+   0,
+   false
+  ],
+  "lift-nocabin.lzp": [
+   "platin/dolmen/lift-nocabin.lzp",
+   0,
+   false
+  ],
+  "ordinary+tunnel.lzp": [
+   "platin/dolmen/ordinary+tunnel.lzp",
+   0,
+   false
+  ],
+  "rope-down+tunnel.lzp": [
+   "platin/dolmen/rope-down+tunnel.lzp",
+   0,
+   false
+  ],
+  "rope-down+wall.lzp": [
+   "platin/dolmen/rope-down+wall.lzp",
+   0,
+   false
+  ],
+  "rope-up+tunnel.lzp": [
+   "platin/dolmen/rope-up+tunnel.lzp",
+   0,
+   false
+  ],
+  "rope-up+wall.lzp": [
+   "platin/dolmen/rope-up+wall.lzp",
+   0,
+   false
+  ],
+  "activate-down-left.cgf": [
+   "platin/dolmen/activate-down-left.cgf",
+   0,
+   false
+  ],
+  "activate-down-right.cgf": [
+   "platin/dolmen/activate-down-right.cgf",
+   0,
+   false
+  ],
+  "activate-up-left.cgf": [
+   "platin/dolmen/activate-up-left.cgf",
+   0,
+   false
+  ],
+  "activate-up-right.cgf": [
+   "platin/dolmen/activate-up-right.cgf",
+   0,
+   false
+  ],
+  "leave-left.cgf": [
+   "platin/dolmen/leave-left.cgf",
+   0,
+   false
+  ],
+  "leave-right.cgf": [
+   "platin/dolmen/leave-right.cgf",
+   0,
+   false
+  ],
+  "turn-left.cgf": [
+   "platin/dolmen/turn-left.cgf",
+   0,
+   false
+  ],
+  "turn-right.cgf": [
+   "platin/dolmen/turn-right.cgf",
+   0,
+   false
+  ],
+  "down+east.lzp": [
+   "platin/dolmen/down+east.lzp",
+   0,
+   false
+  ],
+  "down+west.lzp": [
+   "platin/dolmen/down+west.lzp",
+   0,
+   false
+  ],
+  "down-east+east.lzp": [
+   "platin/dolmen/down-east+east.lzp",
+   0,
+   false
+  ],
+  "down-west+west.lzp": [
+   "platin/dolmen/down-west+west.lzp",
+   0,
+   false
+  ],
+  "down.lzp": [
+   "platin/dolmen/down.lzp",
+   0,
+   false
+  ],
+  "up+east.lzp": [
+   "platin/dolmen/up+east.lzp",
+   0,
+   false
+  ],
+  "up+west.lzp": [
+   "platin/dolmen/up+west.lzp",
+   0,
+   false
+  ],
+  "up-east+east.lzp": [
+   "platin/dolmen/up-east+east.lzp",
+   0,
+   false
+  ],
+  "up-west+west.lzp": [
+   "platin/dolmen/up-west+west.lzp",
+   0,
+   false
+  ],
+  "up.lzp": [
+   "platin/dolmen/up.lzp",
+   0,
+   false
+  ],
+  "activate-lift+down.cgf": [
+   "platin/dolmen/activate-lift+down.cgf",
+   0,
+   false
+  ],
+  "activate-lift+up.cgf": [
+   "platin/dolmen/activate-lift+up.cgf",
+   0,
+   false
+  ],
+  "dragon-left-duck.cgf": [
+   "platin/dolmen/dragon-left-duck.cgf",
+   0,
+   false
+  ],
+  "dragon-right-duck.cgf": [
+   "platin/dolmen/dragon-right-duck.cgf",
+   0,
+   false
+  ],
+  "gasp.cgf": [
+   "platin/dolmen/gasp.cgf",
+   0,
+   false
+  ],
+  "jump-left-to-right.cgf": [
+   "platin/dolmen/jump-left-to-right.cgf",
+   0,
+   false
+  ],
+  "jump-right-to-left.cgf": [
+   "platin/dolmen/jump-right-to-left.cgf",
+   0,
+   false
+  ],
+  "pickup.cgf": [
+   "platin/dolmen/pickup.cgf",
+   0,
+   false
+  ],
+  "rope-down-left.cgf": [
+   "platin/dolmen/rope-down-left.cgf",
+   0,
+   false
+  ],
+  "rope-down-right.cgf": [
+   "platin/dolmen/rope-down-right.cgf",
+   0,
+   false
+  ],
+  "rope-down.cgf": [
+   "platin/dolmen/rope-down.cgf",
+   0,
+   false
+  ],
+  "rope-hole-jump.cgf": [
+   "platin/dolmen/rope-hole-jump.cgf",
+   0,
+   false
+  ],
+  "rope-up-left.cgf": [
+   "platin/dolmen/rope-up-left.cgf",
+   0,
+   false
+  ],
+  "rope-up-right.cgf": [
+   "platin/dolmen/rope-up-right.cgf",
+   0,
+   false
+  ],
+  "rope-up.cgf": [
+   "platin/dolmen/rope-up.cgf",
+   0,
+   false
+  ],
+  "skull-death.cgf": [
+   "platin/dolmen/skull-death.cgf",
+   0,
+   false
+  ],
+  "stand.cgf": [
+   "platin/dolmen/stand.cgf",
+   0,
+   false
+  ],
+  "turn-away.cgf": [
+   "platin/dolmen/turn-away.cgf",
+   0,
+   false
+  ],
+  "turn-half.cgf": [
+   "platin/dolmen/turn-half.cgf",
+   0,
+   false
+  ],
+  "turn-towards+walk.cgf": [
+   "platin/dolmen/turn-towards+walk.cgf",
+   0,
+   false
+  ],
+  "walk.cgf": [
+   "platin/dolmen/walk.cgf",
+   0,
+   false
+  ],
+  "afgang.wav": [
+   "platin/dolmen/afgang.wav",
+   525,
+   false
+  ],
+  "boink.wav": [
+   "platin/dolmen/boink.wav",
+   321,
+   false
+  ],
+  "ddrypx.wav": [
+   "platin/dolmen/ddrypx.wav",
+   2850,
+   false
+  ],
+  "elevator-modified.wav": [
+   "platin/dolmen/elevator-modified.wav",
+   3323,
+   false
+  ],
+  "glascrsh.wav": [
+   "platin/dolmen/glascrsh.wav",
+   1596,
+   false
+  ],
+  "gurgle.wav": [
+   "platin/dolmen/gurgle.wav",
+   967,
+   false
+  ],
+  "hugo-jump-0.wav": [
+   "platin/dolmen/hugo-jump-0.wav",
+   307,
+   false
+  ],
+  "hugo-jump-1.wav": [
+   "platin/dolmen/hugo-jump-1.wav",
+   347,
+   false
+  ],
+  "hugo-walk.wav": [
+   "platin/dolmen/hugo-walk.wav",
+   2218,
+   false
+  ],
+  "impact2.wav": [
+   "platin/dolmen/impact2.wav",
+   833,
+   false
+  ],
+  "lift-activate.wav": [
+   "platin/dolmen/lift-activate.wav",
+   547,
+   false
+  ],
+  "lsd.wav": [
+   "platin/dolmen/lsd.wav",
+   9641,
+   false
+  ],
+  "lukke.wav": [
+   "platin/dolmen/lukke.wav",
+   4082,
+   false
+  ],
+  "organ.wav": [
+   "platin/dolmen/organ.wav",
+   6362,
+   false
+  ],
+  "pumpkinclose.wav": [
+   "platin/dolmen/pumpkinclose.wav",
+   2896,
+   false
+  ],
+  "rushing.wav": [
+   "platin/dolmen/rushing.wav",
+   3852,
+   false
+  ],
+  "sfx128.wav": [
+   "platin/dolmen/sfx128.wav",
+   1257,
+   false
+  ],
+  "sfx57.wav": [
+   "platin/dolmen/sfx57.wav",
+   1369,
+   false
+  ],
+  "sfx58.wav": [
+   "platin/dolmen/sfx58.wav",
+   191,
+   false
+  ],
+  "sfx71.wav": [
+   "platin/dolmen/sfx71.wav",
+   4452,
+   false
+  ],
+  "sfx86.wav": [
+   "platin/dolmen/sfx86.wav",
+   4473,
+   false
+  ],
+  "skull-open.wav": [
+   "platin/dolmen/skull-open.wav",
+   586,
+   false
+  ],
+  "spas.wav": [
+   "platin/dolmen/spas.wav",
+   744,
+   false
+  ],
+  "splash.wav": [
+   "platin/dolmen/splash.wav",
+   2802,
+   false
+  ],
+  "svup.wav": [
+   "platin/dolmen/svup.wav",
+   437,
+   false
+  ],
+  "taendstik-knitre.wav": [
+   "platin/dolmen/taendstik-knitre.wav",
+   2048,
+   false
+  ],
+  "tandstik.wav": [
+   "platin/dolmen/tandstik.wav",
+   270,
+   false
+  ],
+  "thunder.wav": [
+   "platin/dolmen/thunder.wav",
+   6543,
+   false
+  ],
+  "tiger1.wav": [
+   "platin/dolmen/tiger1.wav",
+   3704,
+   false
+  ],
+  "tstikker.wav": [
+   "platin/dolmen/tstikker.wav",
+   3925,
+   false
+  ],
+  "underwater-bubble.wav": [
+   "platin/dolmen/underwater-bubble.wav",
+   3703,
+   false
+  ]
+ },
+ "nimbus": {
+  "bgafstikkerh.lzp": [
+   "platin/nimbus/bgafstikkerh.lzp",
+   0,
+   false
+  ],
+  "bgafstikkerv.lzp": [
+   "platin/nimbus/bgafstikkerv.lzp",
+   0,
+   false
+  ],
+  "bgblindgyde.lzp": [
+   "platin/nimbus/bgblindgyde.lzp",
+   0,
+   false
+  ],
+  "bghulh.lzp": [
+   "platin/nimbus/bghulh.lzp",
+   0,
+   false
+  ],
+  "bghulv.lzp": [
+   "platin/nimbus/bghulv.lzp",
+   0,
+   false
+  ],
+  "bgnormal.lzp": [
+   "platin/nimbus/bgnormal.lzp",
+   0,
+   false
+  ],
+  "bgslut.lzp": [
+   "platin/nimbus/bgslut.lzp",
+   0,
+   false
+  ],
+  "csbaeverdoed.lzp": [
+   "platin/nimbus/csbaeverdoed.lzp",
+   0,
+   false
+  ],
+  "csblindvej.lzp": [
+   "platin/nimbus/csblindvej.lzp",
+   0,
+   false
+  ],
+  "csgeddoed.lzp": [
+   "platin/nimbus/csgeddoed.lzp",
+   0,
+   false
+  ],
+  "cshugoihullet.lzp": [
+   "platin/nimbus/cshugoihullet.lzp",
+   0,
+   false
+  ],
+  "cshugovaelter.lzp": [
+   "platin/nimbus/cshugovaelter.lzp",
+   0,
+   false
+  ],
+  "csintrotale.lzp": [
+   "platin/nimbus/csintrotale.lzp",
+   0,
+   false
+  ],
+  "csstendoed.lzp": [
+   "platin/nimbus/csstendoed.lzp",
+   0,
+   false
+  ],
+  "hugobenzinsamlop.cgf": [
+   "platin/nimbus/hugobenzinsamlop.cgf",
+   0,
+   false
+  ],
+  "hugobrugerhornet.cgf": [
+   "platin/nimbus/hugobrugerhornet.cgf",
+   0,
+   false
+  ],
+  "hugohop.cgf": [
+   "platin/nimbus/hugohop.cgf",
+   0,
+   false
+  ],
+  "hugohoste.cgf": [
+   "platin/nimbus/hugohoste.cgf",
+   0,
+   false
+  ],
+  "hugonormal.cgf": [
+   "platin/nimbus/hugonormal.cgf",
+   0,
+   false
+  ],
+  "hugorammesten.cgf": [
+   "platin/nimbus/hugorammesten.cgf",
+   0,
+   false
+  ],
+  "hugoskraatale.cgf": [
+   "platin/nimbus/hugoskraatale.cgf",
+   0,
+   false
+  ],
+  "hugotomgang.cgf": [
+   "platin/nimbus/hugotomgang.cgf",
+   0,
+   false
+  ],
+  "hugovende.cgf": [
+   "platin/nimbus/hugovende.cgf",
+   0,
+   false
+  ],
+  "objbenzin+kurv.cgf": [
+   "platin/nimbus/objbenzin+kurv.cgf",
+   0,
+   false
+  ],
+  "objbenzinalarm.cgf": [
+   "platin/nimbus/objbenzinalarm.cgf",
+   0,
+   false
+  ],
+  "objbenzindunk.cgf": [
+   "platin/nimbus/objbenzindunk.cgf",
+   0,
+   false
+  ],
+  "objbenzindunk2.cgf": [
+   "platin/nimbus/objbenzindunk2.cgf",
+   0,
+   false
+  ],
+  "objbenzinkurv.cgf": [
+   "platin/nimbus/objbenzinkurv.cgf",
+   0,
+   false
+  ],
+  "objbenzinkurv2.cgf": [
+   "platin/nimbus/objbenzinkurv2.cgf",
+   0,
+   false
+  ],
+  "objbuttons.cgf": [
+   "platin/nimbus/objbuttons.cgf",
+   0,
+   false
+  ],
+  "objged.cgf": [
+   "platin/nimbus/objged.cgf",
+   0,
+   false
+  ],
+  "objgedhojre.cgf": [
+   "platin/nimbus/objgedhojre.cgf",
+   0,
+   false
+  ],
+  "objgedspring.cgf": [
+   "platin/nimbus/objgedspring.cgf",
+   0,
+   false
+  ],
+  "objgedspringh.cgf": [
+   "platin/nimbus/objgedspringh.cgf",
+   0,
+   false
+  ],
+  "objhugolife.cgf": [
+   "platin/nimbus/objhugolife.cgf",
+   0,
+   false
+  ],
+  "objkorth.cgf": [
+   "platin/nimbus/objkorth.cgf",
+   0,
+   false
+  ],
+  "objkortv.cgf": [
+   "platin/nimbus/objkortv.cgf",
+   0,
+   false
+  ],
+  "objmap.cgf": [
+   "platin/nimbus/objmap.cgf",
+   0,
+   false
+  ],
+  "objmap.lzp": [
+   "platin/nimbus/objmap.lzp",
+   0,
+   false
+  ],
+  "objmapx.cgf": [
+   "platin/nimbus/objmapx.cgf",
+   0,
+   false
+  ],
+  "objpetrolgauge.cgf": [
+   "platin/nimbus/objpetrolgauge.cgf",
+   0,
+   false
+  ],
+  "objrampeh.cgf": [
+   "platin/nimbus/objrampeh.cgf",
+   0,
+   false
+  ],
+  "objrampev.cgf": [
+   "platin/nimbus/objrampev.cgf",
+   0,
+   false
+  ],
+  "objsaek01.cgf": [
+   "platin/nimbus/objsaek01.cgf",
+   0,
+   false
+  ],
+  "objsaek02.cgf": [
+   "platin/nimbus/objsaek02.cgf",
+   0,
+   false
+  ],
+  "objsaek03.cgf": [
+   "platin/nimbus/objsaek03.cgf",
+   0,
+   false
+  ],
+  "objsaek04.cgf": [
+   "platin/nimbus/objsaek04.cgf",
+   0,
+   false
+  ],
+  "objsaek05.cgf": [
+   "platin/nimbus/objsaek05.cgf",
+   0,
+   false
+  ],
+  "objsaek06.cgf": [
+   "platin/nimbus/objsaek06.cgf",
+   0,
+   false
+  ],
+  "objsaek07.cgf": [
+   "platin/nimbus/objsaek07.cgf",
+   0,
+   false
+  ],
+  "objsaek08.cgf": [
+   "platin/nimbus/objsaek08.cgf",
+   0,
+   false
+  ],
+  "objscorenumber.cgf": [
+   "platin/nimbus/objscorenumber.cgf",
+   0,
+   false
+  ],
+  "objscorenumber2.cgf": [
+   "platin/nimbus/objscorenumber2.cgf",
+   0,
+   false
+  ],
+  "objsplitskilt.cgf": [
+   "platin/nimbus/objsplitskilt.cgf",
+   0,
+   false
+  ],
+  "objstenskredh.cgf": [
+   "platin/nimbus/objstenskredh.cgf",
+   0,
+   false
+  ],
+  "objstenskredm.cgf": [
+   "platin/nimbus/objstenskredm.cgf",
+   0,
+   false
+  ],
+  "scrpause.cgf": [
+   "platin/nimbus/scrpause.cgf",
+   0,
+   false
+  ],
+  "title.cgf": [
+   "platin/nimbus/title.cgf",
+   0,
+   false
+  ],
+  "ambience_birds.wav": [
+   "platin/nimbus/ambience_birds.wav",
+   4451,
+   false
+  ],
+  "ambience_birds2.wav": [
+   "platin/nimbus/ambience_birds2.wav",
+   2495,
+   false
+  ],
+  "ambience_birds3.wav": [
+   "platin/nimbus/ambience_birds3.wav",
+   3175,
+   false
+  ],
+  "ambience_wind.wav": [
+   "platin/nimbus/ambience_wind.wav",
+   9965,
+   false
+  ],
+  "gas_drop.wav": [
+   "platin/nimbus/gas_drop.wav",
+   491,
+   false
+  ],
+  "gas_pickup.wav": [
+   "platin/nimbus/gas_pickup.wav",
+   312,
+   false
+  ],
+  "gas_rattle.wav": [
+   "platin/nimbus/gas_rattle.wav",
+   1035,
+   false
+  ],
+  "gas_use.wav": [
+   "platin/nimbus/gas_use.wav",
+   3427,
+   false
+  ],
+  "goat_baaa.wav": [
+   "platin/nimbus/goat_baaa.wav",
+   1318,
+   false
+  ],
+  "goat_grin.wav": [
+   "platin/nimbus/goat_grin.wav",
+   917,
+   false
+  ],
+  "gold_sack2.wav": [
+   "platin/nimbus/gold_sack2.wav",
+   1368,
+   false
+  ],
+  "gold_sack3.wav": [
+   "platin/nimbus/gold_sack3.wav",
+   1256,
+   false
+  ],
+  "hugo_screen.wav": [
+   "platin/nimbus/hugo_screen.wav",
+   190,
+   false
+  ],
+  "hugo_steps.wav": [
+   "platin/nimbus/hugo_steps.wav",
+   2774,
+   false
+  ],
+  "mc_brakes.wav": [
+   "platin/nimbus/mc_brakes.wav",
+   270,
+   false
+  ],
+  "mc_brakes2.wav": [
+   "platin/nimbus/mc_brakes2.wav",
+   470,
+   false
+  ],
+  "mc_horn.wav": [
+   "platin/nimbus/mc_horn.wav",
+   290,
+   false
+  ],
+  "mc_idle.wav": [
+   "platin/nimbus/mc_idle.wav",
+   1331,
+   false
+  ],
+  "mc_motor.wav": [
+   "platin/nimbus/mc_motor.wav",
+   6125,
+   false
+  ],
+  "mc_motor2.wav": [
+   "platin/nimbus/mc_motor2.wav",
+   3472,
+   false
+  ],
+  "mc_outofgas.wav": [
+   "platin/nimbus/mc_outofgas.wav",
+   2565,
+   false
+  ],
+  "mc_spinup1.wav": [
+   "platin/nimbus/mc_spinup1.wav",
+   1205,
+   false
+  ],
+  "mc_spinup2.wav": [
+   "platin/nimbus/mc_spinup2.wav",
+   1164,
+   false
+  ],
+  "mc_startdrive.wav": [
+   "platin/nimbus/mc_startdrive.wav",
+   2618,
+   false
+  ],
+  "sculla_grin.wav": [
+   "platin/nimbus/sculla_grin.wav",
+   4473,
+   false
+  ],
+  "sculla_uiiii.wav": [
+   "platin/nimbus/sculla_uiiii.wav",
+   1026,
+   false
+  ],
+  "sfx_bell.wav": [
+   "platin/nimbus/sfx_bell.wav",
+   1122,
+   false
+  ],
+  "sfx_boom.wav": [
+   "platin/nimbus/sfx_boom.wav",
+   1473,
+   false
+  ],
+  "sfx_click.wav": [
+   "platin/nimbus/sfx_click.wav",
+   90,
+   false
+  ],
+  "sfx_crash.wav": [
+   "platin/nimbus/sfx_crash.wav",
+   958,
+   false
+  ],
+  "sfx_crash2.wav": [
+   "platin/nimbus/sfx_crash2.wav",
+   3241,
+   false
+  ],
+  "sfx_grubble.wav": [
+   "platin/nimbus/sfx_grubble.wav",
+   759,
+   false
+  ],
+  "sfx_grubble2.wav": [
+   "platin/nimbus/sfx_grubble2.wav",
+   759,
+   false
+  ],
+  "sfx_hit1.wav": [
+   "platin/nimbus/sfx_hit1.wav",
+   384,
+   false
+  ],
+  "sfx_hit2.wav": [
+   "platin/nimbus/sfx_hit2.wav",
+   244,
+   false
+  ],
+  "sfx_hit3.wav": [
+   "platin/nimbus/sfx_hit3.wav",
+   273,
+   false
+  ],
+  "sfx_radio_noise.wav": [
+   "platin/nimbus/sfx_radio_noise.wav",
+   9965,
+   false
+  ],
+  "sfx_shot.wav": [
+   "platin/nimbus/sfx_shot.wav",
+   618,
+   false
+  ],
+  "sfx_snap.wav": [
+   "platin/nimbus/sfx_snap.wav",
+   162,
+   false
+  ],
+  "sfx_swush.wav": [
+   "platin/nimbus/sfx_swush.wav",
+   2860,
+   false
+  ],
+  "sfx_uiiii.wav": [
+   "platin/nimbus/sfx_uiiii.wav",
+   992,
+   false
+  ],
+  "sfx_woosh.wav": [
+   "platin/nimbus/sfx_woosh.wav",
+   736,
+   false
+  ],
+  "sfx_woosh2.wav": [
+   "platin/nimbus/sfx_woosh2.wav",
+   268,
+   false
+  ],
+  "sfx_woosh3.wav": [
+   "platin/nimbus/sfx_woosh3.wav",
+   668,
+   false
+  ],
+  "stone_fall1.wav": [
+   "platin/nimbus/stone_fall1.wav",
+   2410,
+   false
+  ],
+  "stone_fall2.wav": [
+   "platin/nimbus/stone_fall2.wav",
+   907,
+   false
+  ],
+  "streak2r.wav": [
+   "platin/nimbus/streak2r.wav",
+   404,
+   false
+  ],
+  "streak3l.wav": [
+   "platin/nimbus/streak3l.wav",
+   493,
+   false
+  ],
+  "wood_board.wav": [
+   "platin/nimbus/wood_board.wav",
+   581,
+   false
+  ],
+  "wood_board2.wav": [
+   "platin/nimbus/wood_board2.wav",
+   751,
+   false
+  ],
+  "022-01.oos": [
+   "platin/nimbus/022-01.oos",
+   0,
+   false
+  ],
+  "022-01.wav": [
+   "platin/nimbus/022-01.wav",
+   3209,
+   false
+  ],
+  "022-02.wav": [
+   "platin/nimbus/022-02.wav",
+   226,
+   false
+  ],
+  "022-03.oos": [
+   "platin/nimbus/022-03.oos",
+   0,
+   false
+  ],
+  "022-03.wav": [
+   "platin/nimbus/022-03.wav",
+   2833,
+   false
+  ],
+  "022-04.oos": [
+   "platin/nimbus/022-04.oos",
+   0,
+   false
+  ],
+  "022-04.wav": [
+   "platin/nimbus/022-04.wav",
+   4260,
+   false
+  ],
+  "022-05.wav": [
+   "platin/nimbus/022-05.wav",
+   1731,
+   false
+  ],
+  "022-06.oos": [
+   "platin/nimbus/022-06.oos",
+   0,
+   false
+  ],
+  "022-06.wav": [
+   "platin/nimbus/022-06.wav",
+   2597,
+   false
+  ],
+  "022-07.oos": [
+   "platin/nimbus/022-07.oos",
+   0,
+   false
+  ],
+  "022-07.wav": [
+   "platin/nimbus/022-07.wav",
+   5936,
+   false
+  ],
+  "022-08.oos": [
+   "platin/nimbus/022-08.oos",
+   0,
+   false
+  ],
+  "022-08.wav": [
+   "platin/nimbus/022-08.wav",
+   3232,
+   false
+  ],
+  "022-09.oos": [
+   "platin/nimbus/022-09.oos",
+   0,
+   false
+  ],
+  "022-09.wav": [
+   "platin/nimbus/022-09.wav",
+   2896,
+   false
+  ],
+  "022-02.oos": [
+   "platin/nimbus/022-02.oos",
+   0,
+   false
+  ]
+ },
+ "cliffhanger": {
+  "027-01.wav": [
+   "platin/cliffhanger/027-01.wav",
+   3542,
+   false
+  ],
+  "027-02.wav": [
+   "platin/cliffhanger/027-02.wav",
+   1425,
+   false
+  ],
+  "027-03.wav": [
+   "platin/cliffhanger/027-03.wav",
+   2307,
+   false
+  ],
+  "027-03a.wav": [
+   "platin/cliffhanger/027-03a.wav",
+   2525,
+   false
+  ],
+  "027-03b.wav": [
+   "platin/cliffhanger/027-03b.wav",
+   1329,
+   false
+  ],
+  "027-04.wav": [
+   "platin/cliffhanger/027-04.wav",
+   2165,
+   false
+  ],
+  "027-04a.wav": [
+   "platin/cliffhanger/027-04a.wav",
+   2092,
+   false
+  ],
+  "027-04b.wav": [
+   "platin/cliffhanger/027-04b.wav",
+   5592,
+   false
+  ],
+  "027-05.wav": [
+   "platin/cliffhanger/027-05.wav",
+   1953,
+   false
+  ],
+  "027-05a.wav": [
+   "platin/cliffhanger/027-05a.wav",
+   2008,
+   false
+  ],
+  "027-05b.wav": [
+   "platin/cliffhanger/027-05b.wav",
+   2368,
+   false
+  ],
+  "027-06.wav": [
+   "platin/cliffhanger/027-06.wav",
+   781,
+   false
+  ],
+  "027-07.wav": [
+   "platin/cliffhanger/027-07.wav",
+   3437,
+   false
+  ],
+  "027-08.wav": [
+   "platin/cliffhanger/027-08.wav",
+   3471,
+   false
+  ],
+  "027-09.wav": [
+   "platin/cliffhanger/027-09.wav",
+   2418,
+   false
+  ],
+  "027-09a.wav": [
+   "platin/cliffhanger/027-09a.wav",
+   2798,
+   false
+  ],
+  "027-09b.wav": [
+   "platin/cliffhanger/027-09b.wav",
+   2638,
+   false
+  ],
+  "027-10.wav": [
+   "platin/cliffhanger/027-10.wav",
+   2882,
+   false
+  ],
+  "027-11.wav": [
+   "platin/cliffhanger/027-11.wav",
+   2945,
+   false
+  ],
+  "027-12.wav": [
+   "platin/cliffhanger/027-12.wav",
+   7156,
+   false
+  ],
+  "027-01.oos": [
+   "platin/cliffhanger/027-01.oos",
+   0,
+   false
+  ],
+  "027-03.oos": [
+   "platin/cliffhanger/027-03.oos",
+   0,
+   false
+  ],
+  "027-03a.oos": [
+   "platin/cliffhanger/027-03a.oos",
+   0,
+   false
+  ],
+  "027-03b.oos": [
+   "platin/cliffhanger/027-03b.oos",
+   0,
+   false
+  ],
+  "027-04.oos": [
+   "platin/cliffhanger/027-04.oos",
+   0,
+   false
+  ],
+  "027-04a.oos": [
+   "platin/cliffhanger/027-04a.oos",
+   0,
+   false
+  ],
+  "027-04b.oos": [
+   "platin/cliffhanger/027-04b.oos",
+   0,
+   false
+  ],
+  "027-05.oos": [
+   "platin/cliffhanger/027-05.oos",
+   0,
+   false
+  ],
+  "027-05a.oos": [
+   "platin/cliffhanger/027-05a.oos",
+   0,
+   false
+  ],
+  "027-05b.oos": [
+   "platin/cliffhanger/027-05b.oos",
+   0,
+   false
+  ],
+  "027-07.oos": [
+   "platin/cliffhanger/027-07.oos",
+   0,
+   false
+  ],
+  "027-08.oos": [
+   "platin/cliffhanger/027-08.oos",
+   0,
+   false
+  ],
+  "027-09.oos": [
+   "platin/cliffhanger/027-09.oos",
+   0,
+   false
+  ],
+  "027-09a.oos": [
+   "platin/cliffhanger/027-09a.oos",
+   0,
+   false
+  ],
+  "027-09b.oos": [
+   "platin/cliffhanger/027-09b.oos",
+   0,
+   false
+  ],
+  "027-10.oos": [
+   "platin/cliffhanger/027-10.oos",
+   0,
+   false
+  ],
+  "027-11.oos": [
+   "platin/cliffhanger/027-11.oos",
+   0,
+   false
+  ],
+  "027-12.oos": [
+   "platin/cliffhanger/027-12.oos",
+   0,
+   false
+  ],
+  "diespeak.cgf": [
+   "platin/cliffhanger/diespeak.cgf",
+   0,
+   false
+  ],
+  "dynamite.cgf": [
+   "platin/cliffhanger/dynamite.cgf",
+   0,
+   false
+  ],
+  "dynspeak.cgf": [
+   "platin/cliffhanger/dynspeak.cgf",
+   0,
+   false
+  ],
+  "flame.cgf": [
+   "platin/cliffhanger/flame.cgf",
+   0,
+   false
+  ],
+  "flamespeak.cgf": [
+   "platin/cliffhanger/flamespeak.cgf",
+   0,
+   false
+  ],
+  "front.cgf": [
+   "platin/cliffhanger/front.cgf",
+   0,
+   false
+  ],
+  "gargoyle.cgf": [
+   "platin/cliffhanger/gargoyle.cgf",
+   0,
+   false
+  ],
+  "gargspeak.cgf": [
+   "platin/cliffhanger/gargspeak.cgf",
+   0,
+   false
+  ],
+  "goath.cgf": [
+   "platin/cliffhanger/goath.cgf",
+   0,
+   false
+  ],
+  "goatv.cgf": [
+   "platin/cliffhanger/goatv.cgf",
+   0,
+   false
+  ],
+  "hole.cgf": [
+   "platin/cliffhanger/hole.cgf",
+   0,
+   false
+  ],
+  "introback.cgf": [
+   "platin/cliffhanger/introback.cgf",
+   0,
+   false
+  ],
+  "introspeak.cgf": [
+   "platin/cliffhanger/introspeak.cgf",
+   0,
+   false
+  ],
+  "leftarrow.cgf": [
+   "platin/cliffhanger/leftarrow.cgf",
+   0,
+   false
+  ],
+  "lifes.cgf": [
+   "platin/cliffhanger/lifes.cgf",
+   0,
+   false
+  ],
+  "mainback.cgf": [
+   "platin/cliffhanger/mainback.cgf",
+   0,
+   false
+  ],
+  "mainhugo.cgf": [
+   "platin/cliffhanger/mainhugo.cgf",
+   0,
+   false
+  ],
+  "map.cgf": [
+   "platin/cliffhanger/map.cgf",
+   0,
+   false
+  ],
+  "nums.cgf": [
+   "platin/cliffhanger/nums.cgf",
+   0,
+   false
+  ],
+  "outhugo.cgf": [
+   "platin/cliffhanger/outhugo.cgf",
+   0,
+   false
+  ],
+  "point.cgf": [
+   "platin/cliffhanger/point.cgf",
+   0,
+   false
+  ],
+  "rightarrow.cgf": [
+   "platin/cliffhanger/rightarrow.cgf",
+   0,
+   false
+  ],
+  "sack.cgf": [
+   "platin/cliffhanger/sack.cgf",
+   0,
+   false
+  ],
+  "snake.cgf": [
+   "platin/cliffhanger/snake.cgf",
+   0,
+   false
+  ],
+  "stonespeak.cgf": [
+   "platin/cliffhanger/stonespeak.cgf",
+   0,
+   false
+  ],
+  "tempback.cgf": [
+   "platin/cliffhanger/tempback.cgf",
+   0,
+   false
+  ],
+  "timer.cgf": [
+   "platin/cliffhanger/timer.cgf",
+   0,
+   false
+  ],
+  "timespeak.cgf": [
+   "platin/cliffhanger/timespeak.cgf",
+   0,
+   false
+  ],
+  "uparrow.cgf": [
+   "platin/cliffhanger/uparrow.cgf",
+   0,
+   false
+  ],
+  "bang.wav": [
+   "platin/cliffhanger/bang.wav",
+   1598,
+   false
+  ],
+  "bat.wav": [
+   "platin/cliffhanger/bat.wav",
+   1586,
+   false
+  ],
+  "bird.wav": [
+   "platin/cliffhanger/bird.wav",
+   1840,
+   false
+  ],
+  "birds_lp.wav": [
+   "platin/cliffhanger/birds_lp.wav",
+   4180,
+   false
+  ],
+  "climblr.wav": [
+   "platin/cliffhanger/climblr.wav",
+   481,
+   false
+  ],
+  "climb_lp.wav": [
+   "platin/cliffhanger/climb_lp.wav",
+   3389,
+   false
+  ],
+  "crack1.wav": [
+   "platin/cliffhanger/crack1.wav",
+   1353,
+   false
+  ],
+  "crack2.wav": [
+   "platin/cliffhanger/crack2.wav",
+   3123,
+   false
+  ],
+  "earflame.wav": [
+   "platin/cliffhanger/earflame.wav",
+   1329,
+   false
+  ],
+  "edge.wav": [
+   "platin/cliffhanger/edge.wav",
+   657,
+   false
+  ],
+  "evil.wav": [
+   "platin/cliffhanger/evil.wav",
+   3561,
+   false
+  ],
+  "fallstone.wav": [
+   "platin/cliffhanger/fallstone.wav",
+   1129,
+   false
+  ],
+  "gargfall.wav": [
+   "platin/cliffhanger/gargfall.wav",
+   1405,
+   false
+  ],
+  "gargfire.wav": [
+   "platin/cliffhanger/gargfire.wav",
+   1802,
+   false
+  ],
+  "gargshow.wav": [
+   "platin/cliffhanger/gargshow.wav",
+   676,
+   false
+  ],
+  "getsack.wav": [
+   "platin/cliffhanger/getsack.wav",
+   1310,
+   false
+  ],
+  "goatdirt.wav": [
+   "platin/cliffhanger/goatdirt.wav",
+   791,
+   false
+  ],
+  "goathit.wav": [
+   "platin/cliffhanger/goathit.wav",
+   794,
+   false
+  ],
+  "goathmpf.wav": [
+   "platin/cliffhanger/goathmpf.wav",
+   536,
+   false
+  ],
+  "ground.wav": [
+   "platin/cliffhanger/ground.wav",
+   1628,
+   false
+  ],
+  "jump.wav": [
+   "platin/cliffhanger/jump.wav",
+   940,
+   false
+  ],
+  "look.wav": [
+   "platin/cliffhanger/look.wav",
+   161,
+   false
+  ],
+  "magic.wav": [
+   "platin/cliffhanger/magic.wav",
+   2749,
+   false
+  ],
+  "map.wav": [
+   "platin/cliffhanger/map.wav",
+   380,
+   false
+  ],
+  "pling1.wav": [
+   "platin/cliffhanger/pling1.wav",
+   813,
+   false
+  ],
+  "pling2.wav": [
+   "platin/cliffhanger/pling2.wav",
+   816,
+   false
+  ],
+  "pling3.wav": [
+   "platin/cliffhanger/pling3.wav",
+   975,
+   false
+  ],
+  "pling4.wav": [
+   "platin/cliffhanger/pling4.wav",
+   926,
+   false
+  ],
+  "stone.wav": [
+   "platin/cliffhanger/stone.wav",
+   2171,
+   false
+  ],
+  "stonefall.wav": [
+   "platin/cliffhanger/stonefall.wav",
+   3605,
+   false
+  ],
+  "tree.wav": [
+   "platin/cliffhanger/tree.wav",
+   395,
+   false
+  ],
+  "tsss.wav": [
+   "platin/cliffhanger/tsss.wav",
+   4548,
+   false
+  ],
+  "walk_lp.wav": [
+   "platin/cliffhanger/walk_lp.wav",
+   2739,
+   false
+  ],
+  "wind_lp.wav": [
+   "platin/cliffhanger/wind_lp.wav",
+   3286,
+   false
+  ],
+  "dynadie.lzp": [
+   "platin/cliffhanger/dynadie.lzp",
+   0,
+   false
+  ],
+  "flamedie.lzp": [
+   "platin/cliffhanger/flamedie.lzp",
+   0,
+   false
+  ],
+  "gargdie.lzp": [
+   "platin/cliffhanger/gargdie.lzp",
+   0,
+   false
+  ],
+  "goatdieh.lzp": [
+   "platin/cliffhanger/goatdieh.lzp",
+   0,
+   false
+  ],
+  "goatdiev.lzp": [
+   "platin/cliffhanger/goatdiev.lzp",
+   0,
+   false
+  ],
+  "map.lzp": [
+   "platin/cliffhanger/map.lzp",
+   0,
+   false
+  ],
+  "outro.lzp": [
+   "platin/cliffhanger/outro.lzp",
+   0,
+   false
+  ],
+  "stonedie.lzp": [
+   "platin/cliffhanger/stonedie.lzp",
+   0,
+   false
+  ],
+  "timesup.lzp": [
+   "platin/cliffhanger/timesup.lzp",
+   0,
+   false
+  ]
+ },
+ "parachute": {
+  "025-01.wav": [
+   "platin/parachute/025-01.wav",
+   3663,
+   false
+  ],
+  "025-02.wav": [
+   "platin/parachute/025-02.wav",
+   3553,
+   false
+  ],
+  "025-02a.wav": [
+   "platin/parachute/025-02a.wav",
+   2849,
+   false
+  ],
+  "025-02b.wav": [
+   "platin/parachute/025-02b.wav",
+   2717,
+   false
+  ],
+  "025-03.wav": [
+   "platin/parachute/025-03.wav",
+   3024,
+   false
+  ],
+  "025-03a.wav": [
+   "platin/parachute/025-03a.wav",
+   2107,
+   false
+  ],
+  "025-03b.wav": [
+   "platin/parachute/025-03b.wav",
+   3495,
+   false
+  ],
+  "025-04.wav": [
+   "platin/parachute/025-04.wav",
+   2879,
+   false
+  ],
+  "025-04a.wav": [
+   "platin/parachute/025-04a.wav",
+   3036,
+   false
+  ],
+  "025-04b.wav": [
+   "platin/parachute/025-04b.wav",
+   3477,
+   false
+  ],
+  "025-05.wav": [
+   "platin/parachute/025-05.wav",
+   3262,
+   false
+  ],
+  "025-06.wav": [
+   "platin/parachute/025-06.wav",
+   2937,
+   false
+  ],
+  "025-07.wav": [
+   "platin/parachute/025-07.wav",
+   3019,
+   false
+  ],
+  "025-08.wav": [
+   "platin/parachute/025-08.wav",
+   7152,
+   false
+  ],
+  "025-01.oos": [
+   "platin/parachute/025-01.oos",
+   0,
+   false
+  ],
+  "025-02.oos": [
+   "platin/parachute/025-02.oos",
+   0,
+   false
+  ],
+  "025-02a.oos": [
+   "platin/parachute/025-02a.oos",
+   0,
+   false
+  ],
+  "025-02b.oos": [
+   "platin/parachute/025-02b.oos",
+   0,
+   false
+  ],
+  "025-03.oos": [
+   "platin/parachute/025-03.oos",
+   0,
+   false
+  ],
+  "025-03a.oos": [
+   "platin/parachute/025-03a.oos",
+   0,
+   false
+  ],
+  "025-03b.oos": [
+   "platin/parachute/025-03b.oos",
+   0,
+   false
+  ],
+  "025-04.oos": [
+   "platin/parachute/025-04.oos",
+   0,
+   false
+  ],
+  "025-04a.oos": [
+   "platin/parachute/025-04a.oos",
+   0,
+   false
+  ],
+  "025-04b.oos": [
+   "platin/parachute/025-04b.oos",
+   0,
+   false
+  ],
+  "025-05.oos": [
+   "platin/parachute/025-05.oos",
+   0,
+   false
+  ],
+  "025-06.oos": [
+   "platin/parachute/025-06.oos",
+   0,
+   false
+  ],
+  "025-07.oos": [
+   "platin/parachute/025-07.oos",
+   0,
+   false
+  ],
+  "025-08.oos": [
+   "platin/parachute/025-08.oos",
+   0,
+   false
+  ],
+  "addal.cgf": [
+   "platin/parachute/addal.cgf",
+   0,
+   false
+  ],
+  "addar.cgf": [
+   "platin/parachute/addar.cgf",
+   0,
+   false
+  ],
+  "avoid.cgf": [
+   "platin/parachute/avoid.cgf",
+   0,
+   false
+  ],
+  "bigplane.cgf": [
+   "platin/parachute/bigplane.cgf",
+   0,
+   false
+  ],
+  "birdhugoleft.cgf": [
+   "platin/parachute/birdhugoleft.cgf",
+   0,
+   false
+  ],
+  "birdhugoleftbody.cgf": [
+   "platin/parachute/birdhugoleftbody.cgf",
+   0,
+   false
+  ],
+  "birdhugorightbody.cgf": [
+   "platin/parachute/birdhugorightbody.cgf",
+   0,
+   false
+  ],
+  "blueballoon.cgf": [
+   "platin/parachute/blueballoon.cgf",
+   0,
+   false
+  ],
+  "burn240.lzp": [
+   "platin/parachute/burn240.lzp",
+   0,
+   false
+  ],
+  "burntalk.cgf": [
+   "platin/parachute/burntalk.cgf",
+   0,
+   false
+  ],
+  "cloud.cgf": [
+   "platin/parachute/cloud.cgf",
+   0,
+   false
+  ],
+  "dblueballoon.cgf": [
+   "platin/parachute/dblueballoon.cgf",
+   0,
+   false
+  ],
+  "geronimo.cgf": [
+   "platin/parachute/geronimo.cgf",
+   0,
+   false
+  ],
+  "gisph.cgf": [
+   "platin/parachute/gisph.cgf",
+   0,
+   false
+  ],
+  "gispv.cgf": [
+   "platin/parachute/gispv.cgf",
+   0,
+   false
+  ],
+  "glide.cgf": [
+   "platin/parachute/glide.cgf",
+   0,
+   false
+  ],
+  "glideh.cgf": [
+   "platin/parachute/glideh.cgf",
+   0,
+   false
+  ],
+  "glidev.cgf": [
+   "platin/parachute/glidev.cgf",
+   0,
+   false
+  ],
+  "greenballoon.cgf": [
+   "platin/parachute/greenballoon.cgf",
+   0,
+   false
+  ],
+  "hugobirdright.cgf": [
+   "platin/parachute/hugobirdright.cgf",
+   0,
+   false
+  ],
+  "hugoenter.cgf": [
+   "platin/parachute/hugoenter.cgf",
+   0,
+   false
+  ],
+  "hugoliv.cgf": [
+   "platin/parachute/hugoliv.cgf",
+   0,
+   false
+  ],
+  "hugolyn.lzp": [
+   "platin/parachute/hugolyn.lzp",
+   0,
+   false
+  ],
+  "hugosmall.cgf": [
+   "platin/parachute/hugosmall.cgf",
+   0,
+   false
+  ],
+  "katapult.lzp": [
+   "platin/parachute/katapult.lzp",
+   0,
+   false
+  ],
+  "land.lzp": [
+   "platin/parachute/land.lzp",
+   0,
+   false
+  ],
+  "lighttalk.cgf": [
+   "platin/parachute/lighttalk.cgf",
+   0,
+   false
+  ],
+  "map0.cgf": [
+   "platin/parachute/map0.cgf",
+   0,
+   false
+  ],
+  "maphugo.cgf": [
+   "platin/parachute/maphugo.cgf",
+   0,
+   false
+  ],
+  "numbers.cgf": [
+   "platin/parachute/numbers.cgf",
+   0,
+   false
+  ],
+  "outro2.cgf": [
+   "platin/parachute/outro2.cgf",
+   0,
+   false
+  ],
+  "pile.cgf": [
+   "platin/parachute/pile.cgf",
+   0,
+   false
+  ],
+  "redballoon.cgf": [
+   "platin/parachute/redballoon.cgf",
+   0,
+   false
+  ],
+  "skies.cgf": [
+   "platin/parachute/skies.cgf",
+   0,
+   false
+  ],
+  "skyback.cgf": [
+   "platin/parachute/skyback.cgf",
+   0,
+   false
+  ],
+  "skyh.cgf": [
+   "platin/parachute/skyh.cgf",
+   0,
+   false
+  ],
+  "skyv.lzp": [
+   "platin/parachute/skyv.lzp",
+   0,
+   false
+  ],
+  "smallplane.cgf": [
+   "platin/parachute/smallplane.cgf",
+   0,
+   false
+  ],
+  "smoke.cgf": [
+   "platin/parachute/smoke.cgf",
+   0,
+   false
+  ],
+  "waterdeath.lzp": [
+   "platin/parachute/waterdeath.lzp",
+   0,
+   false
+  ],
+  "waterdeath2.lzp": [
+   "platin/parachute/waterdeath2.lzp",
+   0,
+   false
+  ],
+  "25-gosak.wav": [
+   "platin/parachute/25-gosak.wav",
+   1385,
+   false
+  ],
+  "29-adaah.wav": [
+   "platin/parachute/29-adaah.wav",
+   412,
+   false
+  ],
+  "33-fjedr.wav": [
+   "platin/parachute/33-fjedr.wav",
+   993,
+   false
+  ],
+  "35-knirk.wav": [
+   "platin/parachute/35-knirk.wav",
+   596,
+   false
+  ],
+  "37-ritzz.wav": [
+   "platin/parachute/37-ritzz.wav",
+   409,
+   false
+  ],
+  "39-udfol.wav": [
+   "platin/parachute/39-udfol.wav",
+   466,
+   false
+  ],
+  "45-xplos.wav": [
+   "platin/parachute/45-xplos.wav",
+   1939,
+   false
+  ],
+  "46!suuus.wav": [
+   "platin/parachute/46!suuus.wav",
+   5039,
+   false
+  ],
+  "47-rumle-.wav": [
+   "platin/parachute/47-rumle-.wav",
+   4812,
+   false
+  ],
+  "48-baang.wav": [
+   "platin/parachute/48-baang.wav",
+   3471,
+   false
+  ],
+  "afskud.wav": [
+   "platin/parachute/afskud.wav",
+   1580,
+   false
+  ],
+  "close-flyby.wav": [
+   "platin/parachute/close-flyby.wav",
+   7001,
+   false
+  ],
+  "close-flyby2.wav": [
+   "platin/parachute/close-flyby2.wav",
+   7059,
+   false
+  ],
+  "dist-flyby1.wav": [
+   "platin/parachute/dist-flyby1.wav",
+   11018,
+   false
+  ],
+  "dist-flyby2.wav": [
+   "platin/parachute/dist-flyby2.wav",
+   11018,
+   false
+  ]
+ },
+ "logbridge": {
+  "028-01.wav": [
+   "platin/logbridge/028-01.wav",
+   3802,
+   false
+  ],
+  "028-02.wav": [
+   "platin/logbridge/028-02.wav",
+   2902,
+   false
+  ],
+  "028-03.wav": [
+   "platin/logbridge/028-03.wav",
+   2943,
+   false
+  ],
+  "028-04.wav": [
+   "platin/logbridge/028-04.wav",
+   7083,
+   false
+  ],
+  "028-05.wav": [
+   "platin/logbridge/028-05.wav",
+   3257,
+   false
+  ],
+  "028-05a.wav": [
+   "platin/logbridge/028-05a.wav",
+   2920,
+   false
+  ],
+  "028-05b.wav": [
+   "platin/logbridge/028-05b.wav",
+   2740,
+   false
+  ],
+  "028-06.wav": [
+   "platin/logbridge/028-06.wav",
+   2844,
+   false
+  ],
+  "028-06a.wav": [
+   "platin/logbridge/028-06a.wav",
+   1701,
+   false
+  ],
+  "028-06b.wav": [
+   "platin/logbridge/028-06b.wav",
+   3077,
+   false
+  ],
+  "028-07.wav": [
+   "platin/logbridge/028-07.wav",
+   3988,
+   false
+  ],
+  "028-08.wav": [
+   "platin/logbridge/028-08.wav",
+   4673,
+   false
+  ],
+  "028-09.wav": [
+   "platin/logbridge/028-09.wav",
+   5242,
+   false
+  ],
+  "028-10.wav": [
+   "platin/logbridge/028-10.wav",
+   5449,
+   false
+  ],
+  "028-11.wav": [
+   "platin/logbridge/028-11.wav",
+   2496,
+   false
+  ],
+  "028-11a.wav": [
+   "platin/logbridge/028-11a.wav",
+   4121,
+   false
+  ],
+  "028-11b.wav": [
+   "platin/logbridge/028-11b.wav",
+   2490,
+   false
+  ],
+  "028-12.wav": [
+   "platin/logbridge/028-12.wav",
+   2165,
+   false
+  ],
+  "028-01.oos": [
+   "platin/logbridge/028-01.oos",
+   0,
+   false
+  ],
+  "028-02.oos": [
+   "platin/logbridge/028-02.oos",
+   0,
+   false
+  ],
+  "028-03.oos": [
+   "platin/logbridge/028-03.oos",
+   0,
+   false
+  ],
+  "028-04.oos": [
+   "platin/logbridge/028-04.oos",
+   0,
+   false
+  ],
+  "028-05.oos": [
+   "platin/logbridge/028-05.oos",
+   0,
+   false
+  ],
+  "028-05a.oos": [
+   "platin/logbridge/028-05a.oos",
+   0,
+   false
+  ],
+  "028-05b.oos": [
+   "platin/logbridge/028-05b.oos",
+   0,
+   false
+  ],
+  "028-06.oos": [
+   "platin/logbridge/028-06.oos",
+   0,
+   false
+  ],
+  "028-06a.oos": [
+   "platin/logbridge/028-06a.oos",
+   0,
+   false
+  ],
+  "028-06b.oos": [
+   "platin/logbridge/028-06b.oos",
+   0,
+   false
+  ],
+  "028-08.oos": [
+   "platin/logbridge/028-08.oos",
+   0,
+   false
+  ],
+  "028-09.oos": [
+   "platin/logbridge/028-09.oos",
+   0,
+   false
+  ],
+  "028-10.oos": [
+   "platin/logbridge/028-10.oos",
+   0,
+   false
+  ],
+  "028-11.oos": [
+   "platin/logbridge/028-11.oos",
+   0,
+   false
+  ],
+  "028-11a.oos": [
+   "platin/logbridge/028-11a.oos",
+   0,
+   false
+  ],
+  "028-11b.oos": [
+   "platin/logbridge/028-11b.oos",
+   0,
+   false
+  ],
+  "028-12.oos": [
+   "platin/logbridge/028-12.oos",
+   0,
+   false
+  ],
+  "background.cgf": [
+   "platin/logbridge/background.cgf",
+   0,
+   false
+  ],
+  "courier-font.cgf": [
+   "platin/logbridge/courier-font.cgf",
+   0,
+   false
+  ],
+  "font.cgf": [
+   "platin/logbridge/font.cgf",
+   0,
+   false
+  ],
+  "log-0.cgf": [
+   "platin/logbridge/log-0.cgf",
+   0,
+   false
+  ],
+  "log-1.cgf": [
+   "platin/logbridge/log-1.cgf",
+   0,
+   false
+  ],
+  "log-2.cgf": [
+   "platin/logbridge/log-2.cgf",
+   0,
+   false
+  ],
+  "stream.lzp": [
+   "platin/logbridge/stream.lzp",
+   0,
+   false
+  ],
+  "buttons-alt.cgf": [
+   "platin/logbridge/buttons-alt.cgf",
+   0,
+   false
+  ],
+  "buttons.cgf": [
+   "platin/logbridge/buttons.cgf",
+   0,
+   false
+  ],
+  "lives.cgf": [
+   "platin/logbridge/lives.cgf",
+   0,
+   false
+  ],
+  "score-font.cgf": [
+   "platin/logbridge/score-font.cgf",
+   0,
+   false
+  ],
+  "fall-0.cgf": [
+   "platin/logbridge/fall-0.cgf",
+   0,
+   false
+  ],
+  "fall-1.cgf": [
+   "platin/logbridge/fall-1.cgf",
+   0,
+   false
+  ],
+  "fall-2.cgf": [
+   "platin/logbridge/fall-2.cgf",
+   0,
+   false
+  ],
+  "jump-0-1.cgf": [
+   "platin/logbridge/jump-0-1.cgf",
+   0,
+   false
+  ],
+  "jump-0.cgf": [
+   "platin/logbridge/jump-0.cgf",
+   0,
+   false
+  ],
+  "jump-1-0.cgf": [
+   "platin/logbridge/jump-1-0.cgf",
+   0,
+   false
+  ],
+  "jump-1-2.cgf": [
+   "platin/logbridge/jump-1-2.cgf",
+   0,
+   false
+  ],
+  "jump-1.cgf": [
+   "platin/logbridge/jump-1.cgf",
+   0,
+   false
+  ],
+  "jump-2-1.cgf": [
+   "platin/logbridge/jump-2-1.cgf",
+   0,
+   false
+  ],
+  "jump-2.cgf": [
+   "platin/logbridge/jump-2.cgf",
+   0,
+   false
+  ],
+  "jump-silo-0-1.cgf": [
+   "platin/logbridge/jump-silo-0-1.cgf",
+   0,
+   false
+  ],
+  "jump-silo-0.cgf": [
+   "platin/logbridge/jump-silo-0.cgf",
+   0,
+   false
+  ],
+  "jump-silo-1-0.cgf": [
+   "platin/logbridge/jump-silo-1-0.cgf",
+   0,
+   false
+  ],
+  "jump-silo-1-2.cgf": [
+   "platin/logbridge/jump-silo-1-2.cgf",
+   0,
+   false
+  ],
+  "jump-silo-1.cgf": [
+   "platin/logbridge/jump-silo-1.cgf",
+   0,
+   false
+  ],
+  "jump-silo-2-1.cgf": [
+   "platin/logbridge/jump-silo-2-1.cgf",
+   0,
+   false
+  ],
+  "jump-silo-2.cgf": [
+   "platin/logbridge/jump-silo-2.cgf",
+   0,
+   false
+  ],
+  "wait-0.cgf": [
+   "platin/logbridge/wait-0.cgf",
+   0,
+   false
+  ],
+  "wait-1.cgf": [
+   "platin/logbridge/wait-1.cgf",
+   0,
+   false
+  ],
+  "wait-2.cgf": [
+   "platin/logbridge/wait-2.cgf",
+   0,
+   false
+  ],
+  "walk-0.cgf": [
+   "platin/logbridge/walk-0.cgf",
+   0,
+   false
+  ],
+  "walk-1.cgf": [
+   "platin/logbridge/walk-1.cgf",
+   0,
+   false
+  ],
+  "walk-2.cgf": [
+   "platin/logbridge/walk-2.cgf",
+   0,
+   false
+  ],
+  "beaver-0.cgf": [
+   "platin/logbridge/beaver-0.cgf",
+   0,
+   false
+  ],
+  "beaver-1.cgf": [
+   "platin/logbridge/beaver-1.cgf",
+   0,
+   false
+  ],
+  "beaver-2.cgf": [
+   "platin/logbridge/beaver-2.cgf",
+   0,
+   false
+  ],
+  "dynamite-0.cgf": [
+   "platin/logbridge/dynamite-0.cgf",
+   0,
+   false
+  ],
+  "dynamite-1.cgf": [
+   "platin/logbridge/dynamite-1.cgf",
+   0,
+   false
+  ],
+  "dynamite-2.cgf": [
+   "platin/logbridge/dynamite-2.cgf",
+   0,
+   false
+  ],
+  "sack-0.cgf": [
+   "platin/logbridge/sack-0.cgf",
+   0,
+   false
+  ],
+  "sack-1.cgf": [
+   "platin/logbridge/sack-1.cgf",
+   0,
+   false
+  ],
+  "sack-2.cgf": [
+   "platin/logbridge/sack-2.cgf",
+   0,
+   false
+  ],
+  "silo-0.cgf": [
+   "platin/logbridge/silo-0.cgf",
+   0,
+   false
+  ],
+  "silo-1.cgf": [
+   "platin/logbridge/silo-1.cgf",
+   0,
+   false
+  ],
+  "silo-2.cgf": [
+   "platin/logbridge/silo-2.cgf",
+   0,
+   false
+  ],
+  "trap-0.cgf": [
+   "platin/logbridge/trap-0.cgf",
+   0,
+   false
+  ],
+  "trap-1.cgf": [
+   "platin/logbridge/trap-1.cgf",
+   0,
+   false
+  ],
+  "trap-2.cgf": [
+   "platin/logbridge/trap-2.cgf",
+   0,
+   false
+  ],
+  "frog.cgf": [
+   "platin/logbridge/frog.cgf",
+   0,
+   false
+  ],
+  "owl.cgf": [
+   "platin/logbridge/owl.cgf",
+   0,
+   false
+  ],
+  "death-by-beaver-bridge-speak.lzp": [
+   "platin/logbridge/death-by-beaver-bridge-speak.lzp",
+   0,
+   false
+  ],
+  "death-by-beaver-bridge.lzp": [
+   "platin/logbridge/death-by-beaver-bridge.lzp",
+   0,
+   false
+  ],
+  "death-by-beaver-log-speak.lzp": [
+   "platin/logbridge/death-by-beaver-log-speak.lzp",
+   0,
+   false
+  ],
+  "death-by-beaver-log.lzp": [
+   "platin/logbridge/death-by-beaver-log.lzp",
+   0,
+   false
+  ],
+  "death-by-dynamite-bridge.lzp": [
+   "platin/logbridge/death-by-dynamite-bridge.lzp",
+   0,
+   false
+  ],
+  "death-by-dynamite-log.lzp": [
+   "platin/logbridge/death-by-dynamite-log.lzp",
+   0,
+   false
+  ],
+  "death-by-dynamite-speak.lzp": [
+   "platin/logbridge/death-by-dynamite-speak.lzp",
+   0,
+   false
+  ],
+  "death-by-fall-speak-anim.lzp": [
+   "platin/logbridge/death-by-fall-speak-anim.lzp",
+   0,
+   false
+  ],
+  "death-by-fall-speak-speak.cgf": [
+   "platin/logbridge/death-by-fall-speak-speak.cgf",
+   0,
+   false
+  ],
+  "death-by-fall.lzp": [
+   "platin/logbridge/death-by-fall.lzp",
+   0,
+   false
+  ],
+  "death-by-silo.lzp": [
+   "platin/logbridge/death-by-silo.lzp",
+   0,
+   false
+  ],
+  "death-by-trap-bridge.lzp": [
+   "platin/logbridge/death-by-trap-bridge.lzp",
+   0,
+   false
+  ],
+  "death-by-trap-log.lzp": [
+   "platin/logbridge/death-by-trap-log.lzp",
+   0,
+   false
+  ],
+  "death-by-trap-scream.lzp": [
+   "platin/logbridge/death-by-trap-scream.lzp",
+   0,
+   false
+  ],
+  "intro-speak.lzp": [
+   "platin/logbridge/intro-speak.lzp",
+   0,
+   false
+  ],
+  "outro-code-lock.lzp": [
+   "platin/logbridge/outro-code-lock.lzp",
+   0,
+   false
+  ],
+  "outro-concluding-speak.lzp": [
+   "platin/logbridge/outro-concluding-speak.lzp",
+   0,
+   false
+  ],
+  "outro-introduction-speak.lzp": [
+   "platin/logbridge/outro-introduction-speak.lzp",
+   0,
+   false
+  ],
+  "outro-part-1.lzp": [
+   "platin/logbridge/outro-part-1.lzp",
+   0,
+   false
+  ],
+  "outro-part-2.lzp": [
+   "platin/logbridge/outro-part-2.lzp",
+   0,
+   false
+  ],
+  "post-death-chat.cgf": [
+   "platin/logbridge/post-death-chat.cgf",
+   0,
+   false
+  ],
+  "birds.wav": [
+   "platin/logbridge/birds.wav",
+   4690,
+   false
+  ],
+  "laugh.wav": [
+   "platin/logbridge/laugh.wav",
+   4319,
+   false
+  ],
+  "wind.wav": [
+   "platin/logbridge/wind.wav",
+   5526,
+   false
+  ],
+  "fall-woosh.wav": [
+   "platin/logbridge/fall-woosh.wav",
+   1284,
+   false
+  ],
+  "jump-boing.wav": [
+   "platin/logbridge/jump-boing.wav",
+   787,
+   false
+  ],
+  "jump-land-bridge.wav": [
+   "platin/logbridge/jump-land-bridge.wav",
+   770,
+   false
+  ],
+  "jump-land-log-0.wav": [
+   "platin/logbridge/jump-land-log-0.wav",
+   254,
+   false
+  ],
+  "jump-land-log-1.wav": [
+   "platin/logbridge/jump-land-log-1.wav",
+   451,
+   false
+  ],
+  "jump-land-log-2.wav": [
+   "platin/logbridge/jump-land-log-2.wav",
+   233,
+   false
+  ],
+  "jump-land-log-3.wav": [
+   "platin/logbridge/jump-land-log-3.wav",
+   303,
+   false
+  ],
+  "jump-turn-woosh-0.wav": [
+   "platin/logbridge/jump-turn-woosh-0.wav",
+   147,
+   false
+  ],
+  "jump-turn-woosh-1.wav": [
+   "platin/logbridge/jump-turn-woosh-1.wav",
+   108,
+   false
+  ],
+  "jump-turn-woosh-2.wav": [
+   "platin/logbridge/jump-turn-woosh-2.wav",
+   151,
+   false
+  ],
+  "walk-0.wav": [
+   "platin/logbridge/walk-0.wav",
+   324,
+   false
+  ],
+  "walk-1.wav": [
+   "platin/logbridge/walk-1.wav",
+   330,
+   false
+  ],
+  "frog.wav": [
+   "platin/logbridge/frog.wav",
+   388,
+   false
+  ],
+  "owl.wav": [
+   "platin/logbridge/owl.wav",
+   898,
+   false
+  ],
+  "death-by-beaver-hit.wav": [
+   "platin/logbridge/death-by-beaver-hit.wav",
+   579,
+   false
+  ],
+  "death-by-beaver-scratch.wav": [
+   "platin/logbridge/death-by-beaver-scratch.wav",
+   465,
+   false
+  ],
+  "death-by-fall-bubble.wav": [
+   "platin/logbridge/death-by-fall-bubble.wav",
+   3703,
+   false
+  ],
+  "death-by-fall-flute.wav": [
+   "platin/logbridge/death-by-fall-flute.wav",
+   505,
+   false
+  ],
+  "death-by-fall-fumble.wav": [
+   "platin/logbridge/death-by-fall-fumble.wav",
+   1169,
+   false
+  ],
+  "death-by-fall-spiral.wav": [
+   "platin/logbridge/death-by-fall-spiral.wav",
+   1649,
+   false
+  ],
+  "death-by-fall-splash.wav": [
+   "platin/logbridge/death-by-fall-splash.wav",
+   2673,
+   false
+  ],
+  "death-by-silo-spring.wav": [
+   "platin/logbridge/death-by-silo-spring.wav",
+   1651,
+   false
+  ],
+  "death-by-silo-wind.wav": [
+   "platin/logbridge/death-by-silo-wind.wav",
+   863,
+   false
+  ],
+  "death-by-trap-open.wav": [
+   "platin/logbridge/death-by-trap-open.wav",
+   940,
+   false
+  ],
+  "death-by-trap-organ.wav": [
+   "platin/logbridge/death-by-trap-organ.wav",
+   3385,
+   false
+  ],
+  "death-by-trap-trigger.wav": [
+   "platin/logbridge/death-by-trap-trigger.wav",
+   416,
+   false
+  ],
+  "outro-open.wav": [
+   "platin/logbridge/outro-open.wav",
+   3942,
+   false
+  ],
+  "outro-press.wav": [
+   "platin/logbridge/outro-press.wav",
+   427,
+   false
+  ],
+  "outro-release.wav": [
+   "platin/logbridge/outro-release.wav",
+   214,
+   false
+  ],
+  "outro-steps.wav": [
+   "platin/logbridge/outro-steps.wav",
+   1692,
+   false
+  ],
+  "post-death-chat-knock.wav": [
+   "platin/logbridge/post-death-chat-knock.wav",
+   160,
+   false
+  ],
+  "pickup-0.wav": [
+   "platin/logbridge/pickup-0.wav",
+   1356,
+   false
+  ],
+  "pickup-1.wav": [
+   "platin/logbridge/pickup-1.wav",
+   1262,
+   false
+  ],
+  "explode.wav": [
+   "platin/logbridge/explode.wav",
+   1744,
+   false
+  ],
+  "sizzle.wav": [
+   "platin/logbridge/sizzle.wav",
+   3715,
+   false
+  ],
+  "click-0.wav": [
+   "platin/logbridge/click-0.wav",
+   266,
+   false
+  ],
+  "click-1.wav": [
+   "platin/logbridge/click-1.wav",
+   332,
+   false
+  ],
+  "click-2.wav": [
+   "platin/logbridge/click-2.wav",
+   320,
+   false
+  ]
+ },
+ "sledge": {
+  "026-01.wav": [
+   "platin/sledge/026-01.wav",
+   4510,
+   false
+  ],
+  "026-02.wav": [
+   "platin/sledge/026-02.wav",
+   2844,
+   false
+  ],
+  "026-02a.wav": [
+   "platin/sledge/026-02a.wav",
+   3351,
+   false
+  ],
+  "026-02b.wav": [
+   "platin/sledge/026-02b.wav",
+   3193,
+   false
+  ],
+  "026-03.wav": [
+   "platin/sledge/026-03.wav",
+   3628,
+   false
+  ],
+  "026-03a.wav": [
+   "platin/sledge/026-03a.wav",
+   3518,
+   false
+  ],
+  "026-03b.wav": [
+   "platin/sledge/026-03b.wav",
+   3854,
+   false
+  ],
+  "026-04.wav": [
+   "platin/sledge/026-04.wav",
+   5051,
+   false
+  ],
+  "026-05.wav": [
+   "platin/sledge/026-05.wav",
+   2926,
+   false
+  ],
+  "026-06.wav": [
+   "platin/sledge/026-06.wav",
+   2984,
+   false
+  ],
+  "026-07.wav": [
+   "platin/sledge/026-07.wav",
+   7215,
+   false
+  ],
+  "026-01.oos": [
+   "platin/sledge/026-01.oos",
+   0,
+   false
+  ],
+  "026-02.oos": [
+   "platin/sledge/026-02.oos",
+   0,
+   false
+  ],
+  "026-02a.oos": [
+   "platin/sledge/026-02a.oos",
+   0,
+   false
+  ],
+  "026-02b.oos": [
+   "platin/sledge/026-02b.oos",
+   0,
+   false
+  ],
+  "026-03.oos": [
+   "platin/sledge/026-03.oos",
+   0,
+   false
+  ],
+  "026-03a.oos": [
+   "platin/sledge/026-03a.oos",
+   0,
+   false
+  ],
+  "026-03b.oos": [
+   "platin/sledge/026-03b.oos",
+   0,
+   false
+  ],
+  "026-04.oos": [
+   "platin/sledge/026-04.oos",
+   0,
+   false
+  ],
+  "026-05.oos": [
+   "platin/sledge/026-05.oos",
+   0,
+   false
+  ],
+  "026-06.oos": [
+   "platin/sledge/026-06.oos",
+   0,
+   false
+  ],
+  "026-07.oos": [
+   "platin/sledge/026-07.oos",
+   0,
+   false
+  ],
+  "addabirddie.lzp": [
+   "platin/sledge/addabirddie.lzp",
+   0,
+   false
+  ],
+  "addabirddiemunde.cgf": [
+   "platin/sledge/addabirddiemunde.cgf",
+   0,
+   false
+  ],
+  "adda_fix.cgf": [
+   "platin/sledge/adda_fix.cgf",
+   0,
+   false
+  ],
+  "background.lzp": [
+   "platin/sledge/background.lzp",
+   0,
+   false
+  ],
+  "baeverh_fix.cgf": [
+   "platin/sledge/baeverh_fix.cgf",
+   0,
+   false
+  ],
+  "baeverm_fix.cgf": [
+   "platin/sledge/baeverm_fix.cgf",
+   0,
+   false
+  ],
+  "baeverv_fix.cgf": [
+   "platin/sledge/baeverv_fix.cgf",
+   0,
+   false
+  ],
+  "beavkast_fix.cgf": [
+   "platin/sledge/beavkast_fix.cgf",
+   0,
+   false
+  ],
+  "dangercycle_fix.cgf": [
+   "platin/sledge/dangercycle_fix.cgf",
+   0,
+   false
+  ],
+  "drivecycleoutro_fix.cgf": [
+   "platin/sledge/drivecycleoutro_fix.cgf",
+   0,
+   false
+  ],
+  "drivecycle_fix.cgf": [
+   "platin/sledge/drivecycle_fix.cgf",
+   0,
+   false
+  ],
+  "dynamite.lzp": [
+   "platin/sledge/dynamite.lzp",
+   0,
+   false
+  ],
+  "dynamitemunde.cgf": [
+   "platin/sledge/dynamitemunde.cgf",
+   0,
+   false
+  ],
+  "dyna_fix.cgf": [
+   "platin/sledge/dyna_fix.cgf",
+   0,
+   false
+  ],
+  "flyvehop_fix.cgf": [
+   "platin/sledge/flyvehop_fix.cgf",
+   0,
+   false
+  ],
+  "hugoaddaavoid_fix.cgf": [
+   "platin/sledge/hugoaddaavoid_fix.cgf",
+   0,
+   false
+  ],
+  "hugoaddahit_fix.cgf": [
+   "platin/sledge/hugoaddahit_fix.cgf",
+   0,
+   false
+  ],
+  "hugobaevhit_fix.cgf": [
+   "platin/sledge/hugobaevhit_fix.cgf",
+   0,
+   false
+  ],
+  "hugobombavoid_fix.cgf": [
+   "platin/sledge/hugobombavoid_fix.cgf",
+   0,
+   false
+  ],
+  "hugobombhit_fix.cgf": [
+   "platin/sledge/hugobombhit_fix.cgf",
+   0,
+   false
+  ],
+  "hugofalder.lzp": [
+   "platin/sledge/hugofalder.lzp",
+   0,
+   false
+  ],
+  "hugoflyve_fix.cgf": [
+   "platin/sledge/hugoflyve_fix.cgf",
+   0,
+   false
+  ],
+  "hugosackgrab.cgf": [
+   "platin/sledge/hugosackgrab.cgf",
+   0,
+   false
+  ],
+  "intro.lzp": [
+   "platin/sledge/intro.lzp",
+   0,
+   false
+  ],
+  "intromunde.cgf": [
+   "platin/sledge/intromunde.cgf",
+   0,
+   false
+  ],
+  "kasteh.cgf": [
+   "platin/sledge/kasteh.cgf",
+   0,
+   false
+  ],
+  "kastem.cgf": [
+   "platin/sledge/kastem.cgf",
+   0,
+   false
+  ],
+  "kastev.cgf": [
+   "platin/sledge/kastev.cgf",
+   0,
+   false
+  ],
+  "outro.lzp": [
+   "platin/sledge/outro.lzp",
+   0,
+   false
+  ],
+  "outromunde.cgf": [
+   "platin/sledge/outromunde.cgf",
+   0,
+   false
+  ],
+  "pile.cgf": [
+   "platin/sledge/pile.cgf",
+   0,
+   false
+  ],
+  "sack_fix.cgf": [
+   "platin/sledge/sack_fix.cgf",
+   0,
+   false
+  ],
+  "scoretal.cgf": [
+   "platin/sledge/scoretal.cgf",
+   0,
+   false
+  ],
+  "signadda_fix.cgf": [
+   "platin/sledge/signadda_fix.cgf",
+   0,
+   false
+  ],
+  "skilth_fix.cgf": [
+   "platin/sledge/skilth_fix.cgf",
+   0,
+   false
+  ],
+  "skiltm_fix.cgf": [
+   "platin/sledge/skiltm_fix.cgf",
+   0,
+   false
+  ],
+  "skiltv_fix.cgf": [
+   "platin/sledge/skiltv_fix.cgf",
+   0,
+   false
+  ],
+  "snebold_fix.cgf": [
+   "platin/sledge/snebold_fix.cgf",
+   0,
+   false
+  ],
+  "snegrun1.lzp": [
+   "platin/sledge/snegrun1.lzp",
+   0,
+   false
+  ],
+  "snowballa.lzp": [
+   "platin/sledge/snowballa.lzp",
+   0,
+   false
+  ],
+  "snowballb.lzp": [
+   "platin/sledge/snowballb.lzp",
+   0,
+   false
+  ],
+  "snowman.lzp": [
+   "platin/sledge/snowman.lzp",
+   0,
+   false
+  ],
+  "snowmanavoid_fix.cgf": [
+   "platin/sledge/snowmanavoid_fix.cgf",
+   0,
+   false
+  ],
+  "snowmanhit_fix.cgf": [
+   "platin/sledge/snowmanhit_fix.cgf",
+   0,
+   false
+  ],
+  "snowman_fix.cgf": [
+   "platin/sledge/snowman_fix.cgf",
+   0,
+   false
+  ],
+  "storhugony_fix.cgf": [
+   "platin/sledge/storhugony_fix.cgf",
+   0,
+   false
+  ],
+  "25_bonus.wav": [
+   "platin/sledge/25_bonus.wav",
+   1326,
+   false
+  ],
+  "26_ups.wav": [
+   "platin/sledge/26_ups.wav",
+   4418,
+   false
+  ],
+  "27_gosak.wav": [
+   "platin/sledge/27_gosak.wav",
+   1207,
+   false
+  ],
+  "28_banke.wav": [
+   "platin/sledge/28_banke.wav",
+   177,
+   false
+  ],
+  "30_adah.wav": [
+   "platin/sledge/30_adah.wav",
+   421,
+   false
+  ],
+  "31_adaav.wav": [
+   "platin/sledge/31_adaav.wav",
+   1025,
+   false
+  ],
+  "32_buum.wav": [
+   "platin/sledge/32_buum.wav",
+   1848,
+   false
+  ],
+  "33_duk.wav": [
+   "platin/sledge/33_duk.wav",
+   220,
+   false
+  ],
+  "35_blink.wav": [
+   "platin/sledge/35_blink.wav",
+   181,
+   false
+  ],
+  "36_shot.wav": [
+   "platin/sledge/36_shot.wav",
+   1744,
+   false
+  ],
+  "39!susen.wav": [
+   "platin/sledge/39!susen.wav",
+   8707,
+   false
+  ],
+  "40!bagg2.wav": [
+   "platin/sledge/40!bagg2.wav",
+   4087,
+   false
+  ],
+  "44_hop.wav": [
+   "platin/sledge/44_hop.wav",
+   220,
+   false
+  ],
+  "45_slup2.wav": [
+   "platin/sledge/45_slup2.wav",
+   969,
+   false
+  ],
+  "46_strek.wav": [
+   "platin/sledge/46_strek.wav",
+   364,
+   false
+  ],
+  "47_buum.wav": [
+   "platin/sledge/47_buum.wav",
+   2040,
+   false
+  ],
+  "baevsne.wav": [
+   "platin/sledge/baevsne.wav",
+   720,
+   false
+  ],
+  "beavgrin.wav": [
+   "platin/sledge/beavgrin.wav",
+   723,
+   false
+  ],
+  "boldjord.wav": [
+   "platin/sledge/boldjord.wav",
+   288,
+   false
+  ],
+  "ex2.wav": [
+   "platin/sledge/ex2.wav",
+   4194,
+   false
+  ],
+  "luftfald2.wav": [
+   "platin/sledge/luftfald2.wav",
+   1898,
+   false
+  ],
+  "n1_sneaf.wav": [
+   "platin/sledge/n1_sneaf.wav",
+   570,
+   false
+  ],
+  "ramjord.wav": [
+   "platin/sledge/ramjord.wav",
+   1065,
+   false
+  ],
+  "snekast.wav": [
+   "platin/sledge/snekast.wav",
+   448,
+   false
+  ],
+  "sneramt1.wav": [
+   "platin/sledge/sneramt1.wav",
+   367,
+   false
+  ],
+  "sneramt2.wav": [
+   "platin/sledge/sneramt2.wav",
+   322,
+   false
+  ],
+  "snerul.wav": [
+   "platin/sledge/snerul.wav",
+   3838,
+   false
+  ]
+ },
+ "applejack": {
+  "015-01.wav": [
+   "platin/applejack/015-01.wav",
+   8152,
+   false
+  ],
+  "015-02-1.wav": [
+   "platin/applejack/015-02-1.wav",
+   3861,
+   false
+  ],
+  "015-02.wav": [
+   "platin/applejack/015-02.wav",
+   3060,
+   false
+  ],
+  "015-03.wav": [
+   "platin/applejack/015-03.wav",
+   2089,
+   false
+  ],
+  "015-04.wav": [
+   "platin/applejack/015-04.wav",
+   3858,
+   false
+  ],
+  "015-04a.wav": [
+   "platin/applejack/015-04a.wav",
+   3727,
+   false
+  ],
+  "015-04b-1.wav": [
+   "platin/applejack/015-04b-1.wav",
+   2577,
+   false
+  ],
+  "015-04b.wav": [
+   "platin/applejack/015-04b.wav",
+   2938,
+   false
+  ],
+  "015-05.wav": [
+   "platin/applejack/015-05.wav",
+   2381,
+   false
+  ],
+  "apple.cgf": [
+   "platin/applejack/apple.cgf",
+   0,
+   false
+  ],
+  "bluekid.cgf": [
+   "platin/applejack/bluekid.cgf",
+   0,
+   false
+  ],
+  "bowl.cgf": [
+   "platin/applejack/bowl.cgf",
+   0,
+   false
+  ],
+  "forgras.cgf": [
+   "platin/applejack/forgras.cgf",
+   0,
+   false
+  ],
+  "hugoline.cgf": [
+   "platin/applejack/hugoline.cgf",
+   0,
+   false
+  ],
+  "key_left.cgf": [
+   "platin/applejack/key_left.cgf",
+   0,
+   false
+  ],
+  "key_right.cgf": [
+   "platin/applejack/key_right.cgf",
+   0,
+   false
+  ],
+  "machine.cgf": [
+   "platin/applejack/machine.cgf",
+   0,
+   false
+  ],
+  "mainback.cgf": [
+   "platin/applejack/mainback.cgf",
+   0,
+   false
+  ],
+  "mainhugo.cgf": [
+   "platin/applejack/mainhugo.cgf",
+   0,
+   false
+  ],
+  "mouth.cgf": [
+   "platin/applejack/mouth.cgf",
+   0,
+   false
+  ],
+  "pointapple.cgf": [
+   "platin/applejack/pointapple.cgf",
+   0,
+   false
+  ],
+  "redkid.cgf": [
+   "platin/applejack/redkid.cgf",
+   0,
+   false
+  ],
+  "sign.cgf": [
+   "platin/applejack/sign.cgf",
+   0,
+   false
+  ],
+  "speak1.cgf": [
+   "platin/applejack/speak1.cgf",
+   0,
+   false
+  ],
+  "speak2.cgf": [
+   "platin/applejack/speak2.cgf",
+   0,
+   false
+  ],
+  "speak4.cgf": [
+   "platin/applejack/speak4.cgf",
+   0,
+   false
+  ],
+  "timer.cgf": [
+   "platin/applejack/timer.cgf",
+   0,
+   false
+  ],
+  "whitekid.cgf": [
+   "platin/applejack/whitekid.cgf",
+   0,
+   false
+  ],
+  "bells.wav": [
+   "platin/applejack/bells.wav",
+   9199,
+   false
+  ],
+  "bip.wav": [
+   "platin/applejack/bip.wav",
+   1574,
+   false
+  ],
+  "birds2_lp.wav": [
+   "platin/applejack/birds2_lp.wav",
+   9799,
+   false
+  ],
+  "birds_lp.wav": [
+   "platin/applejack/birds_lp.wav",
+   3367,
+   false
+  ],
+  "catch.wav": [
+   "platin/applejack/catch.wav",
+   514,
+   false
+  ],
+  "head.wav": [
+   "platin/applejack/head.wav",
+   583,
+   false
+  ],
+  "hum.wav": [
+   "platin/applejack/hum.wav",
+   3315,
+   false
+  ],
+  "jump.wav": [
+   "platin/applejack/jump.wav",
+   418,
+   false
+  ],
+  "klonk.wav": [
+   "platin/applejack/klonk.wav",
+   351,
+   false
+  ],
+  "machine.wav": [
+   "platin/applejack/machine.wav",
+   10777,
+   false
+  ],
+  "mainmusic.wav": [
+   "platin/applejack/mainmusic.wav",
+   23081,
+   false
+  ],
+  "motor_lp.wav": [
+   "platin/applejack/motor_lp.wav",
+   2467,
+   false
+  ],
+  "pour.wav": [
+   "platin/applejack/pour.wav",
+   1921,
+   false
+  ],
+  "puf.wav": [
+   "platin/applejack/puf.wav",
+   276,
+   false
+  ],
+  "puuf.wav": [
+   "platin/applejack/puuf.wav",
+   944,
+   false
+  ],
+  "run_lp.wav": [
+   "platin/applejack/run_lp.wav",
+   3744,
+   false
+  ],
+  "spook1.wav": [
+   "platin/applejack/spook1.wav",
+   1977,
+   false
+  ],
+  "unload.wav": [
+   "platin/applejack/unload.wav",
+   1357,
+   false
+  ],
+  "wush.wav": [
+   "platin/applejack/wush.wav",
+   284,
+   false
+  ],
+  "intro1.lzp": [
+   "platin/applejack/intro1.lzp",
+   0,
+   false
+  ],
+  "intro2.lzp": [
+   "platin/applejack/intro2.lzp",
+   0,
+   false
+  ],
+  "intro3.lzp": [
+   "platin/applejack/intro3.lzp",
+   0,
+   false
+  ],
+  "outro.lzp": [
+   "platin/applejack/outro.lzp",
+   0,
+   false
+  ],
+  "preoutro.lzp": [
+   "platin/applejack/preoutro.lzp",
+   0,
+   false
+  ],
+  "speak1.lzp": [
+   "platin/applejack/speak1.lzp",
+   0,
+   false
+  ],
+  "015-01.oos": [
+   "platin/applejack/015-01.oos",
+   0,
+   false
+  ],
+  "015-02.oos": [
+   "platin/applejack/015-02.oos",
+   0,
+   false
+  ],
+  "015-03.oos": [
+   "platin/applejack/015-03.oos",
+   0,
+   false
+  ],
+  "015-04.oos": [
+   "platin/applejack/015-04.oos",
+   0,
+   false
+  ],
+  "015-04a.oos": [
+   "platin/applejack/015-04a.oos",
+   0,
+   false
+  ],
+  "015-04b.oos": [
+   "platin/applejack/015-04b.oos",
+   0,
+   false
+  ],
+  "015-05.oos": [
+   "platin/applejack/015-05.oos",
+   0,
+   false
+  ]
+ },
+ "magich": {
+  "016-01.wav": [
+   "platin/magich/016-01.wav",
+   2155,
+   false
+  ],
+  "016-03.wav": [
+   "platin/magich/016-03.wav",
+   525,
+   false
+  ],
+  "016-03_old.wav": [
+   "platin/magich/016-03_old.wav",
+   2196,
+   false
+  ],
+  "016-04.wav": [
+   "platin/magich/016-04.wav",
+   2634,
+   false
+  ],
+  "016-05.wav": [
+   "platin/magich/016-05.wav",
+   2692,
+   false
+  ],
+  "back.cgf": [
+   "platin/magich/back.cgf",
+   0,
+   false
+  ],
+  "foot.cgf": [
+   "platin/magich/foot.cgf",
+   0,
+   false
+  ],
+  "gyng.cgf": [
+   "platin/magich/gyng.cgf",
+   0,
+   false
+  ],
+  "hands.cgf": [
+   "platin/magich/hands.cgf",
+   0,
+   false
+  ],
+  "hugoface.cgf": [
+   "platin/magich/hugoface.cgf",
+   0,
+   false
+  ],
+  "numbers.cgf": [
+   "platin/magich/numbers.cgf",
+   0,
+   false
+  ],
+  "pile.cgf": [
+   "platin/magich/pile.cgf",
+   0,
+   false
+  ],
+  "stork.cgf": [
+   "platin/magich/stork.cgf",
+   0,
+   false
+  ],
+  "suck.cgf": [
+   "platin/magich/suck.cgf",
+   0,
+   false
+  ],
+  "water.cgf": [
+   "platin/magich/water.cgf",
+   0,
+   false
+  ],
+  "cymbal.wav": [
+   "platin/magich/cymbal.wav",
+   5062,
+   false
+  ],
+  "cymbal2.wav": [
+   "platin/magich/cymbal2.wav",
+   4476,
+   false
+  ],
+  "fugle-lp.wav": [
+   "platin/magich/fugle-lp.wav",
+   4261,
+   false
+  ],
+  "gnide1.wav": [
+   "platin/magich/gnide1.wav",
+   417,
+   false
+  ],
+  "gnide2.wav": [
+   "platin/magich/gnide2.wav",
+   544,
+   false
+  ],
+  "gumle.wav": [
+   "platin/magich/gumle.wav",
+   2136,
+   false
+  ],
+  "lift.wav": [
+   "platin/magich/lift.wav",
+   244,
+   false
+  ],
+  "move1.wav": [
+   "platin/magich/move1.wav",
+   499,
+   false
+  ],
+  "move2.wav": [
+   "platin/magich/move2.wav",
+   729,
+   false
+  ],
+  "move3.wav": [
+   "platin/magich/move3.wav",
+   551,
+   false
+  ],
+  "place.wav": [
+   "platin/magich/place.wav",
+   194,
+   false
+  ],
+  "rumle-lp.wav": [
+   "platin/magich/rumle-lp.wav",
+   3088,
+   false
+  ],
+  "stork.wav": [
+   "platin/magich/stork.wav",
+   3167,
+   false
+  ],
+  "trille.wav": [
+   "platin/magich/trille.wav",
+   2447,
+   false
+  ],
+  "trille2.wav": [
+   "platin/magich/trille2.wav",
+   3149,
+   false
+  ],
+  "vand-lp.wav": [
+   "platin/magich/vand-lp.wav",
+   3379,
+   false
+  ],
+  "virvel.wav": [
+   "platin/magich/virvel.wav",
+   592,
+   false
+  ],
+  "016-01.oos": [
+   "platin/magich/016-01.oos",
+   0,
+   false
+  ],
+  "016-03.oos": [
+   "platin/magich/016-03.oos",
+   0,
+   false
+  ],
+  "016-04.oos": [
+   "platin/magich/016-04.oos",
+   0,
+   false
+  ],
+  "016-05.oos": [
+   "platin/magich/016-05.oos",
+   0,
+   false
+  ]
+ },
+ "minetrack": {
+  "007-01.wav": [
+   "wild/minetrack/007-01.wav",
+   4174,
+   false
+  ],
+  "007-02.wav": [
+   "wild/minetrack/007-02.wav",
+   2418,
+   false
+  ],
+  "007-02a.wav": [
+   "wild/minetrack/007-02a.wav",
+   2963,
+   false
+  ],
+  "007-02b.wav": [
+   "wild/minetrack/007-02b.wav",
+   3123,
+   false
+  ],
+  "007-03.wav": [
+   "wild/minetrack/007-03.wav",
+   2937,
+   false
+  ],
+  "007-04.wav": [
+   "wild/minetrack/007-04.wav",
+   788,
+   false
+  ],
+  "007-05.wav": [
+   "wild/minetrack/007-05.wav",
+   2955,
+   false
+  ],
+  "007-06.wav": [
+   "wild/minetrack/007-06.wav",
+   1387,
+   false
+  ],
+  "007-08.wav": [
+   "wild/minetrack/007-08.wav",
+   7175,
+   false
+  ],
+  "007-09.wav": [
+   "wild/minetrack/007-09.wav",
+   3744,
+   false
+  ],
+  "007-01.oos": [
+   "wild/minetrack/007-01.oos",
+   0,
+   false
+  ],
+  "007-02.oos": [
+   "wild/minetrack/007-02.oos",
+   0,
+   false
+  ],
+  "007-03.oos": [
+   "wild/minetrack/007-03.oos",
+   0,
+   false
+  ],
+  "007-05.oos": [
+   "wild/minetrack/007-05.oos",
+   0,
+   false
+  ],
+  "007-08.oos": [
+   "wild/minetrack/007-08.oos",
+   0,
+   false
+  ],
+  "007-09.oos": [
+   "wild/minetrack/007-09.oos",
+   0,
+   false
+  ],
+  "afskylia.wav": [
+   "wild/minetrack/afskylia.wav",
+   4005,
+   false
+  ],
+  "bang.wav": [
+   "wild/minetrack/bang.wav",
+   4882,
+   false
+  ],
+  "bank.wav": [
+   "wild/minetrack/bank.wav",
+   199,
+   false
+  ],
+  "blink.wav": [
+   "wild/minetrack/blink.wav",
+   5468,
+   false
+  ],
+  "bump.wav": [
+   "wild/minetrack/bump.wav",
+   1312,
+   false
+  ],
+  "bump2.wav": [
+   "wild/minetrack/bump2.wav",
+   2299,
+   false
+  ],
+  "fugle.wav": [
+   "wild/minetrack/fugle.wav",
+   4383,
+   false
+  ],
+  "gold.wav": [
+   "wild/minetrack/gold.wav",
+   1379,
+   false
+  ],
+  "metal.wav": [
+   "wild/minetrack/metal.wav",
+   1611,
+   false
+  ],
+  "musik.wav": [
+   "wild/minetrack/musik.wav",
+   16900,
+   false
+  ],
+  "pingeling.wav": [
+   "wild/minetrack/pingeling.wav",
+   4284,
+   false
+  ],
+  "tip.wav": [
+   "wild/minetrack/tip.wav",
+   3332,
+   false
+  ],
+  "viiiin.wav": [
+   "wild/minetrack/viiiin.wav",
+   2612,
+   false
+  ],
+  "vogn.wav": [
+   "wild/minetrack/vogn.wav",
+   4366,
+   false
+  ],
+  "vognstart.wav": [
+   "wild/minetrack/vognstart.wav",
+   1332,
+   false
+  ],
+  "whirl.wav": [
+   "wild/minetrack/whirl.wav",
+   1373,
+   false
+  ],
+  "arrows.cgf": [
+   "wild/minetrack/arrows.cgf",
+   0,
+   false
+  ],
+  "bar.cgf": [
+   "wild/minetrack/bar.cgf",
+   0,
+   false
+  ],
+  "gabemund.cgf": [
+   "wild/minetrack/gabemund.cgf",
+   0,
+   false
+  ],
+  "gold.cgf": [
+   "wild/minetrack/gold.cgf",
+   0,
+   false
+  ],
+  "loft.cgf": [
+   "wild/minetrack/loft.cgf",
+   0,
+   false
+  ],
+  "pil.cgf": [
+   "wild/minetrack/pil.cgf",
+   0,
+   false
+  ],
+  "score.cgf": [
+   "wild/minetrack/score.cgf",
+   0,
+   false
+  ],
+  "skilt.cgf": [
+   "wild/minetrack/skilt.cgf",
+   0,
+   false
+  ],
+  "slutmund.cgf": [
+   "wild/minetrack/slutmund.cgf",
+   0,
+   false
+  ],
+  "split.cgf": [
+   "wild/minetrack/split.cgf",
+   0,
+   false
+  ],
+  "vogn.cgf": [
+   "wild/minetrack/vogn.cgf",
+   0,
+   false
+  ],
+  "backgr.til": [
+   "wild/minetrack/backgr.til",
+   0,
+   false
+  ],
+  "end_bad.til": [
+   "wild/minetrack/end_bad.til",
+   0,
+   false
+  ],
+  "end_good.til": [
+   "wild/minetrack/end_good.til",
+   0,
+   false
+  ],
+  "intobar.til": [
+   "wild/minetrack/intobar.til",
+   0,
+   false
+  ],
+  "intoloft.til": [
+   "wild/minetrack/intoloft.til",
+   0,
+   false
+  ],
+  "intro.til": [
+   "wild/minetrack/intro.til",
+   0,
+   false
+  ],
+  "map1.til": [
+   "wild/minetrack/map1.til",
+   0,
+   false
+  ],
+  "map2.til": [
+   "wild/minetrack/map2.til",
+   0,
+   false
+  ],
+  "roller.til": [
+   "wild/minetrack/roller.til",
+   0,
+   false
+  ],
+  "skov.til": [
+   "wild/minetrack/skov.til",
+   0,
+   false
+  ],
+  "turn_l.til": [
+   "wild/minetrack/turn_l.til",
+   0,
+   false
+  ],
+  "turn_r.til": [
+   "wild/minetrack/turn_r.til",
+   0,
+   false
+  ]
+ },
+ "swamp": {
+  "020-01.wav": [
+   "wild/swamp/020-01.wav",
+   2212,
+   false
+  ],
+  "020-02.wav": [
+   "wild/swamp/020-02.wav",
+   1520,
+   false
+  ],
+  "020-03.wav": [
+   "wild/swamp/020-03.wav",
+   862,
+   false
+  ],
+  "020-04.wav": [
+   "wild/swamp/020-04.wav",
+   2866,
+   false
+  ],
+  "020-04a.wav": [
+   "wild/swamp/020-04a.wav",
+   4534,
+   false
+  ],
+  "020-04b.wav": [
+   "wild/swamp/020-04b.wav",
+   3434,
+   false
+  ],
+  "020-05.wav": [
+   "wild/swamp/020-05.wav",
+   762,
+   false
+  ],
+  "020-06.wav": [
+   "wild/swamp/020-06.wav",
+   2628,
+   false
+  ],
+  "020-07.wav": [
+   "wild/swamp/020-07.wav",
+   488,
+   false
+  ],
+  "020-08.wav": [
+   "wild/swamp/020-08.wav",
+   973,
+   false
+  ],
+  "020-09.wav": [
+   "wild/swamp/020-09.wav",
+   3121,
+   false
+  ],
+  "020-10.wav": [
+   "wild/swamp/020-10.wav",
+   3789,
+   false
+  ],
+  "020-11.wav": [
+   "wild/swamp/020-11.wav",
+   2821,
+   false
+  ],
+  "020-12.wav": [
+   "wild/swamp/020-12.wav",
+   2911,
+   false
+  ],
+  "020-13.wav": [
+   "wild/swamp/020-13.wav",
+   5852,
+   false
+  ],
+  "020-14.wav": [
+   "wild/swamp/020-14.wav",
+   5933,
+   false
+  ],
+  "020-15.wav": [
+   "wild/swamp/020-15.wav",
+   3103,
+   false
+  ],
+  "020-15a.wav": [
+   "wild/swamp/020-15a.wav",
+   2482,
+   false
+  ],
+  "020-15b.wav": [
+   "wild/swamp/020-15b.wav",
+   2022,
+   false
+  ],
+  "020-01.oos": [
+   "wild/swamp/020-01.oos",
+   0,
+   false
+  ],
+  "020-02.oos": [
+   "wild/swamp/020-02.oos",
+   0,
+   false
+  ],
+  "020-04.oos": [
+   "wild/swamp/020-04.oos",
+   0,
+   false
+  ],
+  "020-04a.oos": [
+   "wild/swamp/020-04a.oos",
+   0,
+   false
+  ],
+  "020-04b.oos": [
+   "wild/swamp/020-04b.oos",
+   0,
+   false
+  ],
+  "020-06.oos": [
+   "wild/swamp/020-06.oos",
+   0,
+   false
+  ],
+  "020-09.oos": [
+   "wild/swamp/020-09.oos",
+   0,
+   false
+  ],
+  "020-10.oos": [
+   "wild/swamp/020-10.oos",
+   0,
+   false
+  ],
+  "020-11.oos": [
+   "wild/swamp/020-11.oos",
+   0,
+   false
+  ],
+  "020-12.oos": [
+   "wild/swamp/020-12.oos",
+   0,
+   false
+  ],
+  "020-13.oos": [
+   "wild/swamp/020-13.oos",
+   0,
+   false
+  ],
+  "020-14.oos": [
+   "wild/swamp/020-14.oos",
+   0,
+   false
+  ],
+  "020-15.oos": [
+   "wild/swamp/020-15.oos",
+   0,
+   false
+  ],
+  "arrows.cgf": [
+   "wild/swamp/arrows.cgf",
+   0,
+   false
+  ],
+  "bat1.lzp": [
+   "wild/swamp/bat1.lzp",
+   0,
+   false
+  ],
+  "bat2.lzp": [
+   "wild/swamp/bat2.lzp",
+   0,
+   false
+  ],
+  "bat2.til": [
+   "wild/swamp/bat2.til",
+   0,
+   false
+  ],
+  "batattack.cgf": [
+   "wild/swamp/batattack.cgf",
+   0,
+   false
+  ],
+  "bgtrees.cgf": [
+   "wild/swamp/bgtrees.cgf",
+   0,
+   false
+  ],
+  "bgtrees2.cgf": [
+   "wild/swamp/bgtrees2.cgf",
+   0,
+   false
+  ],
+  "bird.cgf": [
+   "wild/swamp/bird.cgf",
+   0,
+   false
+  ],
+  "bird_crash.lzp": [
+   "wild/swamp/bird_crash.lzp",
+   0,
+   false
+  ],
+  "bird_loop.lzp": [
+   "wild/swamp/bird_loop.lzp",
+   0,
+   false
+  ],
+  "bird_sync.cgf": [
+   "wild/swamp/bird_sync.cgf",
+   0,
+   false
+  ],
+  "dam_splash.cgf": [
+   "wild/swamp/dam_splash.cgf",
+   0,
+   false
+  ],
+  "endgate.lzp": [
+   "wild/swamp/endgate.lzp",
+   0,
+   false
+  ],
+  "hugotalk_outro.lzp": [
+   "wild/swamp/hugotalk_outro.lzp",
+   0,
+   false
+  ],
+  "hugotalk_outro.til": [
+   "wild/swamp/hugotalk_outro.til",
+   0,
+   false
+  ],
+  "hugo_crawl.cgf": [
+   "wild/swamp/hugo_crawl.cgf",
+   0,
+   false
+  ],
+  "hugo_fall.cgf": [
+   "wild/swamp/hugo_fall.cgf",
+   0,
+   false
+  ],
+  "hugo_jump.cgf": [
+   "wild/swamp/hugo_jump.cgf",
+   0,
+   false
+  ],
+  "hugo_lives.cgf": [
+   "wild/swamp/hugo_lives.cgf",
+   0,
+   false
+  ],
+  "hugo_turn.cgf": [
+   "wild/swamp/hugo_turn.cgf",
+   0,
+   false
+  ],
+  "hugo_walk.cgf": [
+   "wild/swamp/hugo_walk.cgf",
+   0,
+   false
+  ],
+  "introspeak.lzp": [
+   "wild/swamp/introspeak.lzp",
+   0,
+   false
+  ],
+  "introspeak.til": [
+   "wild/swamp/introspeak.til",
+   0,
+   false
+  ],
+  "main_layer0.cgf": [
+   "wild/swamp/main_layer0.cgf",
+   0,
+   false
+  ],
+  "main_layer1.cgf": [
+   "wild/swamp/main_layer1.cgf",
+   0,
+   false
+  ],
+  "main_layer10.cgf": [
+   "wild/swamp/main_layer10.cgf",
+   0,
+   false
+  ],
+  "main_layer11.cgf": [
+   "wild/swamp/main_layer11.cgf",
+   0,
+   false
+  ],
+  "main_layer2.cgf": [
+   "wild/swamp/main_layer2.cgf",
+   0,
+   false
+  ],
+  "main_layer3.cgf": [
+   "wild/swamp/main_layer3.cgf",
+   0,
+   false
+  ],
+  "main_layer4.cgf": [
+   "wild/swamp/main_layer4.cgf",
+   0,
+   false
+  ],
+  "main_layer5.cgf": [
+   "wild/swamp/main_layer5.cgf",
+   0,
+   false
+  ],
+  "main_layer6.cgf": [
+   "wild/swamp/main_layer6.cgf",
+   0,
+   false
+  ],
+  "main_layer7.cgf": [
+   "wild/swamp/main_layer7.cgf",
+   0,
+   false
+  ],
+  "main_layer8.cgf": [
+   "wild/swamp/main_layer8.cgf",
+   0,
+   false
+  ],
+  "main_layer9.cgf": [
+   "wild/swamp/main_layer9.cgf",
+   0,
+   false
+  ],
+  "mill.cgf": [
+   "wild/swamp/mill.cgf",
+   0,
+   false
+  ],
+  "mlhul_loop.lzp": [
+   "wild/swamp/mlhul_loop.lzp",
+   0,
+   false
+  ],
+  "mlhul_sync.cgf": [
+   "wild/swamp/mlhul_sync.cgf",
+   0,
+   false
+  ],
+  "mlhul_wave.lzp": [
+   "wild/swamp/mlhul_wave.lzp",
+   0,
+   false
+  ],
+  "mudhole.cgf": [
+   "wild/swamp/mudhole.cgf",
+   0,
+   false
+  ],
+  "mudhul.lzp": [
+   "wild/swamp/mudhul.lzp",
+   0,
+   false
+  ],
+  "mudhul2.lzp": [
+   "wild/swamp/mudhul2.lzp",
+   0,
+   false
+  ],
+  "mudsync.cgf": [
+   "wild/swamp/mudsync.cgf",
+   0,
+   false
+  ],
+  "mud_splash.cgf": [
+   "wild/swamp/mud_splash.cgf",
+   0,
+   false
+  ],
+  "paraclouds.cgf": [
+   "wild/swamp/paraclouds.cgf",
+   0,
+   false
+  ],
+  "paragrass.cgf": [
+   "wild/swamp/paragrass.cgf",
+   0,
+   false
+  ],
+  "paramountains.cgf": [
+   "wild/swamp/paramountains.cgf",
+   0,
+   false
+  ],
+  "paratrees.cgf": [
+   "wild/swamp/paratrees.cgf",
+   0,
+   false
+  ],
+  "pushbuttons.lzp": [
+   "wild/swamp/pushbuttons.lzp",
+   0,
+   false
+  ],
+  "sack.cgf": [
+   "wild/swamp/sack.cgf",
+   0,
+   false
+  ],
+  "scoretal.cgf": [
+   "wild/swamp/scoretal.cgf",
+   0,
+   false
+  ],
+  "telllives.cgf": [
+   "wild/swamp/telllives.cgf",
+   0,
+   false
+  ],
+  "treemouth.cgf": [
+   "wild/swamp/treemouth.cgf",
+   0,
+   false
+  ],
+  "tryktal.cgf": [
+   "wild/swamp/tryktal.cgf",
+   0,
+   false
+  ],
+  "vandhul1.cgf": [
+   "wild/swamp/vandhul1.cgf",
+   0,
+   false
+  ],
+  "adda.wav": [
+   "wild/swamp/adda.wav",
+   453,
+   false
+  ],
+  "addah.wav": [
+   "wild/swamp/addah.wav",
+   789,
+   false
+  ],
+  "batattack.wav": [
+   "wild/swamp/batattack.wav",
+   2508,
+   false
+  ],
+  "bg_birdloop.wav": [
+   "wild/swamp/bg_birdloop.wav",
+   4480,
+   false
+  ],
+  "bg_birds.wav": [
+   "wild/swamp/bg_birds.wav",
+   3648,
+   false
+  ],
+  "blop1.wav": [
+   "wild/swamp/blop1.wav",
+   459,
+   false
+  ],
+  "blop2.wav": [
+   "wild/swamp/blop2.wav",
+   477,
+   false
+  ],
+  "blop3.wav": [
+   "wild/swamp/blop3.wav",
+   226,
+   false
+  ],
+  "blop4.wav": [
+   "wild/swamp/blop4.wav",
+   413,
+   false
+  ],
+  "blop5.wav": [
+   "wild/swamp/blop5.wav",
+   316,
+   false
+  ],
+  "bump.wav": [
+   "wild/swamp/bump.wav",
+   1437,
+   false
+  ],
+  "cartoon.wav": [
+   "wild/swamp/cartoon.wav",
+   4196,
+   false
+  ],
+  "cat.wav": [
+   "wild/swamp/cat.wav",
+   1567,
+   false
+  ],
+  "chicken.wav": [
+   "wild/swamp/chicken.wav",
+   1956,
+   false
+  ],
+  "click.wav": [
+   "wild/swamp/click.wav",
+   260,
+   false
+  ],
+  "click2.wav": [
+   "wild/swamp/click2.wav",
+   437,
+   false
+  ],
+  "cow.wav": [
+   "wild/swamp/cow.wav",
+   2035,
+   false
+  ],
+  "crow.wav": [
+   "wild/swamp/crow.wav",
+   1438,
+   false
+  ],
+  "crow2.wav": [
+   "wild/swamp/crow2.wav",
+   1573,
+   false
+  ],
+  "frog.wav": [
+   "wild/swamp/frog.wav",
+   1425,
+   false
+  ],
+  "hit_mud.wav": [
+   "wild/swamp/hit_mud.wav",
+   1940,
+   false
+  ],
+  "insects.wav": [
+   "wild/swamp/insects.wav",
+   1196,
+   false
+  ],
+  "knock.wav": [
+   "wild/swamp/knock.wav",
+   238,
+   false
+  ],
+  "mill.wav": [
+   "wild/swamp/mill.wav",
+   2714,
+   false
+  ],
+  "millwater.wav": [
+   "wild/swamp/millwater.wav",
+   1416,
+   false
+  ],
+  "mudblow.wav": [
+   "wild/swamp/mudblow.wav",
+   246,
+   false
+  ],
+  "pift.wav": [
+   "wild/swamp/pift.wav",
+   743,
+   false
+  ],
+  "pig.wav": [
+   "wild/swamp/pig.wav",
+   1701,
+   false
+  ],
+  "plask-filter.wav": [
+   "wild/swamp/plask-filter.wav",
+   1863,
+   false
+  ],
+  "plask-st.wav": [
+   "wild/swamp/plask-st.wav",
+   1387,
+   false
+  ],
+  "point1.wav": [
+   "wild/swamp/point1.wav",
+   1363,
+   false
+  ],
+  "point2.wav": [
+   "wild/swamp/point2.wav",
+   1216,
+   false
+  ],
+  "select_wrong.wav": [
+   "wild/swamp/select_wrong.wav",
+   4203,
+   false
+  ],
+  "smallbat.wav": [
+   "wild/swamp/smallbat.wav",
+   583,
+   false
+  ],
+  "smallbatup.wav": [
+   "wild/swamp/smallbatup.wav",
+   652,
+   false
+  ],
+  "underwater.wav": [
+   "wild/swamp/underwater.wav",
+   2322,
+   false
+  ],
+  "walk.wav": [
+   "wild/swamp/walk.wav",
+   525,
+   false
+  ],
+  "willowmouth.wav": [
+   "wild/swamp/willowmouth.wav",
+   1559,
+   false
+  ],
+  "windloop.wav": [
+   "wild/swamp/windloop.wav",
+   5224,
+   false
+  ],
+  "020-03.oos": [
+   "wild/swamp/020-03.oos",
+   0,
+   false
+  ]
+ },
+ "river": {
+  "030-01.wav": [
+   "wild/river/030-01.wav",
+   5001,
+   false
+  ],
+  "030-05.wav": [
+   "wild/river/030-05.wav",
+   5146,
+   false
+  ],
+  "030-06.wav": [
+   "wild/river/030-06.wav",
+   5258,
+   false
+  ],
+  "030-07.wav": [
+   "wild/river/030-07.wav",
+   2523,
+   false
+  ],
+  "030-08.wav": [
+   "wild/river/030-08.wav",
+   5100,
+   false
+  ],
+  "030-09.wav": [
+   "wild/river/030-09.wav",
+   3764,
+   false
+  ],
+  "030-10.wav": [
+   "wild/river/030-10.wav",
+   2974,
+   false
+  ],
+  "030-11.wav": [
+   "wild/river/030-11.wav",
+   2443,
+   false
+  ],
+  "030-12.wav": [
+   "wild/river/030-12.wav",
+   2852,
+   false
+  ],
+  "030-13.wav": [
+   "wild/river/030-13.wav",
+   2637,
+   false
+  ],
+  "030-14.wav": [
+   "wild/river/030-14.wav",
+   2644,
+   false
+  ],
+  "030-15.wav": [
+   "wild/river/030-15.wav",
+   2634,
+   false
+  ],
+  "030-16.wav": [
+   "wild/river/030-16.wav",
+   8755,
+   false
+  ],
+  "030-01.oos": [
+   "wild/river/030-01.oos",
+   0,
+   false
+  ],
+  "030-05.oos": [
+   "wild/river/030-05.oos",
+   0,
+   false
+  ],
+  "030-06.oos": [
+   "wild/river/030-06.oos",
+   0,
+   false
+  ],
+  "030-07.oos": [
+   "wild/river/030-07.oos",
+   0,
+   false
+  ],
+  "030-08.oos": [
+   "wild/river/030-08.oos",
+   0,
+   false
+  ],
+  "030-09.oos": [
+   "wild/river/030-09.oos",
+   0,
+   false
+  ],
+  "030-10.oos": [
+   "wild/river/030-10.oos",
+   0,
+   false
+  ],
+  "030-11.oos": [
+   "wild/river/030-11.oos",
+   0,
+   false
+  ],
+  "030-12.oos": [
+   "wild/river/030-12.oos",
+   0,
+   false
+  ],
+  "030-13.oos": [
+   "wild/river/030-13.oos",
+   0,
+   false
+  ],
+  "030-14.oos": [
+   "wild/river/030-14.oos",
+   0,
+   false
+  ],
+  "030-15.oos": [
+   "wild/river/030-15.oos",
+   0,
+   false
+  ],
+  "030-16.oos": [
+   "wild/river/030-16.oos",
+   0,
+   false
+  ],
+  "bank.wav": [
+   "wild/river/bank.wav",
+   108,
+   false
+  ],
+  "backanim1.lzp": [
+   "wild/river/backanim1.lzp",
+   0,
+   false
+  ],
+  "backanim2.lzp": [
+   "wild/river/backanim2.lzp",
+   0,
+   false
+  ],
+  "backanim3.lzp": [
+   "wild/river/backanim3.lzp",
+   0,
+   false
+  ],
+  "backanim4.lzp": [
+   "wild/river/backanim4.lzp",
+   0,
+   false
+  ],
+  "items.cgf": [
+   "wild/river/items.cgf",
+   0,
+   false
+  ],
+  "hop.cgf": [
+   "wild/river/hop.cgf",
+   0,
+   false
+  ],
+  "mund.cgf": [
+   "wild/river/mund.cgf",
+   0,
+   false
+  ],
+  "tonde.cgf": [
+   "wild/river/tonde.cgf",
+   0,
+   false
+  ],
+  "trold.cgf": [
+   "wild/river/trold.cgf",
+   0,
+   false
+  ],
+  "vand.lzp": [
+   "wild/river/vand.lzp",
+   0,
+   false
+  ],
+  "map.til": [
+   "wild/river/map.til",
+   0,
+   false
+  ],
+  "pos.cgf": [
+   "wild/river/pos.cgf",
+   0,
+   false
+  ],
+  "talk.lzp": [
+   "wild/river/talk.lzp",
+   0,
+   false
+  ],
+  "outro.lzp": [
+   "wild/river/outro.lzp",
+   0,
+   false
+  ],
+  "deadend1.lzp": [
+   "wild/river/deadend1.lzp",
+   0,
+   false
+  ],
+  "deadend2.lzp": [
+   "wild/river/deadend2.lzp",
+   0,
+   false
+  ],
+  "deadend3.lzp": [
+   "wild/river/deadend3.lzp",
+   0,
+   false
+  ],
+  "deadendhugo.cgf": [
+   "wild/river/deadendhugo.cgf",
+   0,
+   false
+  ],
+  "deadendlake.lzp": [
+   "wild/river/deadendlake.lzp",
+   0,
+   false
+  ],
+  "deadendwater.cgf": [
+   "wild/river/deadendwater.cgf",
+   0,
+   false
+  ],
+  "flamme.cgf": [
+   "wild/river/flamme.cgf",
+   0,
+   false
+  ],
+  "junctionh.lzp": [
+   "wild/river/junctionh.lzp",
+   0,
+   false
+  ],
+  "junctionunclosed.lzp": [
+   "wild/river/junctionunclosed.lzp",
+   0,
+   false
+  ],
+  "junctionv.lzp": [
+   "wild/river/junctionv.lzp",
+   0,
+   false
+  ],
+  "rockb.lzp": [
+   "wild/river/rockb.lzp",
+   0,
+   false
+  ],
+  "rockf.lzp": [
+   "wild/river/rockf.lzp",
+   0,
+   false
+  ],
+  "rocks.lzp": [
+   "wild/river/rocks.lzp",
+   0,
+   false
+  ],
+  "whirlanim1.lzp": [
+   "wild/river/whirlanim1.lzp",
+   0,
+   false
+  ],
+  "whirlanim2.lzp": [
+   "wild/river/whirlanim2.lzp",
+   0,
+   false
+  ],
+  "whirlanim3.lzp": [
+   "wild/river/whirlanim3.lzp",
+   0,
+   false
+  ],
+  "whirlanim4.lzp": [
+   "wild/river/whirlanim4.lzp",
+   0,
+   false
+  ],
+  "lagpah.cgf": [
+   "wild/river/lagpah.cgf",
+   0,
+   false
+  ],
+  "lagpav.cgf": [
+   "wild/river/lagpav.cgf",
+   0,
+   false
+  ],
+  "padleh.cgf": [
+   "wild/river/padleh.cgf",
+   0,
+   false
+  ],
+  "padlev.cgf": [
+   "wild/river/padlev.cgf",
+   0,
+   false
+  ],
+  "skifth.cgf": [
+   "wild/river/skifth.cgf",
+   0,
+   false
+  ],
+  "skiftv.cgf": [
+   "wild/river/skiftv.cgf",
+   0,
+   false
+  ],
+  "tondeh.cgf": [
+   "wild/river/tondeh.cgf",
+   0,
+   false
+  ],
+  "tondev.cgf": [
+   "wild/river/tondev.cgf",
+   0,
+   false
+  ],
+  "ah1.cgf": [
+   "wild/river/ah1.cgf",
+   0,
+   false
+  ],
+  "ak1.cgf": [
+   "wild/river/ak1.cgf",
+   0,
+   false
+  ],
+  "ak2.cgf": [
+   "wild/river/ak2.cgf",
+   0,
+   false
+  ],
+  "ak3.cgf": [
+   "wild/river/ak3.cgf",
+   0,
+   false
+  ],
+  "as1.cgf": [
+   "wild/river/as1.cgf",
+   0,
+   false
+  ],
+  "as2.cgf": [
+   "wild/river/as2.cgf",
+   0,
+   false
+  ],
+  "as3.cgf": [
+   "wild/river/as3.cgf",
+   0,
+   false
+  ],
+  "bh1.cgf": [
+   "wild/river/bh1.cgf",
+   0,
+   false
+  ],
+  "bk1.cgf": [
+   "wild/river/bk1.cgf",
+   0,
+   false
+  ],
+  "bk2.cgf": [
+   "wild/river/bk2.cgf",
+   0,
+   false
+  ],
+  "bk3.cgf": [
+   "wild/river/bk3.cgf",
+   0,
+   false
+  ],
+  "bs1.cgf": [
+   "wild/river/bs1.cgf",
+   0,
+   false
+  ],
+  "bs2.cgf": [
+   "wild/river/bs2.cgf",
+   0,
+   false
+  ],
+  "bs3.cgf": [
+   "wild/river/bs3.cgf",
+   0,
+   false
+  ],
+  "bs4.cgf": [
+   "wild/river/bs4.cgf",
+   0,
+   false
+  ],
+  "ch1.cgf": [
+   "wild/river/ch1.cgf",
+   0,
+   false
+  ],
+  "ch2.cgf": [
+   "wild/river/ch2.cgf",
+   0,
+   false
+  ],
+  "ck1.cgf": [
+   "wild/river/ck1.cgf",
+   0,
+   false
+  ],
+  "ck2.cgf": [
+   "wild/river/ck2.cgf",
+   0,
+   false
+  ],
+  "ck3.cgf": [
+   "wild/river/ck3.cgf",
+   0,
+   false
+  ],
+  "ck4.cgf": [
+   "wild/river/ck4.cgf",
+   0,
+   false
+  ],
+  "cs1.cgf": [
+   "wild/river/cs1.cgf",
+   0,
+   false
+  ],
+  "cs2.cgf": [
+   "wild/river/cs2.cgf",
+   0,
+   false
+  ],
+  "cs3.cgf": [
+   "wild/river/cs3.cgf",
+   0,
+   false
+  ],
+  "cs4.cgf": [
+   "wild/river/cs4.cgf",
+   0,
+   false
+  ],
+  "dk1.cgf": [
+   "wild/river/dk1.cgf",
+   0,
+   false
+  ],
+  "dk2.cgf": [
+   "wild/river/dk2.cgf",
+   0,
+   false
+  ],
+  "dk3.cgf": [
+   "wild/river/dk3.cgf",
+   0,
+   false
+  ],
+  "dk4.cgf": [
+   "wild/river/dk4.cgf",
+   0,
+   false
+  ],
+  "ds1.cgf": [
+   "wild/river/ds1.cgf",
+   0,
+   false
+  ],
+  "ambience.wav": [
+   "wild/river/ambience.wav",
+   1904,
+   false
+  ],
+  "ambience2.wav": [
+   "wild/river/ambience2.wav",
+   7801,
+   false
+  ],
+  "bag.wav": [
+   "wild/river/bag.wav",
+   1328,
+   false
+  ],
+  "lightning.wav": [
+   "wild/river/lightning.wav",
+   4936,
+   false
+  ],
+  "waterfall.wav": [
+   "wild/river/waterfall.wav",
+   1426,
+   false
+  ],
+  "jump.wav": [
+   "wild/river/jump.wav",
+   1657,
+   false
+  ],
+  "outro.wav": [
+   "wild/river/outro.wav",
+   6264,
+   false
+  ],
+  "leak.wav": [
+   "wild/river/leak.wav",
+   6206,
+   false
+  ],
+  "match.wav": [
+   "wild/river/match.wav",
+   1126,
+   false
+  ],
+  "rockb.wav": [
+   "wild/river/rockb.wav",
+   7906,
+   false
+  ],
+  "rockf.wav": [
+   "wild/river/rockf.wav",
+   7906,
+   false
+  ],
+  "rocks.wav": [
+   "wild/river/rocks.wav",
+   7906,
+   false
+  ],
+  "tommes.wav": [
+   "wild/river/tommes.wav",
+   1788,
+   false
+  ],
+  "tondeplask.wav": [
+   "wild/river/tondeplask.wav",
+   1541,
+   false
+  ],
+  "unclosed1.wav": [
+   "wild/river/unclosed1.wav",
+   4632,
+   false
+  ],
+  "unclosed2.wav": [
+   "wild/river/unclosed2.wav",
+   1144,
+   false
+  ],
+  "underwater.wav": [
+   "wild/river/underwater.wav",
+   5101,
+   false
+  ],
+  "vaske.wav": [
+   "wild/river/vaske.wav",
+   5499,
+   false
+  ],
+  "whirl.wav": [
+   "wild/river/whirl.wav",
+   2141,
+   false
+  ],
+  "closetonde.wav": [
+   "wild/river/closetonde.wav",
+   447,
+   false
+  ],
+  "padl1.wav": [
+   "wild/river/padl1.wav",
+   995,
+   false
+  ],
+  "padl2.wav": [
+   "wild/river/padl2.wav",
+   918,
+   false
+  ],
+  "padl3.wav": [
+   "wild/river/padl3.wav",
+   1373,
+   false
+  ],
+  "padl4.wav": [
+   "wild/river/padl4.wav",
+   821,
+   false
+  ]
+ },
+ "stones": {
+  "029-01.wav": [
+   "wild/stones/029-01.wav",
+   4929,
+   false
+  ],
+  "029-02.wav": [
+   "wild/stones/029-02.wav",
+   4115,
+   false
+  ],
+  "029-03.wav": [
+   "wild/stones/029-03.wav",
+   2804,
+   false
+  ],
+  "029-04.wav": [
+   "wild/stones/029-04.wav",
+   3827,
+   false
+  ],
+  "029-05.wav": [
+   "wild/stones/029-05.wav",
+   3290,
+   false
+  ],
+  "029-06.wav": [
+   "wild/stones/029-06.wav",
+   2281,
+   false
+  ],
+  "029-07.wav": [
+   "wild/stones/029-07.wav",
+   2984,
+   false
+  ],
+  "029-08.wav": [
+   "wild/stones/029-08.wav",
+   2316,
+   false
+  ],
+  "029-09.wav": [
+   "wild/stones/029-09.wav",
+   2742,
+   false
+  ],
+  "029-10.wav": [
+   "wild/stones/029-10.wav",
+   4653,
+   false
+  ],
+  "029-11.wav": [
+   "wild/stones/029-11.wav",
+   3608,
+   false
+  ],
+  "029-12.wav": [
+   "wild/stones/029-12.wav",
+   4270,
+   false
+  ],
+  "029-13.wav": [
+   "wild/stones/029-13.wav",
+   3232,
+   false
+  ],
+  "029-14.wav": [
+   "wild/stones/029-14.wav",
+   3272,
+   false
+  ],
+  "029-15.wav": [
+   "wild/stones/029-15.wav",
+   4055,
+   false
+  ],
+  "029-16.wav": [
+   "wild/stones/029-16.wav",
+   2788,
+   false
+  ],
+  "029-17.wav": [
+   "wild/stones/029-17.wav",
+   3321,
+   false
+  ],
+  "029-18.wav": [
+   "wild/stones/029-18.wav",
+   5600,
+   false
+  ],
+  "029-01.oos": [
+   "wild/stones/029-01.oos",
+   0,
+   false
+  ],
+  "029-02.oos": [
+   "wild/stones/029-02.oos",
+   0,
+   false
+  ],
+  "029-03.oos": [
+   "wild/stones/029-03.oos",
+   0,
+   false
+  ],
+  "029-04.oos": [
+   "wild/stones/029-04.oos",
+   0,
+   false
+  ],
+  "029-05.oos": [
+   "wild/stones/029-05.oos",
+   0,
+   false
+  ],
+  "029-06.oos": [
+   "wild/stones/029-06.oos",
+   0,
+   false
+  ],
+  "029-07.oos": [
+   "wild/stones/029-07.oos",
+   0,
+   false
+  ],
+  "029-08.oos": [
+   "wild/stones/029-08.oos",
+   0,
+   false
+  ],
+  "029-09.oos": [
+   "wild/stones/029-09.oos",
+   0,
+   false
+  ],
+  "029-10.oos": [
+   "wild/stones/029-10.oos",
+   0,
+   false
+  ],
+  "029-11.oos": [
+   "wild/stones/029-11.oos",
+   0,
+   false
+  ],
+  "029-12.oos": [
+   "wild/stones/029-12.oos",
+   0,
+   false
+  ],
+  "029-13.oos": [
+   "wild/stones/029-13.oos",
+   0,
+   false
+  ],
+  "029-14.oos": [
+   "wild/stones/029-14.oos",
+   0,
+   false
+  ],
+  "029-15.oos": [
+   "wild/stones/029-15.oos",
+   0,
+   false
+  ],
+  "029-16.oos": [
+   "wild/stones/029-16.oos",
+   0,
+   false
+  ],
+  "029-17.oos": [
+   "wild/stones/029-17.oos",
+   0,
+   false
+  ],
+  "029-18.oos": [
+   "wild/stones/029-18.oos",
+   0,
+   false
+  ],
+  "afskylia.wav": [
+   "wild/stones/afskylia.wav",
+   3762,
+   false
+  ],
+  "atmos-birds-2.wav": [
+   "wild/stones/atmos-birds-2.wav",
+   9532,
+   false
+  ],
+  "auto-choose.wav": [
+   "wild/stones/auto-choose.wav",
+   132,
+   false
+  ],
+  "bag-normal.wav": [
+   "wild/stones/bag-normal.wav",
+   1621,
+   false
+  ],
+  "blink.wav": [
+   "wild/stones/blink.wav",
+   276,
+   false
+  ],
+  "blop-lowvol.wav": [
+   "wild/stones/blop-lowvol.wav",
+   866,
+   false
+  ],
+  "cata-end.wav": [
+   "wild/stones/cata-end.wav",
+   1572,
+   false
+  ],
+  "cata-fire.wav": [
+   "wild/stones/cata-fire.wav",
+   685,
+   false
+  ],
+  "cata-flyve.wav": [
+   "wild/stones/cata-flyve.wav",
+   525,
+   false
+  ],
+  "choose-st-l.wav": [
+   "wild/stones/choose-st-l.wav",
+   45,
+   false
+  ],
+  "choose-st-r.wav": [
+   "wild/stones/choose-st-r.wav",
+   42,
+   false
+  ],
+  "danger-1.wav": [
+   "wild/stones/danger-1.wav",
+   2461,
+   false
+  ],
+  "danger-2.wav": [
+   "wild/stones/danger-2.wav",
+   2133,
+   false
+  ],
+  "danger-3.wav": [
+   "wild/stones/danger-3.wav",
+   1707,
+   false
+  ],
+  "fodbrand.wav": [
+   "wild/stones/fodbrand.wav",
+   6667,
+   false
+  ],
+  "gitter-ned.wav": [
+   "wild/stones/gitter-ned.wav",
+   1300,
+   false
+  ],
+  "gitter-op.wav": [
+   "wild/stones/gitter-op.wav",
+   1519,
+   false
+  ],
+  "gitter-slam.wav": [
+   "wild/stones/gitter-slam.wav",
+   598,
+   false
+  ],
+  "hand-up.wav": [
+   "wild/stones/hand-up.wav",
+   639,
+   false
+  ],
+  "hand-up2.wav": [
+   "wild/stones/hand-up2.wav",
+   683,
+   false
+  ],
+  "handle-in.wav": [
+   "wild/stones/handle-in.wav",
+   772,
+   false
+  ],
+  "handle-out.wav": [
+   "wild/stones/handle-out.wav",
+   631,
+   false
+  ],
+  "hop1.wav": [
+   "wild/stones/hop1.wav",
+   307,
+   false
+  ],
+  "hop2.wav": [
+   "wild/stones/hop2.wav",
+   347,
+   false
+  ],
+  "knock.wav": [
+   "wild/stones/knock.wav",
+   108,
+   false
+  ],
+  "map.wav": [
+   "wild/stones/map.wav",
+   223,
+   false
+  ],
+  "match.wav": [
+   "wild/stones/match.wav",
+   2626,
+   false
+  ],
+  "net.wav": [
+   "wild/stones/net.wav",
+   2868,
+   false
+  ],
+  "quake.wav": [
+   "wild/stones/quake.wav",
+   1916,
+   false
+  ],
+  "ral.wav": [
+   "wild/stones/ral.wav",
+   929,
+   false
+  ],
+  "roll-by.wav": [
+   "wild/stones/roll-by.wav",
+   1997,
+   false
+  ],
+  "rulle2-lp.wav": [
+   "wild/stones/rulle2-lp.wav",
+   2484,
+   false
+  ],
+  "snuble3.wav": [
+   "wild/stones/snuble3.wav",
+   501,
+   false
+  ],
+  "sten-bump2.wav": [
+   "wild/stones/sten-bump2.wav",
+   520,
+   false
+  ],
+  "step-a1.wav": [
+   "wild/stones/step-a1.wav",
+   225,
+   false
+  ],
+  "step-a2.wav": [
+   "wild/stones/step-a2.wav",
+   205,
+   false
+  ],
+  "step-a3.wav": [
+   "wild/stones/step-a3.wav",
+   427,
+   false
+  ],
+  "step-a4.wav": [
+   "wild/stones/step-a4.wav",
+   354,
+   false
+  ],
+  "stone-land.wav": [
+   "wild/stones/stone-land.wav",
+   717,
+   false
+  ],
+  "stone-rollover.wav": [
+   "wild/stones/stone-rollover.wav",
+   2621,
+   false
+  ],
+  "symbol-correct-st.wav": [
+   "wild/stones/symbol-correct-st.wav",
+   1679,
+   false
+  ],
+  "symbol-fail-st.wav": [
+   "wild/stones/symbol-fail-st.wav",
+   1049,
+   false
+  ],
+  "tema.wav": [
+   "wild/stones/tema.wav",
+   9729,
+   false
+  ],
+  "timeout-broxplo.wav": [
+   "wild/stones/timeout-broxplo.wav",
+   3302,
+   false
+  ],
+  "timeout-lunte.wav": [
+   "wild/stones/timeout-lunte.wav",
+   837,
+   false
+  ],
+  "ugle-start.wav": [
+   "wild/stones/ugle-start.wav",
+   2353,
+   false
+  ],
+  "ugle-step1.wav": [
+   "wild/stones/ugle-step1.wav",
+   382,
+   false
+  ],
+  "ugle-step3.wav": [
+   "wild/stones/ugle-step3.wav",
+   197,
+   false
+  ],
+  "ugle-symbol-in.wav": [
+   "wild/stones/ugle-symbol-in.wav",
+   943,
+   false
+  ],
+  "ugle-symbol-out.wav": [
+   "wild/stones/ugle-symbol-out.wav",
+   454,
+   false
+  ],
+  "ugle-symbol-view.wav": [
+   "wild/stones/ugle-symbol-view.wav",
+   1496,
+   false
+  ],
+  "vulkan-fire.wav": [
+   "wild/stones/vulkan-fire.wav",
+   1685,
+   false
+  ],
+  "wheel-turn1.wav": [
+   "wild/stones/wheel-turn1.wav",
+   1453,
+   false
+  ],
+  "wheel-turn2.wav": [
+   "wild/stones/wheel-turn2.wav",
+   1339,
+   false
+  ],
+  "winner.wav": [
+   "wild/stones/winner.wav",
+   9048,
+   false
+  ],
+  "stenskreda2.lzp": [
+   "wild/stones/stenskreda2.lzp",
+   0,
+   false
+  ],
+  "stenskredb2.til": [
+   "wild/stones/stenskredb2.til",
+   0,
+   false
+  ],
+  "stenskredc2.lzp": [
+   "wild/stones/stenskredc2.lzp",
+   0,
+   false
+  ],
+  "skraa_04.til": [
+   "wild/stones/skraa_04.til",
+   0,
+   false
+  ],
+  "drejehjul_13.cgf": [
+   "wild/stones/drejehjul_13.cgf",
+   0,
+   false
+  ],
+  "fangetsync_05.til": [
+   "wild/stones/fangetsync_05.til",
+   0,
+   false
+  ],
+  "hugo_kig_op_07.cgf": [
+   "wild/stones/hugo_kig_op_07.cgf",
+   0,
+   false
+  ],
+  "hugo_pos_11.cgf": [
+   "wild/stones/hugo_pos_11.cgf",
+   0,
+   false
+  ],
+  "tremmer_op_07.til": [
+   "wild/stones/tremmer_op_07.til",
+   0,
+   false
+  ],
+  "eye.til": [
+   "wild/stones/eye.til",
+   0,
+   false
+  ],
+  "hugoturn.til": [
+   "wild/stones/hugoturn.til",
+   0,
+   false
+  ],
+  "scylla.til": [
+   "wild/stones/scylla.til",
+   0,
+   false
+  ],
+  "scyllab.til": [
+   "wild/stones/scyllab.til",
+   0,
+   false
+  ],
+  "katapult.til": [
+   "wild/stones/katapult.til",
+   0,
+   false
+  ],
+  "skov_03.til": [
+   "wild/stones/skov_03.til",
+   0,
+   false
+  ],
+  "hugosidderams_04.cgf": [
+   "wild/stones/hugosidderams_04.cgf",
+   0,
+   false
+  ],
+  "sekv_13hugo.lzp": [
+   "wild/stones/sekv_13hugo.lzp",
+   0,
+   false
+  ],
+  "vandpyt_05.til": [
+   "wild/stones/vandpyt_05.til",
+   0,
+   false
+  ],
+  "netsekvens.lzp": [
+   "wild/stones/netsekvens.lzp",
+   0,
+   false
+  ],
+  "netsekvenssnak.til": [
+   "wild/stones/netsekvenssnak.til",
+   0,
+   false
+  ],
+  "overbro_05.lzp": [
+   "wild/stones/overbro_05.lzp",
+   0,
+   false
+  ],
+  "bog_03.til": [
+   "wild/stones/bog_03.til",
+   0,
+   false
+  ],
+  "hugoind_04.lzp": [
+   "wild/stones/hugoind_04.lzp",
+   0,
+   false
+  ],
+  "hugoud_01.lzp": [
+   "wild/stones/hugoud_01.lzp",
+   0,
+   false
+  ],
+  "uglesync_18.til": [
+   "wild/stones/uglesync_18.til",
+   0,
+   false
+  ],
+  "stenrammersekvensa.lzp": [
+   "wild/stones/stenrammersekvensa.lzp",
+   0,
+   false
+  ],
+  "stenrammersekvensb.til": [
+   "wild/stones/stenrammersekvensb.til",
+   0,
+   false
+  ],
+  "bombe_05.lzp": [
+   "wild/stones/bombe_05.lzp",
+   0,
+   false
+  ],
+  "brofalder_05.lzp": [
+   "wild/stones/brofalder_05.lzp",
+   0,
+   false
+  ],
+  "grotteprut_04.til": [
+   "wild/stones/grotteprut_04.til",
+   0,
+   false
+  ],
+  "bga.lzp": [
+   "wild/stones/bga.lzp",
+   0,
+   false
+  ],
+  "bgb.lzp": [
+   "wild/stones/bgb.lzp",
+   0,
+   false
+  ],
+  "bgc.lzp": [
+   "wild/stones/bgc.lzp",
+   0,
+   false
+  ],
+  "bgd.lzp": [
+   "wild/stones/bgd.lzp",
+   0,
+   false
+  ],
+  "bge.lzp": [
+   "wild/stones/bge.lzp",
+   0,
+   false
+  ],
+  "bgf.lzp": [
+   "wild/stones/bgf.lzp",
+   0,
+   false
+  ],
+  "bgg.lzp": [
+   "wild/stones/bgg.lzp",
+   0,
+   false
+  ],
+  "bgh.lzp": [
+   "wild/stones/bgh.lzp",
+   0,
+   false
+  ],
+  "bgi.lzp": [
+   "wild/stones/bgi.lzp",
+   0,
+   false
+  ],
+  "bgj.lzp": [
+   "wild/stones/bgj.lzp",
+   0,
+   false
+  ],
+  "bgk.lzp": [
+   "wild/stones/bgk.lzp",
+   0,
+   false
+  ],
+  "bgl.lzp": [
+   "wild/stones/bgl.lzp",
+   0,
+   false
+  ],
+  "hugocatafallm.cgf": [
+   "wild/stones/hugocatafallm.cgf",
+   0,
+   false
+  ],
+  "hugodownh.cgf": [
+   "wild/stones/hugodownh.cgf",
+   0,
+   false
+  ],
+  "hugodownm.cgf": [
+   "wild/stones/hugodownm.cgf",
+   0,
+   false
+  ],
+  "hugodownv.cgf": [
+   "wild/stones/hugodownv.cgf",
+   0,
+   false
+  ],
+  "hugofallh.cgf": [
+   "wild/stones/hugofallh.cgf",
+   0,
+   false
+  ],
+  "hugofallm.cgf": [
+   "wild/stones/hugofallm.cgf",
+   0,
+   false
+  ],
+  "hugofallv.cgf": [
+   "wild/stones/hugofallv.cgf",
+   0,
+   false
+  ],
+  "hugohophm.cgf": [
+   "wild/stones/hugohophm.cgf",
+   0,
+   false
+  ],
+  "hugohopmh.cgf": [
+   "wild/stones/hugohopmh.cgf",
+   0,
+   false
+  ],
+  "hugohopmv.cgf": [
+   "wild/stones/hugohopmv.cgf",
+   0,
+   false
+  ],
+  "hugohopscaredhm.cgf": [
+   "wild/stones/hugohopscaredhm.cgf",
+   0,
+   false
+  ],
+  "hugohopscaredmh.cgf": [
+   "wild/stones/hugohopscaredmh.cgf",
+   0,
+   false
+  ],
+  "hugohopscaredmv.cgf": [
+   "wild/stones/hugohopscaredmv.cgf",
+   0,
+   false
+  ],
+  "hugohopscaredvm.cgf": [
+   "wild/stones/hugohopscaredvm.cgf",
+   0,
+   false
+  ],
+  "hugohopvm.cgf": [
+   "wild/stones/hugohopvm.cgf",
+   0,
+   false
+  ],
+  "hugonormh.cgf": [
+   "wild/stones/hugonormh.cgf",
+   0,
+   false
+  ],
+  "hugonormm.cgf": [
+   "wild/stones/hugonormm.cgf",
+   0,
+   false
+  ],
+  "hugonormv.cgf": [
+   "wild/stones/hugonormv.cgf",
+   0,
+   false
+  ],
+  "hugoscaredh.cgf": [
+   "wild/stones/hugoscaredh.cgf",
+   0,
+   false
+  ],
+  "hugoscaredm.cgf": [
+   "wild/stones/hugoscaredm.cgf",
+   0,
+   false
+  ],
+  "hugoscaredv.cgf": [
+   "wild/stones/hugoscaredv.cgf",
+   0,
+   false
+  ],
+  "hugoturnh.cgf": [
+   "wild/stones/hugoturnh.cgf",
+   0,
+   false
+  ],
+  "hugoturnm.cgf": [
+   "wild/stones/hugoturnm.cgf",
+   0,
+   false
+  ],
+  "hugoturnv.cgf": [
+   "wild/stones/hugoturnv.cgf",
+   0,
+   false
+  ],
+  "maps.cgf": [
+   "wild/stones/maps.cgf",
+   0,
+   false
+  ],
+  "hugohoveder.cgf": [
+   "wild/stones/hugohoveder.cgf",
+   0,
+   false
+  ],
+  "hugopile.cgf": [
+   "wild/stones/hugopile.cgf",
+   0,
+   false
+  ],
+  "hugoscore.cgf": [
+   "wild/stones/hugoscore.cgf",
+   0,
+   false
+  ],
+  "krudt_ild_04.cgf": [
+   "wild/stones/krudt_ild_04.cgf",
+   0,
+   false
+  ],
+  "krudt_lunte_05.cgf": [
+   "wild/stones/krudt_lunte_05.cgf",
+   0,
+   false
+  ],
+  "guldh_02.cgf": [
+   "wild/stones/guldh_02.cgf",
+   0,
+   false
+  ],
+  "guldm_02.cgf": [
+   "wild/stones/guldm_02.cgf",
+   0,
+   false
+  ],
+  "guldv_02.cgf": [
+   "wild/stones/guldv_02.cgf",
+   0,
+   false
+  ],
+  "katah_02.cgf": [
+   "wild/stones/katah_02.cgf",
+   0,
+   false
+  ],
+  "katam_02.cgf": [
+   "wild/stones/katam_02.cgf",
+   0,
+   false
+  ],
+  "katav_02.cgf": [
+   "wild/stones/katav_02.cgf",
+   0,
+   false
+  ],
+  "korth.cgf": [
+   "wild/stones/korth.cgf",
+   0,
+   false
+  ],
+  "kortm.cgf": [
+   "wild/stones/kortm.cgf",
+   0,
+   false
+  ],
+  "kortv.cgf": [
+   "wild/stones/kortv.cgf",
+   0,
+   false
+  ],
+  "lavah_02.cgf": [
+   "wild/stones/lavah_02.cgf",
+   0,
+   false
+  ],
+  "lavam_02.cgf": [
+   "wild/stones/lavam_02.cgf",
+   0,
+   false
+  ],
+  "lavav_02.cgf": [
+   "wild/stones/lavav_02.cgf",
+   0,
+   false
+  ],
+  "neth_02.cgf": [
+   "wild/stones/neth_02.cgf",
+   0,
+   false
+  ],
+  "netv_02.cgf": [
+   "wild/stones/netv_02.cgf",
+   0,
+   false
+  ],
+  "rodh_02.cgf": [
+   "wild/stones/rodh_02.cgf",
+   0,
+   false
+  ],
+  "rodm.cgf": [
+   "wild/stones/rodm.cgf",
+   0,
+   false
+  ],
+  "rodv_02.cgf": [
+   "wild/stones/rodv_02.cgf",
+   0,
+   false
+  ],
+  "stenudh1.cgf": [
+   "wild/stones/stenudh1.cgf",
+   0,
+   false
+  ],
+  "stenudh2.cgf": [
+   "wild/stones/stenudh2.cgf",
+   0,
+   false
+  ],
+  "stenudh3.cgf": [
+   "wild/stones/stenudh3.cgf",
+   0,
+   false
+  ],
+  "stenudv1.cgf": [
+   "wild/stones/stenudv1.cgf",
+   0,
+   false
+  ],
+  "stenudv2.cgf": [
+   "wild/stones/stenudv2.cgf",
+   0,
+   false
+  ],
+  "stenudv3.cgf": [
+   "wild/stones/stenudv3.cgf",
+   0,
+   false
+  ],
+  "stoneloop_05.cgf": [
+   "wild/stones/stoneloop_05.cgf",
+   0,
+   false
+  ],
+  "storstenfalder.cgf": [
+   "wild/stones/storstenfalder.cgf",
+   0,
+   false
+  ]
+ }
+}

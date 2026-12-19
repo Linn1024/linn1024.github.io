@@ -96,7 +96,7 @@ export function bridge(t,{speech,scene,intro,cards,reactions,status}){
   }
   status(moving?(from===lane?6:from>lane?8:2):0)
  }
- return {description:'Прыгай на соседнюю дорожку стрелками ↑ и ↓ или прямо стрелкой →. Запомни четырёх животных по порядку. На замке нажимай 1 для лягушки и 2 для совы.',
+ return {description:'Прыгай вперёд (→) или на соседнюю дорожку (↑ или ↓). У замка повтори четыре звука в том порядке, в каком их услышал. Лягушка — 1, сова — 2.',
   keys:['↑','→','↓','1','2'],intro,cards,reactions,key,step,draw,reset,
   ambience(){if(!lock)sound('birds',true,.45)}}
 }

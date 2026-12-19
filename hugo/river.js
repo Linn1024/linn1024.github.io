@@ -115,7 +115,7 @@ export function river(t,{intro,outro,cards,scene,status}){
    t.resume()
   })
  }
- return {description:'Греби стрелками ← и →, собирай мешки и обходи камни. Кнопка 0 открывает карту. Перед водопадом выбери рукав реки и закрой бочку кнопкой 5.',
+ return {description:'Выбери путь по карте (0) и греби влево или вправо (← и →), огибая камни. Перед водопадом закрой бочку (5).',
   keys:['←','→','0','5'],cards,intro,draw,step,key,reset,ms:60,
   ambience(){sound('ambience',true,.45);sound('ambience2',true,.3)}}
 }

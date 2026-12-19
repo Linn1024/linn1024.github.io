@@ -257,7 +257,17 @@ function select(n){
     const mapButton=document.querySelector('.keys [data-code="Digit0"]')
     if(mapButton)mapButton.hidden=classic()
   }
-  $('versionNote').textContent=classic()?profiles[game]:''
+  let note=classic()?profiles[game]:''
+  if(game==='sledge'){
+    note=classic()
+      ? 'Трасса готова до старта. '+(mode
+        ? 'Препятствия стоят плотнее, чем в «ТВ». Знак о птице появляется позже. За бобра — 200 очков.'
+        : 'Препятствия встречаются реже, чем в «Аркаде». Знак о птице появляется раньше. За бобра — 100 очков.')
+        +' В мешках по 100 или 500 очков.'
+      : 'Следующее препятствие игра выбирает по ходу спуска. Награда выпадает при подборе мешка — 50 или 100 очков. За бобра — 100 очков.'
+    note+=' Иногда мешок пуст.'
+  }
+  $('versionNote').textContent=note
   $('variant').textContent=fixed?'Фиксированная трасса':game==='skate'?'Вариант '+(1+variant())+' из 2':''
 }
 $('tv').onclick=()=>select(0)

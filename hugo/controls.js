@@ -77,7 +77,7 @@ export function controls(game,canvas,active,press,release){
         const code=codes[text]||'Digit'+text
         // Keep the TV number beside its direction, including the two separate
         // lift commands and the diagonal shortcut in Mountain.
-        const arrow=game==='mountain'&&text==='9'?'↗':
+        const arrow=game==='parachute'&&text==='5'?'↑':game==='mountain'&&text==='9'?'↗':
           game==='dolmen'&&text==='9'?'⇧':game==='dolmen'&&text==='3'?'⇩':''
         const digit=Object.keys(digits).find(n=>digits[n]===code)
         button.textContent=arrow||text

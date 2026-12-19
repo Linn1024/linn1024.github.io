@@ -81,6 +81,7 @@ export async function loadGame(api){
   const {game,ctx,$,play,silence,overlay}=api
   // The Stones gate accepts Return or phone key 0, not the usual fire key 5.
   const keyNumber=code=>game==='stones'&&(code==='Enter'||code==='NumpadEnter')?0:
+    game==='parachute'&&(code==='ArrowUp'||code==='KeyW')?5:
     keys[code]??Number(code.replace(/^(Digit|Numpad)/,''))
   const translated=['mountain','train','plane','forest','scuba','lumberjack','icecavern','labyrinth'].includes(game)
   const engine=await import(translated?'./gold.js':game==='rope'||game==='key'||game==='witch'?'./final_engine.js':

@@ -63,31 +63,30 @@ canvas{width:100%;display:block;image-rendering:pixelated}
 .takes-badge{position:absolute;right:7px;top:7px;border-radius:6px;padding:4px 7px;font-size:12px;font-weight:1000;color:var(--ink);background:var(--gold)}
 .takes-badge:after{content:attr(data-label)}
 #seek{flex:1;min-width:0;accent-color:var(--gold)}
-aside{color-scheme:light;position:relative;color:#382619;padding:26px 26px 25px;background:radial-gradient(ellipse at 60% 25%,#fff8de 10%,transparent 82%),linear-gradient(100deg,#f7d692,#ffeab4 9%,#ffedbb 90%,#f7d593);border-radius:14px 18px 13px 21px;border:3px solid #321e22;box-shadow:inset 0 2px #fffbe2,inset 0 -4px #d99b54,0 5px 0 #331e25,0 12px 24px #04082777}
-aside:before{content:"";position:absolute;top:-10px;right:29px;width:23px;height:23px;border:2px solid #512327;background:radial-gradient(circle at 36% 24%,#fff8bb 3%,#ff7654 14%,#ef302b 40%,#a01319 75%);border-radius:50%;box-shadow:1px 3px #76172a,1px 7px 3px #7d492d73;transform:rotate(16deg)}
-small{color:#a03c1c;letter-spacing:1.8px;text-transform:uppercase;font-size:13px;font-weight:1000}
+aside{color-scheme:dark;position:relative;color:#f5f8ff;padding:26px 26px 25px;background:linear-gradient(150deg,#233b6b,#111f42 68%);border-radius:20px;border:2px solid #546e9e;box-shadow:inset 0 2px #ffffff15,0 5px 0 #080e25,0 12px 24px #04082777}
+small{color:var(--gold);letter-spacing:1.8px;text-transform:uppercase;font-size:13px;font-weight:1000}
 h1,h2,p{margin:0}
-h1{font-size:50px;font-weight:1000;line-height:1.1;letter-spacing:-1.7px;color:#35201c;text-shadow:0 2px #fff8d9}
+h1{font-size:50px;font-weight:1000;line-height:1.1;letter-spacing:-1.7px;color:white;text-shadow:0 2px #09132d}
 h1.long{font-size:31px;letter-spacing:-1px}
-p{font-size:16px;font-weight:700;line-height:1.4;color:#63402a;padding:6px 0 15px;margin-bottom:13px;border-bottom:2px dashed #ad733c66}
+p{font-size:16px;font-weight:700;line-height:1.4;color:var(--dim);padding:6px 0 15px;margin-bottom:13px;border-bottom:2px solid #516996}
 fieldset{min-width:0;border:none;padding:0;margin:0}
 legend,.row,.arrows,#finalChoice{padding:0;font-size:15px;font-weight:900}
 legend,.row{margin-bottom:6px}
-.tabs,.seed,#final{border:2px solid #906338;border-radius:10px;background:#fffae5}
-.tabs{padding:3px;background:#dcb677;border-color:#b18049;box-shadow:inset 0 2px #92582955}
-.tabs button{width:50%;border-radius:7px;padding:7px 0;font-weight:1000;color:#583817}
+.tabs,.seed,#final{border:2px solid #506a9b;border-radius:10px;background:#101d3c}
+.tabs{padding:3px;background:#0e1a38;border-color:#506a9b;box-shadow:inset 0 2px #050e2777}
+.tabs button{width:50%;border-radius:7px;padding:7px 0;font-weight:1000;color:#d4deff}
 .tabs button[aria-pressed=true]{background:linear-gradient(#4595d8,#2865b2);box-shadow:0 2px 1px #122d52,inset 0 2px #91c3eb;outline:2px solid #1e375d;color:white;text-shadow:0 1px #0f3a69}
-.tabs button[aria-pressed=false]:hover{background:#ffebae66}
+.tabs button[aria-pressed=false]:hover{background:#334b79}
 .row,#finalChoice{justify-content:space-between}
 .row,.arrows,#finalChoice{margin-top:13px}
-#variant{font-size:13px;color:#88552d}
+#variant{font-size:13px;color:#bbd8fd}
 #seed{width:100%;min-width:0;background:none;border:0;padding:7px 11px;font-weight:850}
-#another{font:24px Arial;width:46px;border-left:2px solid #dbbc7e}
-#another:hover{color:#ba3a0f}
+#another{font:24px Arial;width:46px;border-left:2px solid #506a9b}
+#another:hover{color:var(--gold)}
 .arrows{gap:9px;cursor:pointer}
-#arrows{width:18px;height:18px;accent-color:#285ea7;margin:0}
-#version{padding:6px 12px;background:#fffae5;border:2px solid #906338;border-radius:10px;font-size:14px}
-#compare{display:inline-block;font-size:13px;color:#58381c;text-decoration:underline;text-underline-offset:2px;margin-top:4px}
+#arrows{width:18px;height:18px;accent-color:#5897eb;margin:0}
+#version{padding:6px 12px;background:#101d3c;border:2px solid #506a9b;border-radius:10px;font-size:14px}
+#compare{display:inline-block;font-size:13px;color:#b4daff;text-decoration:underline;text-underline-offset:2px;margin-top:4px}
 #versionNote{margin-top:6px;font-size:13px;line-height:1.35}
 #final{padding:7px 5px;max-width:59%;font-size:14px}
 #finalChoice{gap:4px}

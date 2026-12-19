@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Скейт · Позвоните Кузе</title>
 <link rel="icon" href="art/phone.svg">
-<link rel="stylesheet" href="style.css?v=takes-1">
+<link rel="stylesheet" href="style.css?v=library-1">
 <header><div class="wrap top">
 <a class="brand" href="#play" aria-label="Позвоните Кузе"><img src="art/phone.svg" width="90" height="84" alt=""><span>Позвоните<b>Кузе!</b></span></a>
 <a href="#catalog"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2-2h.2"/></svg>Игры</a>
@@ -28,7 +28,7 @@
 <div class="console"><i></i><div class="speaker"></div><div class="keys"><kbd>←</kbd><kbd>→</kbd> Манёвр <kbd>Пробел</kbd> Пауза <button id="full" title="На весь экран" aria-label="На весь экран">⛶</button></div>
 </div></div>
 <aside>
-<small>HUGO GOLD &nbsp; / &nbsp; 1998</small>
+<small hidden>Финальный уровень</small>
 <h1>Скейт</h1>
 <p>Объезжай камни, хватай мешки с золотом и держись левее бобра.</p>
 <fieldset id="settings"><legend>Режим игры</legend>
@@ -41,13 +41,13 @@
 </aside>
 </div>
 <section id="catalog" class="shelf">
-<div class="shelf-head"><h2>Игры</h2>
-<nav id="editions" aria-label="Сборники"></nav>
+<div class="shelf-head"><h2>Игры <span id="gameCount"></span></h2>
+<button id="allGames" aria-controls="library" aria-expanded="false">Все игры</button>
 <div class="paging"><button id="prev" aria-label="Предыдущие игры">‹</button><button id="next" aria-label="Следующие игры">›</button></div></div>
 <nav id="library" aria-label="Выбор игры"></nav>
 </section>
 <section id="gallery" class="shelf"><h2>Анимации <span>04</span></h2><div id="cards"></div></section>
 </main>
 <script type="importmap">{"imports": {"./scene_groups.js": "./scene_groups.js?v=takes-1", "./dubbing.js": "./dubbing.js?v=ru-sync-3", "./collection.js": "./collection.js?v=takes-1", "./controls.js": "./controls.js?v=18e56a5-2", "./gold.js": "./gold.js?v=18e56a5-2", "./gold_gallery.js": "./gold_gallery.js?v=ru-sync-3", "./gold_host.js": "./gold_host.js?v=ru-sync-3", "./media.js": "./media.js?v=18e56a5-2"}}</script>
-<script type="module" src="game.js?v=ru-sync-3"></script>
+<script type="module" src="game.js?v=library-1"></script>
 </html>

@@ -3,18 +3,20 @@ import {goldGroups,renderGroups,sceneButton} from './scene_groups.js'
 import {film,sprites,bytes,SkateMix,soundGroup} from './media.js'
 
 const $=id=>document.getElementById(id), ctx=$('game').getContext('2d')
-const gold={train:'Поезд',plane:'Самолёт',mountain:'Серпантин',lumberjack:'Брёвна',scuba:'Кузя-ныряльщик',skate:'Скейт',forest:'Лес',icecavern:'Ледяная пещера',labyrinth:'Лабиринт',rope:'Верёвки',key:'Ключи',witch:'Ведьма'}
+const names={
+  swamp:'Болото',lumberjack:'Брёвна',river:'Дикая река',stones:'Камни',scuba:'Кузя-ныряльщик',
+  labyrinth:'Лабиринт',icecavern:'Ледяная пещера',forest:'Лес',logbridge:'Мост',nimbus:'Мотоцикл',
+  parachute:'Парашют',dolmen:'Пещера',train:'Поезд',balloon:'Полёт на шаре',plane:'Самолёт',
+  sledge:'Санки',mountain:'Серпантин',cliffhanger:'Скалолаз',skate:'Скейт',snowboard:'Сноуборд',minetrack:'Шахта',
+  rope:'Верёвки',key:'Ключи',witch:'Ведьма',applejack:'Яблочный урожай',magich:'Напёрстки'
+}
 const query=new URLSearchParams(location.search)
-const platin={snowboard:'Сноуборд',balloon:'Полёт на шаре',dolmen:'Пещера',nimbus:'Мотоцикл',cliffhanger:'Скалолаз',parachute:'Парашют',logbridge:'Мост',sledge:'Санки',rope:'Верёвки',key:'Ключи',witch:'Ведьма',applejack:'Яблочный урожай',magich:'Напёрстки'}
-const wild={minetrack:'Шахта',swamp:'Болото',river:'Дикая река',stones:'Камни',rope:'Верёвки',key:'Ключи',witch:'Молнии'}
-const books={gold,platin,wild}, titles={gold:'Gold',platin:'Platin',wild:'Wild River'}
 const requested=query.get('game')
-const edition=Object.hasOwn(books,query.get('edition'))?query.get('edition'):Object.keys(books).find(k=>Object.hasOwn(books[k],requested))||'gold'
-const names=books[edition]
-const game=Object.hasOwn(names,requested)?requested:edition==='gold'?'skate':Object.keys(names)[0]
-const finals=['rope','key','witch','applejack','magich'].filter(id=>Object.hasOwn(names,id))
+const legacy=query.get('edition')
+const game=Object.hasOwn(names,requested)?requested:legacy==='platin'?'snowboard':legacy==='wild'?'minetrack':'skate'
+const finals=['rope','key','witch','applejack','magich']
 const finale=finals.includes(game)
-const preference=edition==='gold'?'hugo.final':'hugo.final.'+edition
+const preference='hugo.final'
 const library=$('library')
 function pageWidth(){
   const step=library.children[1].offsetLeft-library.firstElementChild.offsetLeft
@@ -29,38 +31,40 @@ for(const [id,dir] of [['prev',-1],['next',1]]){
 }
 library.addEventListener('scroll',updateArrows)
 new ResizeObserver(updateArrows).observe(library)
-function showGames(book){
-  for(const tab of $('editions').children)tab.setAttribute('aria-pressed',tab.dataset.edition===book)
-  library.replaceChildren()
-  for(const [id,title] of Object.entries(books[book])){
-    const link=document.createElement('a')
-    link.href='?game='+id+'&edition='+book
-    link.textContent=title
-    const img=new Image()
-    img.src='previews/gold/'+id+'.png?v=18e56a5-2'
-    img.alt=''
-    link.prepend(img)
-    if(finals.includes(id))link.classList.add('bonus')
-    if(id===game&&book===edition)link.setAttribute('aria-current','page')
-    library.append(link)
+for(const [id,title] of Object.entries(names)){
+  const link=document.createElement('a')
+  link.href='?game='+id
+  link.textContent=title
+  const img=new Image()
+  img.src='previews/gold/'+id+'.png?v=18e56a5-2'
+  img.alt=''
+  link.prepend(img)
+  if(finals.includes(id)){
+    link.classList.add('bonus')
+    link.setAttribute('aria-description','Финальный уровень')
   }
+  if(id===game)link.setAttribute('aria-current','page')
+  library.append(link)
+}
+$('gameCount').textContent=library.childElementCount
+function centerGame(){
   const current=library.querySelector('[aria-current]')
-  library.scrollLeft=current?current.offsetLeft-(library.clientWidth-current.offsetWidth)/2:0
+  library.scrollLeft=current.offsetLeft-(library.clientWidth-current.offsetWidth)/2
   updateArrows()
 }
-for(const [id,title] of Object.entries(titles)){
-  const tab=document.createElement('button')
-  tab.dataset.edition=id
-  tab.textContent='Hugo '+title
-  tab.onclick=()=>showGames(id)
-  $('editions').append(tab)
+centerGame()
+$('allGames').onclick=()=>{
+  const expanded=library.classList.toggle('expanded')
+  $('allGames').setAttribute('aria-expanded',String(expanded))
+  $('allGames').textContent=expanded?'Свернуть':'Все игры'
+  document.querySelector('.paging').hidden=expanded
+  if(!expanded)centerGame()
 }
-showGames(edition)
-document.querySelector('main small').textContent='Hugo '+titles[edition]
+document.querySelector('main small').hidden=!finale
 for(const id of finals)$('final').add(new Option(names[id],id))
 let other
 $('finalChoice').hidden=finale
-const savedFinal=localStorage.getItem(preference)
+const savedFinal=localStorage.getItem(preference)??localStorage.getItem('hugo.final.platin')??localStorage.getItem('hugo.final.wild')
 $('final').value=savedFinal===''||finals.includes(savedFinal)?savedFinal:'random'
 $('final').onchange=()=>localStorage.setItem(preference,$('final').value)
 document.title=names[game]+' · Позвоните Кузе'
@@ -396,7 +400,7 @@ function finish(won){
     const choice=$('final').value
     const next=choice==='random'?finals[Math.floor(Math.random()*finals.length)]:choice
     const url=new URL(location.href)
-    url.search=new URLSearchParams({game:next,edition,points:score,seed:$('seed').value,mode,play:1})
+    url.search=new URLSearchParams({game:next,points:score,seed:$('seed').value,mode,play:1})
     location.assign(url)
     return
   }

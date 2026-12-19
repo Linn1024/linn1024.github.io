@@ -9238,7 +9238,7 @@ export function gold(t){
 4334534(){L=eax;B=ebx;cf=(L>>>0)<(B>>>0);z=(L<<0)-(B<<0);return z===0?0x422a1e:4334542;},
 4334542(){L=eax;B=ebp;cf=(L>>>0)<(B>>>0);z=(L<<0)-(B<<0);W1(esi+0xc,1);W4(esi+0x2c,0x14);return z!==0?0x422403:4334557;},
 4334557(){L=R1(esi+0x38);B=((ebx>>>0)&255);cf=(L>>>0)<(B>>>0);z=(L<<24)-(B<<24);return z!==0?0x422505:4334566;},
-4334566(){W1(esi+0x38,1);W4(esi+0x10,0xa);W4(esi+0x28,ebx);W4(esi+0x44,1);edi=(pop())|0;esi=(pop())|0;ebp=(pop())|0;cf=false;z=(eax^(eax))|0;eax=(z)|0;;ebx=(pop())|0;ecx=(pop())|0;return ret(0);},
+4334566(){W1(esi+0x38,1);W4(esi+0x18,0);W4(esi+0x10,0xa);W4(esi+0x28,ebx);W4(esi+0x44,1);edi=(pop())|0;esi=(pop())|0;ebp=(pop())|0;cf=false;z=(eax^(eax))|0;eax=(z)|0;;ebx=(pop())|0;ecx=(pop())|0;return ret(0);},
 4334595(){L=eax;B=2;cf=(L>>>0)<(B>>>0);z=(L<<0)-(B<<0);return z!==0?0x422435:4334600;},
 4334600(){L=R1(esi+0x39);B=((ebx>>>0)&255);cf=(L>>>0)<(B>>>0);z=(L<<24)-(B<<24);return z!==0?0x422505:4334609;},
 4334609(){W1(esi+0x39,1);W4(esi+0x18,0xa);W4(esi+0x10,0x15);W4(esi+0x28,ebp);W4(esi+0x44,1);edi=(pop())|0;esi=(pop())|0;ebp=(pop())|0;cf=false;z=(eax^(eax))|0;eax=(z)|0;;ebx=(pop())|0;ecx=(pop())|0;return ret(0);},

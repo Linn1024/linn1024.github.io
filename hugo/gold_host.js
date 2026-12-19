@@ -16,11 +16,15 @@ export function host(t){
  let ms=40,code=0,key=-1,ttl=0,ended=false,draws=0,now=0
  let film=null,finalResult
  const forest=t.game==='forest'
+ let rockFrame=false
  let held=false,sampled=false
  let speech=null
  let clock=0,mode=Number(t.hard)
  const settings={PlayMode:mode,OneScore:t.score||0,Players:1,OneLifes:3,EndScene:0}
  function paint(file,k,x=0,y=0){
+  // Hold each new boulder frame for two ticks, including in gallery exports.
+  // HUD-only draws and the following dialogue keep the normal Forest rate.
+  if(forest&&(file==='hugo-rock'||file==='hgrock'))rockFrame=true
   // The bonus rounds retain the previous life count even on failure.
   if(t.game==='ropeoutro'&&(file==='caselive'||file==='casedie'))finalResult=file==='caselive'
   if(t.game==='key'&&(file==='kugleend'||file==='gitter'))finalResult=file==='kugleend'
@@ -119,7 +123,7 @@ export function host(t){
   // Forest uses SetupPoll(2,20). The scheduler compares integer milliseconds
   // and skips the callback while timeGetTime() <= previous + period.
   time(v){if(v>0&&v<=500)ms=forest?v+1:v},
-  get ms(){return speech?.interval(ms)??ms},get clock(){return clock},get ended(){return ended},
+  get ms(){return rockFrame?2*ms:(speech?.interval(ms)??ms)},get clock(){return clock},get ended(){return ended},
   get code(){return code},check(name){return key!==-1&&(buttons[name]===key||name===String(key))},
   key(n,physical=false){
    key=n;code=mapping[n]??n+1
@@ -142,7 +146,8 @@ export function host(t){
    if(key>=0){state[code]=1;state[key===0?0x52:code&255]=1;state[key===0?11:key+1]=1}
    now=draws
    speech?.advance(ms)
-   clock+=ms
+   clock+=rockFrame?2*ms:ms
+   rockFrame=false
   },
   after(){
    // Wild River runs the looping film independently of the mouth poses.

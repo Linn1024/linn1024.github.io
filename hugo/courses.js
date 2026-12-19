@@ -86,7 +86,7 @@ function train(t){
     if(connected(row,lane)&&row!==switched)arrows([lane===switches[row]?6:4],0)
     else if(turn)arrows([lane<from?4:6],lane<from?4:6)
   }
-  return {description:'Меняй путь только на стрелочном переводе. Нажми ← или →, когда появится стрелка. Следи за картой справа, собирай мешки на крайних путях и избегай поездов и тупиков.',keys:['←','→'],intro,
+  return {description:'Следи за поездами и тупиками на карте справа. Когда появится стрелка, нажми ← или →, чтобы сменить путь. По краям собирай мешки с золотом.',keys:['←','→'],intro,
     cards:[['Перед отправлением',intro],['Тупик',crash],['Встречный поезд',hit],['Конец пути',end]],
     ambience(){sound('tog-loop',true,.5)},draw,
     key(k){
@@ -157,7 +157,7 @@ function mountain(t){
       if(kind==='rock')text('←',122,105,24)
     }
   }
-  return {description:'Перепрыгивай провалы, уклоняйся от валунов. По сигналу нажми ↑ на подъёмнике и доберись до вершины до истечения времени.',keys:['←','↑','→'],intro,draw,
+  return {description:'Перепрыгивай провалы и уклоняйся от валунов. На подъёмнике нажми ↑. У диагональной стрелки нажми 9 или →, чтобы сократить путь.',keys:['←','↑','→'],intro,draw,
     cards:[['У подножия',intro],['Провал',pit],['На дереве',tree,1],['Валун',rock],['Короткий путь',shortcut,4],['Время вышло',timeout],['Вершина',end]],
     ambience(){sound('ambient1',true,.4)},
     key(k){if(k===8&&!jump){jump=24;sound('spjeew')}if(k===4||k===6)side=k===4?-38:38},
@@ -245,7 +245,7 @@ function mountain(t){
     if(!jump)arrows(options,0)
   }
   const limit=t.hard?89:122
-  return {description:'Прыгай на подплывшие брёвна по стрелкам и собирай мешки с золотом. Не стой на месте слишком долго — бревно уйдёт под воду.',keys:['←','→'],intro,draw,
+  return {description:'Дождись, когда подплывёт бревно, и прыгни на него стрелкой ← или →. Собирай мешки с золотом и успей спрыгнуть, пока бревно не затонуло.',keys:['←','→'],intro,draw,
     cards:[['С причала',intro,1],['Под водой',sink,1],['На бревне',roll],['Ветка слева',left],['Ветка справа',right],['Заклинание',spell],['Финиш',end]],
     ambience(){sound('st-sub-lp',true,60/127);sound('st-fugle-lp',true,80/127)},
     reset(){age=jump=pickup=0;lane=from=1},
@@ -305,7 +305,7 @@ function scuba(t){
     at('airmeter2',70-Math.ceil(air),294,212,.8)
     arrows([4,8,6],pump?8:x<0?4:x>0?6:0);hud()
   }
-  return {description:'Меняй ряд клавишами ← и →. Чтобы вернуться в середину, нажми в обратную сторону и дождись конца движения. Из центра всплывай за воздухом на ↑. Нажми ↓, чтобы нырнуть.',keys:['←','↑','↓','→'],intro,draw,
+  return {description:'Уходи от рыб стрелками ← и →. Чтобы пополнить запас воздуха, вернись в средний ряд, дождись конца манёвра и нажми ↑. Нажми ↓, чтобы нырнуть.',keys:['←','↑','↓','→'],intro,draw,
     cards:[['Погружение',intro,1],['Осьминог',octopus],['Краб',crab],['Водопад',waterfall,1],['Укус рыбы',[bite,...fish]],['Без воздуха',empty],['На берегу',end]],
     ambience(){sound('undervand2',true,.65)},
     reset(){air=70;pump=x=swim=0},
@@ -376,7 +376,7 @@ function forest(t){
     at(jump?'hugohop':duck?'kravle':'hugoside',jump?Math.floor((26-jump)/9):Math.floor(f/9)%8,67,211-90*Math.sin(jump*Math.PI/26))
     hud();arrows([8,2],jump?8:duck?2:0)
   }
-  return {description:'Перепрыгивай камни и ловушки, пригибайся под брёвнами и собирай золото. Остерегайся катапульты.',keys:['↑','↓'],intro,draw,
+  return {description:'Нажми ↑, чтобы перепрыгнуть камень или ловушку, и ↓, чтобы пригнуться под бревном. Собирай золото и остерегайся катапульты.',keys:['↑','↓'],intro,draw,
     cards:[['Начало пути',intro],['Камень',rock],['Бревно',branch],['Капкан',trap],['Катапульта',catapult],['Выход из леса',end]],
     ambience(){sound('atmos-lp',true,.46);sound('water-lp',true,.24)},
     reset(){duck=jump=0},

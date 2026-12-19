@@ -86,13 +86,13 @@ export async function loadGame(api){
   const {audio,graphics,movies,sync,durationMs,files,loops,partsCatalog}=await loadResources(game,api.preload)
   const galleryData=translated?(await import('./gold_gallery.js')).goldGallery(
     {game,ctx,graphics,movies,sync,audio,sound,loops,durationMs,showArrows:true},
-    await (await fetch('./'+game+'_scenes.json?v=digits-1')).json()
+    await (await fetch('./'+game+'_scenes.json?v=forest-42-1')).json()
   ):null
   const recorded=[]
   if(!translated){
     const {goldGallery}=await import('./gold_gallery.js')
     for(const name of game==='rope'?['ropeintro','ropeoutro']:[game]){
-      const table=await (await fetch('./'+name+'_scenes.json?v=digits-1')).json()
+      const table=await (await fetch('./'+name+'_scenes.json?v=forest-42-1')).json()
       recorded.push(...goldGallery({game:name,ctx,graphics,movies,sync,audio,sound,loops,durationMs,showArrows:true},table).cards)
     }
   }

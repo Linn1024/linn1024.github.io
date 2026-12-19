@@ -92,7 +92,7 @@ export function mine(t,{intro,outro,deaths,reactions,cards,status}){
   const exit=map[node][3+side]
   turning={clip:turns[side],exit,frame:0}
  }
- return {description:'Наклоняйтесь влево перед стойкой и пригибайтесь под балкой. После сигнала выбирайте путь стрелками ← и → к отмеченному выходу. Кнопка 0 показывает карту.',
+ return {description:'Перед стойкой нажми ←, чтобы наклониться, а под низкой балкой нажми ↓, чтобы пригнуться. Запомни путь к выходу на карте. После сигнала выбери поворот стрелкой ← или →.',
   keys:['←','↓','→','0'],cards,intro,reactions,draw,key,step,get ms(){return turning?100:40},
   reset(){pose=0;f++},
   ambience(){

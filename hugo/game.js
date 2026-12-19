@@ -236,6 +236,7 @@ function menu(){
 function start(){
   if(phase!=='menu')return menu()
   if(!$('seed').reportValidity())return
+  resetClock()
   if(other){
     mix.audio.resume()
     phase='other'
@@ -306,7 +307,7 @@ function ride(){
 }
 function clip(index,gallery=false){
   pad.reset()
-  if(gallery)mix.audio.resume()
+  if(gallery){resetClock();mix.audio.resume()}
   paused=false
   overlay('')
   scene=index
@@ -484,6 +485,10 @@ function pause(){
   if(['done','menu'].includes(phase))return
   if(phase==='other'&&paused&&other.atEnd())return other.replay()
   if(phase==='gallery'&&paused&&progress===Number($('seek').max))return clip(scene,true)
+  // Preserve the fraction of the current frame while Web Audio is suspended.
+  const now=performance.now()
+  if(!paused)accumulate(now)
+  previous=now
   paused=!paused
   paused?mix.audio.suspend():mix.audio.resume()
   for(const a of sounds)if(!a.source)paused?a.pause():a.play().catch(()=>{})
@@ -498,6 +503,7 @@ $('start').onclick=()=>{
 $('back').onclick=menu
 $('toggle').onclick=pause
 $('seek').oninput=()=>{
+  resetClock()
   if(phase==='other')return other.seek(Number($('seek').value))
   progress=Number($('seek').value)
   syncClip()
@@ -547,12 +553,20 @@ function update(){
     }
   }
 }
-function loop(now){
+function resetClock(){
+  elapsed=0
+  previous=performance.now()
+}
+function accumulate(now){
+  if(now<=previous)return
   elapsed+=Math.min(120,now-previous)
   previous=now
-  while(elapsed>=interval()){
+}
+function loop(now){
+  if(!paused)accumulate(now)
+  while(!paused&&elapsed>=interval()){
     elapsed-=interval()
-    if(!paused)update()
+    update()
   }
   requestAnimationFrame(loop)
 }
@@ -563,6 +577,7 @@ async function init(){
     updateMix()
     other=await loadGame({game,ctx,pad,$,preload:name=>mix.preload(name),play,silence,overlay,finish:(won,points)=>{score=points;finish(won)},
       gallery:()=>{
+        resetClock()
         mix.audio.resume()
         silence();overlay('');paused=false;phase='other'
         $('settings').disabled=true

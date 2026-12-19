@@ -11,6 +11,7 @@ export async function loadResources(game,preload){
   const extra=Object.hasOwn(editions,game)?(await (await fetch('./extra_files.json')).json())[game]:null
   const entries=parts.flatMap(g=>Object.values(catalog[g])).concat(Object.values(extra||{}))
   const paths=[...new Set(entries.map(r=>r[0]))]
+  if(game==='labyrinth')paths.push('011-07.oos')
   const durationMs=Object.fromEntries(entries.filter(([p])=>p.endsWith('.wav')).map(([p,ms])=>[p.split('/').pop().slice(0,-4),ms]))
   const audio={},graphics={},movies={},sync={},raw={}
   const queue=paths.slice()
@@ -81,7 +82,7 @@ export async function loadGame(api){
     ['river','minetrack','stones','swamp'].includes(game)?'./wild_engine.js':'./platin_engine.js')
   const {audio,graphics,movies,sync,durationMs,files,loops,partsCatalog}=await loadResources(game,api.preload)
   const galleryData=translated?(await import('./gold_gallery.js')).goldGallery(
-    {game,ctx,graphics,movies,audio,sound,loops,durationMs,showArrows:true},
+    {game,ctx,graphics,movies,sync,audio,sound,loops,durationMs,showArrows:true},
     await (await fetch('./'+game+'_scenes.json?v=18e56a5-2')).json()
   ):null
   const recorded=[]
@@ -89,7 +90,7 @@ export async function loadGame(api){
     const {goldGallery}=await import('./gold_gallery.js')
     for(const name of game==='rope'?['ropeintro','ropeoutro']:[game]){
       const table=await (await fetch('./'+name+'_scenes.json?v=18e56a5-2')).json()
-      recorded.push(...goldGallery({game:name,ctx,graphics,movies,audio,sound,loops,durationMs,showArrows:true},table).cards)
+      recorded.push(...goldGallery({game:name,ctx,graphics,movies,sync,audio,sound,loops,durationMs,showArrows:true},table).cards)
     }
   }
   const preview=new Image()

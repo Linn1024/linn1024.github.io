@@ -1,3 +1,4 @@
+import {dialogue} from './dubbing.js'
 import {host} from './gold_host.js'
 
 const instructions={
@@ -21,7 +22,7 @@ const planeTitles={
 // ticks, which may change duration mid-scene, including during dialogue.
 export function goldGallery(t,scenes){
  const cards=[]
- const io=host(t)
+ const io=host({...t,gallery:true})
  const ids=t.game==='plane'?Object.keys(planeTitles):Object.keys(scenes)
  for(const id of ids){
   const title=t.game==='plane'?planeTitles[id]:id
@@ -29,12 +30,17 @@ export function goldGallery(t,scenes){
   let length=recorded
   const elapsed=[0]
   let j=0
-  const frames=[]
+  const frames=[],poses=[]
+  const lines=new Map(events.filter(([,op,name])=>op==='audio'&&/^\d{3}-/.test(name)).map(([at,,name])=>[at,name]))
+  let speech=null
   const delays=new Map(times)
   let delay=times[0][1]
   for(let k=0;k<length;k++){
    delay=delays.get(k)??delay
-   elapsed.push(elapsed[k]+delay)
+   if(lines.has(k))speech=dialogue(lines.get(k),t.sync)
+   poses.push(speech?.pose())
+   elapsed.push(elapsed[k]+(speech?.interval(delay)??delay))
+   speech?.advance(delay)
    while(j+1<pictures.length&&pictures[j+1][0]<=k)j++
    frames.push(pictures[j][1])
   }
@@ -64,16 +70,16 @@ export function goldGallery(t,scenes){
      return
     }
    }
-   paint(frames[k])
+   paint(frames[k],poses[k])
   }
-  function paint(commands){
+  function paint(commands,pose){
    for(const [file,index,x,y,clip] of commands){
     if(file==='!text')io.label(index,x,y,clip)
     else if(file==='fill')io.fill(index)
     else{
      if(clip)io.clips.set(file,clip)
      else io.clips.delete(file)
-     io.paint(file,index,x,y)
+     io.paint(file,pose?.[0]===file?pose[1]:index,x,y)
     }
    }
   }

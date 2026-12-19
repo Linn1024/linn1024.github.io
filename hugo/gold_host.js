@@ -1,6 +1,7 @@
 // Browser equivalents of the Gold video, keyboard, audio and session services.
 // When an explosion freezes the scrolling mine at the loop boundary,
 // the phase keeps requesting the next background without advancing it.
+import {dialogue} from './dubbing.js'
 export function pictureIndex(file,k,count){
  return file==='baggrund_m.sand4' && k===count ? 0 : k
 }
@@ -14,6 +15,7 @@ export function host(t){
  let film=null,finalResult
  const forest=t.game==='forest'
  let held=false,sampled=false
+ let speech=null
  let clock=0,mode=Number(t.hard)
  const settings={PlayMode:mode,OneScore:t.score||0,Players:1,OneLifes:3,EndScene:0}
  function paint(file,k,x=0,y=0){
@@ -29,6 +31,10 @@ export function host(t){
    k=pictureIndex(file,k,film.count)
    if(k>=0&&k<film.count){film.draw(ctx,k)}
    return
+  }
+  if(speech){
+   const pose=speech.pose()
+   if(pose?.[0]===file)k=pose[1]
   }
   const img=graphics[file.startsWith('@')?file.slice(1):file]?.[k]
   if(!img||!img.w||!t.showArrows&&arrows.has(file))return
@@ -54,6 +60,7 @@ export function host(t){
  // Core groups multiple simultaneous voices under the same channel number.
  function audio(file,volume,channel,offset=0){
   if(!t.audio?.[file])return
+  if(!t.gallery&&/^\d{3}-/.test(file))speech=dialogue(file,t.sync)
   const loop=t.loops.has(file)
   if(loop&&playing(file,channel))return
   const gain=volume<0?1:Math.min(1,volume/127)
@@ -74,9 +81,11 @@ export function host(t){
   for(const v of voices)if(v.channel===channel)discard(v)
  }
  function stopFile(file){
+  if(speech?.file===file)speech=null
   for(const v of voices)if(v.file===file)discard(v)
  }
  function stopAll(){
+  speech=null
   for(const v of voices)discard(v)
   levels.clear()
  }
@@ -108,7 +117,7 @@ export function host(t){
   // Forest uses SetupPoll(2,20). The scheduler compares integer milliseconds
   // and skips the callback while timeGetTime() <= previous + period.
   time(v){if(v>0&&v<=500)ms=forest?v+1:v},
-  get ms(){return ms},get clock(){return clock},get ended(){return ended},
+  get ms(){return speech?.interval(ms)??ms},get clock(){return clock},get ended(){return ended},
   get code(){return code},check(name){return key!==-1&&(buttons[name]===key||name===String(key))},
   key(n,physical=false){
    key=n;code=mapping[n]??n+1
@@ -130,6 +139,7 @@ export function host(t){
    state.fill(0,0,400)
    if(key>=0){state[code]=1;state[key===0?0x52:code&255]=1;state[key===0?11:key+1]=1}
    now=draws
+   speech?.advance(ms)
    clock+=ms
   },
   after(){

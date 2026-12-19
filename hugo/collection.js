@@ -86,13 +86,13 @@ export async function loadGame(api){
   const {audio,graphics,movies,sync,durationMs,files,loops,partsCatalog}=await loadResources(game,api.preload)
   const galleryData=translated?(await import('./gold_gallery.js')).goldGallery(
     {game,ctx,graphics,movies,sync,audio,sound,loops,durationMs,showArrows:true},
-    await (await fetch('./'+game+'_scenes.json?v=18e56a5-2')).json()
+    await (await fetch('./'+game+'_scenes.json?v=digits-1')).json()
   ):null
   const recorded=[]
   if(!translated){
     const {goldGallery}=await import('./gold_gallery.js')
     for(const name of game==='rope'?['ropeintro','ropeoutro']:[game]){
-      const table=await (await fetch('./'+name+'_scenes.json?v=18e56a5-2')).json()
+      const table=await (await fetch('./'+name+'_scenes.json?v=digits-1')).json()
       recorded.push(...goldGallery({game:name,ctx,graphics,movies,sync,audio,sound,loops,durationMs,showArrows:true},table).cards)
     }
   }
@@ -100,7 +100,7 @@ export async function loadGame(api){
   const variants=new Map()
   if(['applejack','balloon','cliffhanger','icecavern','labyrinth','logbridge','magich','parachute','river','stones','witch'].includes(game)){
     const {goldGallery}=await import('./gold_gallery.js')
-    const table=await (await fetch('./'+game+'_takes.json')).json()
+    const table=await (await fetch('./'+game+'_takes.json?v=digits-1')).json()
     const cards=galleryData?.cards??recorded
     const resources={game,ctx,graphics,movies,sync,audio,sound,loops,durationMs,showArrows:true}
     for(const [title,scenes] of Object.entries(table)){
@@ -113,7 +113,7 @@ export async function loadGame(api){
   }
   const preview=new Image()
   if(preview){
-    preview.src='./previews/gold/'+game+'.png?v=18e56a5-2'
+    preview.src='./previews/gold/'+game+'.png?v=digits-1'
     await preview.decode()
   }
   let session=null

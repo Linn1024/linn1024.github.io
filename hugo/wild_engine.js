@@ -249,8 +249,13 @@ export function gold(t){
    case 0x5590c:W4(ecx+4,R4(ecx+4)-1);return ok()
    case 0x5591e:return ok(2,Number(io.check(str(b))))
    case 0x58eb1:{
-    // The HUD uses zero-filled digits. Sound keys also need their literal prefix.
-    let idx=2;const s=str(b).replace(/%(\d*)([sdi])/g,(_,width,type)=>{const v=args(idx++);return type==='s'?str(v):String(v).padStart(Number(width),'0')})
+    // A field width reserves space (%7d). Only an explicit zero flag pads digits (%02i).
+    let idx=2
+    const s=str(b).replace(/%(\d*)([sdi])/g,(_,width,type)=>{
+     const value=args(idx++)
+     if(type==='s')return str(value)
+     return String(value).padStart(Number(width),width.startsWith('0')?'0':' ')
+    })
     for(let i=0;i<s.length;i++)W1(a+i,s.charCodeAt(i))
     W1(a+s.length,0)
     return ok(0,s.length)

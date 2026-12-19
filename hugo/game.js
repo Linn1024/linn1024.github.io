@@ -36,7 +36,7 @@ for(const [id,title] of Object.entries(names)){
   link.href='?game='+id
   link.textContent=title
   const img=new Image()
-  img.src='previews/gold/'+id+'.png?v=18e56a5-2'
+  img.src='previews/gold/'+id+'.png?v=digits-1'
   img.alt=''
   link.prepend(img)
   if(finals.includes(id)){

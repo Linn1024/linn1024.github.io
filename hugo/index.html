@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Скейт · Позвоните Кузе</title>
 <link rel="icon" href="art/phone.svg">
-<link rel="stylesheet" href="style.css?v=keys-1">
+<link rel="stylesheet" href="style.css?v=classic-1">
 <header><div class="wrap top">
 <a class="brand" href="#play" aria-label="Позвоните Кузе"><img src="art/phone.svg" width="90" height="84" alt=""><span>Позвоните<b>Кузе!</b></span></a>
 <a href="#catalog"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2-2h.2"/></svg>Игры</a>
@@ -34,7 +34,12 @@
 <fieldset id="settings"><legend>Режим игры</legend>
 <div class="tabs"><button id="tv" aria-pressed="true">ТВ</button><button id="arcade" aria-pressed="false">Аркада</button></div>
 <div class="row"><label for="seed">Seed</label><span id="variant"></span></div>
-<div class="seed"><input id="seed" required type="number" min="0" max="4294967295" value="0"><button id="another" title="Выбрать другую расстановку" aria-label="Другая расстановка">↻</button></div></fieldset>
+<div class="seed"><input id="seed" required type="number" min="0" max="4294967295" value="0"><button id="another" title="Выбрать другую расстановку" aria-label="Другая расстановка">↻</button></div>
+<div id="versions" hidden>
+<label class="row" for="version">Версия <select id="version" aria-describedby="versionNote"><option value="late">Новая</option><option value="classic">Старая</option></select></label>
+<div id="versionNote" aria-live="polite"></div>
+<a id="compare" href="versions.html">Сравнить версии всех игр</a>
+</div></fieldset>
 <label class="arrows"><input type="checkbox" id="arrows" checked> Стрелки управления</label>
 <label id="finalChoice">После победы <select id="final"><option value="random">Случайный финал</option><option value="">Без финала</option></select></label>
 <button class="primary" id="start" disabled>Играть</button>
@@ -48,6 +53,6 @@
 </section>
 <section id="gallery" class="shelf"><h2>Анимации <span>04</span></h2><div id="cards"></div></section>
 </main>
-<script type="importmap">{"imports": {"./platin_engine.js": "./platin_engine.js?v=digits-1", "./final_engine.js": "./final_engine.js?v=digits-1", "./wild_engine.js": "./wild_engine.js?v=forest-42-1", "./editions.js": "./editions.js?v=forest-42-1", "./scene_groups.js": "./scene_groups.js?v=takes-1", "./dubbing.js": "./dubbing.js?v=ru-sync-3", "./collection.js": "./collection.js?v=forest-42-1", "./controls.js": "./controls.js?v=keys-1", "./gold.js": "./gold.js?v=digits-1", "./gold_gallery.js": "./gold_gallery.js?v=forest-42-1", "./gold_host.js": "./gold_host.js?v=forest-42-1", "./media.js": "./media.js?v=18e56a5-2", "./bridge.js": "./bridge.js?v=forest-42-1", "./challenges.js": "./challenges.js?v=forest-42-1", "./courses.js": "./courses.js?v=forest-42-1", "./mine.js": "./mine.js?v=forest-42-1", "./river.js": "./river.js?v=forest-42-1"}}</script>
-<script type="module" src="game.js?v=digits-1"></script>
+<script type="importmap">{"imports": {"./platin_engine.js": "./platin_engine.js?v=classic-1", "./final_engine.js": "./final_engine.js?v=classic-1", "./wild_engine.js": "./wild_engine.js?v=forest-42-1", "./editions.js": "./editions.js?v=forest-42-1", "./scene_groups.js": "./scene_groups.js?v=takes-1", "./dubbing.js": "./dubbing.js?v=ru-sync-3", "./collection.js": "./collection.js?v=classic-1", "./controls.js": "./controls.js?v=keys-1", "./gold.js": "./gold.js?v=classic-1", "./gold_gallery.js": "./gold_gallery.js?v=classic-1", "./gold_host.js": "./gold_host.js?v=classic-1", "./media.js": "./media.js?v=18e56a5-2", "./bridge.js": "./bridge.js?v=forest-42-1", "./challenges.js": "./challenges.js?v=forest-42-1", "./courses.js": "./courses.js?v=forest-42-1", "./mine.js": "./mine.js?v=forest-42-1", "./river.js": "./river.js?v=forest-42-1", "./classic.js": "./classic.js?v=classic-1", "./classic-data.js": "./classic-data.js?v=classic-1", "./classic-audio.js": "./classic-audio.js?v=classic-1"}}</script>
+<script type="module" src="game.js?v=classic-1"></script>
 </html>

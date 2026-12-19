@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Версии игр · Позвоните Кузе</title>
+<link rel="icon" href="art/phone.svg">
+<link rel="stylesheet" href="style.css?v=classic-1">
+<style>
+.book{width:min(860px,94%);margin:24px auto 64px;background:#101e42f7;border:2px solid #596d98;border-radius:22px;padding:clamp(15px,4vw,36px);box-shadow:0 8px 0 #060c22}
+.book h1{color:var(--gold);margin:12px 0;font-size:clamp(28px,6vw,44px);line-height:1.15}
+.book p{font-size:16px;line-height:1.45;color:var(--dim);margin:8px 0}
+.book a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.book button{padding:9px 16px;background:#283b65;border:2px solid #667fac;border-radius:12px;margin:4px 3px}
+.book button[aria-pressed=true]{color:var(--ink);background:var(--gold);border-color:#ffed98}
+.book section{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:clamp(70px,18vw,144px) 1fr;gap:16px}
+.book img{display:block;width:100%;border-radius:9px;image-rendering:pixelated}
+.book h2{font-size:21px;margin:0}
+.book small{color:#bbd8fd;font-size:13px}
+.book audio{width:100%;height:34px}
+.book label{display:block;font-size:14px}
+.book details{margin:12px 0}
+.listen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:8px;margin:10px 0}
+#status{min-height:1.5em}
+</style>
+<div class="book">
+<a href="./" id="backGame">← К играм</a>
+<h1>Версии игр</h1>
+<p>Старая версия включает правила и записи из ранних изданий на движке сайта. Для каждой игры ниже указано, что перенесено. ТВ и Аркада выбираются отдельно.</p>
+<p>Выбрать для всех 13 игр</p>
+<button id="classic">Старая</button><button id="late">Новая</button>
+<p id="status" role="status"></p>
+<div id="list"></div>
+<h2>Остальные игры</h2>
+<p>Поезд, Лес, Самолёт, Серпантин, Лабиринт, Верёвки и Ведьма пока доступны в одной версии. По проверенным фрагментам кода и звукам недостаточно данных для отдельного режима.</p>
+<p>Для Болота, Шахты, Дикой реки, Камней, Яблочного урожая и Напёрстков пока нет подтверждённых различий, которые удалось бы перенести из ранних выпусков. Это не гарантирует полного совпадения изданий.</p>
+</div>
+<script type="importmap">{"imports": {"./platin_engine.js": "./platin_engine.js?v=classic-1", "./final_engine.js": "./final_engine.js?v=classic-1", "./wild_engine.js": "./wild_engine.js?v=forest-42-1", "./editions.js": "./editions.js?v=forest-42-1", "./scene_groups.js": "./scene_groups.js?v=takes-1", "./dubbing.js": "./dubbing.js?v=ru-sync-3", "./collection.js": "./collection.js?v=classic-1", "./controls.js": "./controls.js?v=keys-1", "./gold.js": "./gold.js?v=classic-1", "./gold_gallery.js": "./gold_gallery.js?v=classic-1", "./gold_host.js": "./gold_host.js?v=classic-1", "./media.js": "./media.js?v=18e56a5-2", "./bridge.js": "./bridge.js?v=forest-42-1", "./challenges.js": "./challenges.js?v=forest-42-1", "./courses.js": "./courses.js?v=forest-42-1", "./mine.js": "./mine.js?v=forest-42-1", "./river.js": "./river.js?v=forest-42-1", "./classic.js": "./classic.js?v=classic-1", "./classic-data.js": "./classic-data.js?v=classic-1", "./classic-audio.js": "./classic-audio.js?v=classic-1"}}</script>
+<script type="module" src="versions.js?v=classic-1"></script>
+</html>

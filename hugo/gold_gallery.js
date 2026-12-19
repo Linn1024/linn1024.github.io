@@ -83,9 +83,12 @@ export function goldGallery(t,scenes){
     }
    }
   }
+  const alternate=events.some(([,op,name])=>op==='audio'&&/^0\d\d-\d\d[ab]$/.test(name))
+  const animal=t.game==='logbridge'?({'Лягушка':'frog','Сова':'owl'})[id]:null
+  const earlyEvents=animal?[...events,[6,'audio',animal,-1,'lock-animal']].sort((a,b)=>a[0]-b[0]):events
   function soundtrack(k,seek){
    if(seek)io.stopAll()
-   for(const [at,op,...args] of events){
+   for(const [at,op,...args] of (t.galleryVersion?.()?earlyEvents:events)){
     if(at>k)break
     if(!seek&&at!==k)continue
     if(op==='audio'){
@@ -99,7 +102,7 @@ export function goldGallery(t,scenes){
    }
   }
 
-  cards.push([title,[{length,ms:elapsed[1],interval:k=>elapsed[k+1]-elapsed[k],draw,soundtrack}]])
+  cards.push([title,[{alternate,length,ms:elapsed[1],interval:k=>elapsed[k+1]-elapsed[k],draw,soundtrack}]])
  }
  return {...instructions[t.game],cards}
 }

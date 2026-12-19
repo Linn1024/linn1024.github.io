@@ -31,6 +31,12 @@ export function host(t){
   if(t.game==='witch'&&file==='timeout')finalResult=false
   if(draws===now)t.pad?.reset()
   draws++
+  // 108B sequences 445200 / 4452C8 play the chosen animal two
+  // frames after the lock clicks, even if the guess was wrong.
+  if(t.classic&&t.game==='logbridge'&&file==='outro-code-lock'&&(k===24||k===7)){
+   audio(k===24?'frog':'owl',-1,'lock-animal')
+  }
+  if(t.classic?.flight?.paint(ctx,file))return
   if(!ctx)return
   const film=movies[file]
   if(film){
@@ -65,6 +71,7 @@ export function host(t){
  }
  // Core groups multiple simultaneous voices under the same channel number.
  function audio(file,volume,channel,offset=0){
+  if((t.classic||t.galleryVersion?.())&&t.game==='dolmen'&&file==='skull-open')return
   if(!t.audio?.[file])return
   if(!t.gallery&&/^\d{3}-/.test(file))speech=dialogue(file,t.sync)
   const loop=t.loops.has(file)
@@ -143,7 +150,7 @@ export function host(t){
   },
   before(state){
    state.fill(0,0,t.game==='stones'?512:400)
-   if(key>=0){state[code]=1;state[key===0?0x52:code&255]=1;state[key===0?11:key+1]=1}
+   if(key>=0&&!(t.classic?.flight&&key===0)){state[code]=1;state[key===0?0x52:code&255]=1;state[key===0?11:key+1]=1}
    now=draws
    speech?.advance(ms)
    clock+=rockFrame?2*ms:ms
@@ -167,6 +174,10 @@ export function host(t){
     if(!held&&(sampled||!ttl)){key=-1;code=0}
    }else if(!held&&ttl&&draws!==now&&!--ttl){key=-1;code=0}
 
+   if(t.classic?.flight?.landed&&!ended){
+    ended=true
+    t.complete?.(true,t.classic.flight.points)
+   }
    if(settings.StartName&&!ended){
     ended=true
     t.complete?.(finalResult??(settings.OneLifes>0),settings.OneScore)

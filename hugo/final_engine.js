@@ -275,7 +275,7 @@ export function gold(t){
    case 0x558ca:W4(ecx,handle('sync'));names[ecx]='sync:'+resource(str(a));return ok(2)
    case 0x558b8:case 0x55918:trace(str(a));return ok()
    case 0x59408:return ok(0,Math.trunc(fp.shift()))
-   case 0x58f0d:return ok(0,t.rand(32768))
+   case 0x58f0d:return ok(0,t.classic?.random(R4(esp)-0x400005)??t.rand(32768))
   }
   throw Error([key||hex(pc),id,hex(R4(esp)),hex(ecx),[a,b,c,d,args(4),args(5)].map(x=>names[x]||hex(x)),str(a).slice(0,44)].join(' '))
  }
@@ -22923,6 +22923,9 @@ export function gold(t){
    return eax
   }catch(e){throw Error(game+' #'+frame+' '+hex(start)+' at '+hex(last)+' '+e.message)}
  }
+ t.classic?.install({blocks,root,R4,W4,R1,W1,ret,get esi(){return esi},get edi(){return edi},
+  get esp(){return esp},get eax(){return eax},get ecx(){return ecx},get edx(){return edx},
+  set eax(v){eax=v},set ecx(v){ecx=v},set edx(v){edx=v}})
  const [init,bind,load,start,tick]=entry[game]
  if(init)run(init);if(edition!=='final')io.settings.Players=0;if(game==='dolmen')run(0x36d80);run(bind,handle('host'));if(game==='logbridge')run(0x47d40);if(game==='dolmen')run(0x43260)
  if(!(run(load)&255))throw Error(game+' load')

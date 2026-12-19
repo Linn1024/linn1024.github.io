@@ -1,6 +1,8 @@
 import {controls} from './controls.js'
 import {goldGroups,renderGroups,sceneButton} from './scene_groups.js'
-import {film,sprites,bytes,SkateMix,soundGroup} from './media.js'
+import {profiles} from './classic.js'
+import {tracks as historic} from './classic-data.js'
+import {tiles,film,sprites,bytes,SkateMix,soundGroup} from './media.js'
 
 const $=id=>document.getElementById(id), ctx=$('game').getContext('2d')
 const names={
@@ -203,6 +205,43 @@ function overlay(title,action=''){
   $('resume').hidden=!action
   $('resume').textContent=action
 }
+const versionKey='hugo.version.'+game
+const classic=()=>!!profiles[game]&&$('version').value==='classic'
+const route=()=>historic[mode]
+const world=(target,i)=>classic()&&films.old?films.old.draw(target,route().bg[Math.min(i,route().bg.length-1)]):films.world.draw(target,i)
+async function prepareVersion(){
+  if(!classic()){other?.setVersion(false);return}
+  if(game==='skate'&&!films.old)films.old=tiles(await bytes('skate-old.til'))
+  if(other){
+    await other.prepareClassic()
+    other.setVersion(true)
+  }
+}
+if(profiles[game]){
+  $('version').disabled=true
+  $('versions').hidden=false
+  $('compare').href='versions.html?game='+game
+  $('version').value=(query.get('version')??localStorage.getItem(versionKey))==='classic'?'classic':'late'
+  $('version').onchange=async()=>{
+    $('start').disabled=$('version').disabled=true
+    $('versionNote').textContent='Загружаю…'
+    try{await prepareVersion()}
+    catch(error){
+      console.error(error)
+      $('version').value='late'
+      other?.setVersion(false)
+      overlay('Не удалось загрузить старую версию')
+    }
+    $('start').disabled=$('version').disabled=false
+    if(query.has('version')){
+      query.set('version',$('version').value)
+      history.replaceState(null,'','?'+query)
+    }
+    localStorage.setItem(versionKey,$('version').value)
+    select(mode)
+    if(game==='skate'&&films.old&&phase==='menu')menu()
+  }
+}
 function variant(){
   const seed=Number($('seed').value)>>>0
   return ((Math.imul(214013,seed)+2531011)>>>16)&1
@@ -211,7 +250,15 @@ function select(n){
   mode=n
   $('tv').setAttribute('aria-pressed',n===0)
   $('arcade').setAttribute('aria-pressed',n===1)
-  $('variant').textContent=game==='skate'?'Вариант '+(1+variant())+' из 2':''
+  const fixed=game==='skate'&&classic()
+  $('seed').readOnly=fixed
+  $('another').disabled=fixed
+  if(game==='parachute'){
+    const mapButton=document.querySelector('.keys [data-code="Digit0"]')
+    if(mapButton)mapButton.hidden=classic()
+  }
+  $('versionNote').textContent=classic()?profiles[game]:''
+  $('variant').textContent=fixed?'Фиксированная трасса':game==='skate'?'Вариант '+(1+variant())+' из 2':''
 }
 $('tv').onclick=()=>select(0)
 $('arcade').onclick=()=>select(1)
@@ -233,7 +280,7 @@ function menu(){
   $('player').hidden=true
   overlay('')
   if(other)return other.preview()
-  films.world.draw(ctx,12)
+  world(ctx,12)
   gfx.vulcan[2](ctx)
   gfx.hugotalk[15](ctx)
 }
@@ -246,9 +293,9 @@ function start(){
     phase='other'
     $('settings').disabled=true
     $('start').textContent='Завершить игру'
-    return other.start(mode,Number($('seed').value)>>>0,Number(query.get('points'))||0)
+    return other.start(mode,Number($('seed').value)>>>0,Number(query.get('points'))||0,classic())
   }
-  events=tracks[mode*2+variant()]
+  events=classic()?route().events.slice():tracks[mode*2+variant()]
   score=frame=0
   lives=3
   $('settings').disabled=true
@@ -298,15 +345,24 @@ function talk(n,next){
   paintTalk()
 }
 function paintTalk(){
-  films.world.draw(ctx,Math.min(frame,2338))
+  world(ctx,Math.min(frame,2338))
   gfx.hugotalk[talkPose(clips[scene][3],progress)](ctx)
   drawHud()
+}
+// Align the Gold mix with each bridge and tunnel in the shorter DOS tracks.
+function soundtrackFrame(){
+  if(!classic())return frame
+  const bg=route().bg[frame]
+  if(bg>=529)return 2180+3*(bg-529)
+  if(bg>=463&&bg<527)return 1000+bg-463
+  if(bg>=160&&bg<463)return 517+Math.floor((bg-160)*483/303)
+  return 250
 }
 function ride(){
   silence()
   phase='ride'
   state=tick=queued=0
-  mix.draw(frame)
+  mix.draw(soundtrackFrame())
   drawRide()
 }
 function clip(index,gallery=false){
@@ -362,7 +418,8 @@ function clipSounds(seek=false){
     play(name,loop,volume/127,undefined,offset)
   }
   if(scene>=5&&(seek||progress===0)){
-    const wind=phase==='talk'&&((frame>=517&&frame<1063)||(frame>=1590&&frame<2137))
+    const f=soundtrackFrame()
+    const wind=phase==='talk'&&((f>=517&&f<1063)||(f>=1590&&f<2137))
     play(wind?'wind':'birds',true,wind?1:70/127,undefined,progress*.12)
   }
 }
@@ -377,7 +434,7 @@ function drawClip(target,index,k){
     f.draw(target,Math.min(k,f.count-1))
     return
   }
-  films.world.draw(target,0)
+  world(target,0)
   if(n===1){
     gfx.vulcan[0](target)
     drawHud(target,3,0)
@@ -409,7 +466,8 @@ function finish(won){
 function endClip(){
   if(phase==='gallery'){pause();return}
   if(scene===3)return finish(true)
-  if(scene===2)frame+=10
+  if(classic())frame=Math.min(frame+12,route().bg.length-1)
+  else if(scene===2)frame+=10
   else events=events.filter(([t,k])=>!([106,107].includes(k)&&frame-t>40))
   if(--lives===0)talk(6,()=>finish(false))
   else talk(5-lives,ride)
@@ -423,9 +481,11 @@ function age(id){
   return row?frame-row[0]:-1
 }
 function drawWorld(){
-  films.world.draw(ctx,frame)
-  if((frame<1000||frame>1063)&&(frame<2073||frame>2136))
+  world(ctx,frame)
+  const f=soundtrackFrame()
+  if((f<1000||f>1063)&&(f<2073||f>2136))
     gfx.vulcan[Math.floor(frame/3)%11](ctx)
+  if(classic())return
   const bird=frame-550,witch=frame-1650
   if(bird>=0&&bird<88)gfx.bird[Math.floor(bird/2)%8](ctx,4*bird-60,45)
   if(witch>=0&&witch<225)gfx.afskylia[0](ctx,350-2*witch,0)
@@ -454,10 +514,10 @@ function drawRide(){
   }
 }
 function advance(){
-  if(++frame>=2337)return clip(3)
-  mix.draw(frame)
-  if(frame===517||frame===594)play('crow')
-  if(frame===1670)play('scylla')
+  if(++frame>=(classic()?route().bg.length:2337))return clip(3)
+  mix.draw(soundtrackFrame())
+  if(!classic()&&(frame===517||frame===594))play('crow')
+  if(!classic()&&frame===1670)play('scylla')
   if(!state && queued){
     state=queued===1?6:7
     tick=0
@@ -472,15 +532,20 @@ function advance(){
     }
   }else if(++tick>=moves[state].length)state=tick=0
   const left=state===1||state===3,right=state===2||state===4
-  const hit=id=>age(id)>64&&age(id)<71
+  const hit=id=>classic()?age(id)===70:age(id)>64&&age(id)<71
   if((hit(104)&&left)||(hit(105)&&right)||(hit(106)&&!left&&!right))return clip(0)
   if(hit(107)&&!left)return clip(1)
-  for(const [begin,side] of bridges){
+  if(classic()){
+    const code=route().bg[frame]+1
+    if((code>=246&&code<=257&&!left)||(code>=342&&code<=353&&!right))return clip(2)
+  }else for(const [begin,side] of bridges){
     if(frame>begin && frame<begin+10 && (side?state!==side:state===1||state===2))return clip(2)
   }
   const pose=moves[state]?.[tick]
-  if((age(100)===70&&pose>=41&&pose<=43)||(age(101)===70&&pose>=26&&pose<=28)){
-    score+=100
+  const collect=id=>age(id)===70||(classic()&&age(id)>=61&&age(id)<70)
+  if((collect(100)&&pose>=41&&pose<=43)||(collect(101)&&pose>=26&&pose<=28)){
+    if(classic())events=events.filter(([t,k])=>k!==(left?100:101)||frame-t<61||frame-t>70)
+    score+=classic()?1500:100
     play('gold')
   }
   drawRide()
@@ -579,7 +644,7 @@ async function init(){
     const {loadGame}=await import('./collection.js')
     mix.init()
     updateMix()
-    other=await loadGame({game,ctx,pad,$,preload:name=>mix.preload(name),play,silence,overlay,finish:(won,points)=>{score=points;finish(won)},
+    other=await loadGame({game,ctx,pad,$,preload:name=>mix.buffers[name]?undefined:mix.preload(name),play,silence,overlay,finish:(won,points)=>{score=points;finish(won)},
       gallery:()=>{
         resetClock()
         mix.audio.resume()
@@ -591,10 +656,12 @@ async function init(){
       },
       stopGallery:()=>{if(!paused)pause()},
       paused:()=>paused})
+    await prepareVersion()
     pad.keypad()
     if(query.has('seed'))$('seed').value=Number(query.get('seed'))>>>0
     select(Number(query.get('mode'))===1?1:0)
     menu()
+    $('version').disabled=false
     $('start').disabled=false
     if(query.has('play'))start()
     requestAnimationFrame(loop)
@@ -603,6 +670,7 @@ async function init(){
   pad.keypad()
   ;({tracks,moves}=await (await fetch('skate.json')).json())
   await Promise.all([
+    prepareVersion(),
     mix.load([...cues.flat().map(cue=>cue[1]),'onboard','crow','scylla','gold','toside']),
     ...['world',...clips.map(c=>c[0]).filter(Boolean)].map(async k=>films[k]=await film(k)),
     ...['startup','arrows','score','bird','afskylia','vulcan','hugoboard','hugotalk',...Object.values(objects).flat()].map(async k=>gfx[k]=await sprites(k)),
@@ -623,6 +691,7 @@ async function init(){
   if(query.has('seed'))$('seed').value=Number(query.get('seed'))>>>0
   select(Number(query.get('mode'))===1?1:0)
   menu()
+  $('version').disabled=false
   $('start').disabled=false
   if(query.has('play'))start()
   requestAnimationFrame(loop)

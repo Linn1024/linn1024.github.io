@@ -217,12 +217,13 @@ function dive(cpu,hook,dos){
 
 function flight(mode,next,descent){
  let elapsed=0
+ const lastFrame=(descent?.sky.count??1537)-2
  const delay=(min,extra)=>40*(min+Math.floor(next()*extra/32767))
  const birdTime=()=>delay(mode?100:200,200)
  let bird=birdTime()
  return {
   paint(ctx,file){
-   if(file==='skyback'&&ctx)descent.sky.draw(ctx,Math.min(1535,Math.floor(elapsed/40)))
+   if(file==='skyback'&&ctx)descent.sky.draw(ctx,Math.min(lastFrame,Math.floor(elapsed/40)))
    return ['skyback','skies','map0','maphugo'].includes(file)
   },
   random(pc){
@@ -237,6 +238,18 @@ function flight(mode,next,descent){
   },
   install(cpu,hook){
    const {W4,R4}=cpu
+   // 108B keeps all three lives (21332), drawing only reserves (21E26).
+   // Platin subtracts one at startup, then ends at zero (2D12D).
+   hook(0x2d329,run=>{
+    const lives=cpu.edi+0x1c70
+    W4(lives,R4(lives)+1)
+    return run()
+   })
+   hook(0x2c6f0,run=>{
+    const lives=cpu.ecx+0x1c70,total=R4(lives)
+    W4(lives,Math.max(0,total-1))
+    try{return run()}finally{W4(lives,total)}
+   })
    hook(0x2ac60,run=>{
     const p=cpu.ecx
     if(!elapsed){
@@ -250,7 +263,7 @@ function flight(mode,next,descent){
     elapsed+=R4(p+0x1cf8)
     W4(p+0x1dbc,60000);W4(p+0x1dc0,60000)
     if(elapsed>=52000)for(const offset of [0x1db8,0x1dc8,0x1dc4])W4(p+offset,60000)
-    if(elapsed>=61440){this.landed=true;this.points=R4(p+0x1c74)}
+    if(elapsed>=lastFrame*40){this.landed=true;this.points=R4(p+0x1c74)}
     return run()
    })
    hook(0x26e4a,run=>{W4(cpu.esi+0x1d40,60000);W4(cpu.esi+0x1de4,0x7fffffff);return run()})

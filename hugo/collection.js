@@ -77,6 +77,9 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 const keys={ArrowLeft:4,ArrowRight:6,ArrowUp:8,ArrowDown:2,Enter:5,KeyA:4,KeyD:6,KeyW:8,KeyS:2}
 export async function loadGame(api){
   const {game,ctx,$,play,silence,overlay}=api
+  // The Stones gate accepts Return or phone key 0, not the usual fire key 5.
+  const keyNumber=code=>game==='stones'&&(code==='Enter'||code==='NumpadEnter')?0:
+    keys[code]??Number(code.replace(/^(Digit|Numpad)/,''))
   const translated=['mountain','train','plane','forest','scuba','lumberjack','icecavern','labyrinth'].includes(game)
   const engine=await import(translated?'./gold.js':game==='rope'||game==='key'||game==='witch'?'./final_engine.js':
     ['river','minetrack','stones','swamp'].includes(game)?'./wild_engine.js':'./platin_engine.js')
@@ -414,10 +417,10 @@ export async function loadGame(api){
       else resume()
     },
     release(code){
-      if(session)session.io.release(code===undefined?undefined:keys[code]??Number(code.replace(/^(Digit|Numpad)/,'')))
+      if(session)session.io.release(code===undefined?undefined:keyNumber(code))
     },
     key(code,paused,repeat){
-      const n=keys[code]||Number(code.replace(/^(Digit|Numpad)/,''))
+      const n=keyNumber(code)
       if(!Number.isInteger(n)||n>9||n<0||(!n&&!engine&&!['river','minetrack','plane'].includes(game)))return false
       if(!paused&&!script&&!repeat){
         if(session)session.key(n,true)

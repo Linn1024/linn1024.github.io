@@ -14,7 +14,7 @@ const plans={
  minetrack:['', '462','intro','007-01','end_good','007-09','vogn','score','','intoloft intobar end_bad'],
  swamp:['Прыгайте через ямы и пригибайтесь под птицами и летучими мышами. Запомните два голоса животных. У ворот выберите их по порядку кнопками 1–6.', '82','introspeak','020-01','endgate','020-13','bg_birds','scoretal','mud bird sack bat water','mudhul bird_crash bat1 mlhul_wave'],
  river:['', '465','talk','030-01','outro','outro','ambience','items','','rockf whirlanim1 deadend1'],
- stones:['Перепрыгивайте между дорожками, избегайте лавы и сетей. Запомните два знака в книге совы. У ворот вращайте колесо стрелками и подтверждайте верхний знак клавишей Enter.', '46','hugoind_04','029-01','hugoud_01',null,'rulle2-lp','hugoscore','lava sack net lava sign','stenrammersekvensa netsekvens stenskreda2'],
+ stones:['Перепрыгивайте между дорожками, избегайте лавы и сетей. Запомните два знака в книге совы. У ворот вращайте колесо стрелками и подтверждайте верхний знак кнопкой 0 или Enter.', '46','hugoind_04','029-01','hugoud_01',null,'rulle2-lp','hugoscore','lava sack net lava sign','stenrammersekvensa netsekvens stenskreda2'],
  applejack:['Двигайтесь под яблоней и ловите яблоки до окончания сбора.', '46','intro1','015-01','outro','015-05','mainmusic',null,'apple','preoutro'],
  magich:['Запомните, где спрятан шарик. Следите за перестановками и выберите напёрсток клавишами 1, 2 или 3.', '456','hugoface','016-01','hugoface','016-04','fugle-lp','numbers','cup','hugoface']
 }

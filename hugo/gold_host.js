@@ -138,7 +138,7 @@ export function host(t){
    }else ttl=1
   },
   before(state){
-   state.fill(0,0,400)
+   state.fill(0,0,t.game==='stones'?512:400)
    if(key>=0){state[code]=1;state[key===0?0x52:code&255]=1;state[key===0?11:key+1]=1}
    now=draws
    speech?.advance(ms)

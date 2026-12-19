@@ -31,6 +31,7 @@ export function gold(t){
  const handles={},names={},methods={}
  function handle(id){
   if(handles[id])return handles[id]
+  if(game==='stones'&&id==='state')return handles[id]=alloc(16+512)
   const ptr=alloc(512),table=alloc(256)
   names[ptr]=id
   W4(ptr,table);W4(ptr+4,ptr+400);W4(ptr+404,-4)
@@ -13154,7 +13155,7 @@ export function gold(t){
  // Offline scene builder uses the same entry routines as a live collision.
  if(game==='lumberjack')t.bindScenes?.({branch:()=>run(0x34590),spell:()=>run(0x344a0)})
  if(game==='stones')t.bindScenes?.({loadGate:()=>run(0x31050)})
- const state=bytes.subarray(handle('state')+16,handle('state')+480)
+ const state=bytes.subarray(handle('state')+16,handle('state')+16+(game==='stones'?512:464))
  return {key:io.key,get ms(){return io.ms},step(){if(io.ended)return;frame++;io.before(state);if(!(run(tick)&255))io.settings.StartName||='Menu';io.after()},io,root,bytes,R4,W4,names}
 }
 

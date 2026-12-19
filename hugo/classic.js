@@ -43,9 +43,27 @@ export function classicRules(game,mode,seed,descent){
  }
  const course=[]
  if(game==='sledge'){
+  // 108B FA70 and F9B1 reserve 44 steps between throws, including
+  // the opening stretch. Reroll the object, keeping its position.
+  let lastBeaver=80,skier
   for(let at=30;(at+=(mode?18:32)+next()%(mode?14:26))<1475;){
-   const v=next()%1000
-   course.push({at,type:v<485?4:v<640?1:v<710?0:v<825?2:3,value:v<410?100:v<455?500:0})
+   let v
+   do{v=next()%1000}while(v>=825&&at-lastBeaver<44)
+   const item={at,type:v<485?4:v<640?1:v<710?0:v<825?2:3,value:v<410?100:v<455?500:0}
+   if(item.type===3){
+    item.previous=skier
+    skier=item
+    lastBeaver=at
+   }
+   course.push(item)
+  }
+  for(const item of course){
+   if(!item.previous)continue
+   // E72C chooses whether the same skier stays for another throw.
+   // Never start a second 81-frame film while the first is visible.
+   const gap=item.at-item.previous.at
+   if(gap>=Math.max(81,66+next()%50))item.previous=null
+   else item.previous.stays=true
   }
  }
  return {
@@ -138,6 +156,11 @@ export function classicRules(game,mode,seed,descent){
      const contact=[10,15,17,57,14],miss=[13,19,22,63,14]
      const films=['adda_fix','dyna_fix','snowman_fix','beavkast_fix','sack_fix']
      const lengths=[23,20,51,81,14],lead=mode?12:25
+     // Let the final sprite leave the screen before the ramp.
+     const finish=course.reduce((end,{at,type})=>{
+      const start=at+contact[4]-contact[type]+1
+      return Math.max(end,start+lengths[type]-1,type===0?start-lead+37:0)
+     },1500)
      const {io}=cpu
      // Use the sack as the time reference. Film lengths never change
      // the distance between two entries on the 108B course.
@@ -159,7 +182,7 @@ export function classicRules(game,mode,seed,descent){
      })
      hook(0x2145b,()=>{
       const p=cpu.esi
-      if(distance>=1500&&index===course.length)return 0x4214c1
+      if(distance>=finish&&index===course.length)return 0x4214c1
       W4(p+0x94,81)
       W4(p+0x88,38)
       W4(p+0x1c,6)
@@ -174,11 +197,29 @@ export function classicRules(game,mode,seed,descent){
        const item=course[i],type=item.type
        const k=age(item)+contact[type]-1
        if(item.failed)continue
-       if(type===3&&k>=0&&k<54)skiing=true
-       if(type===0&&k>=-lead&&k<=0){
-        if(k===-lead)this.warnBird()
-        if(i===index)W4(p+0x88,37+k)
-        else io.paint('signadda_fix',37+k)
+       if(type===3){
+        // One skier: after frame 66 coast on 17..22, then throw
+        // again from frame 23 (108B 6451). No second entrance.
+        if(item.stays&&k>66)continue
+        if(item.previous&&!item.previous.failed&&k<23){
+         const since=age(item.previous)+contact[3]-1-67
+         if(since>=0){
+          io.paint(films[type],17+since%6)
+          skiing=true
+         }
+         continue
+        }
+        if(k>=0&&k<54)skiing=true
+       }
+       if(type===0){
+        // The sign starts at the left edge and keeps moving after
+        // the bird enters. Its frame is independent of the input timer.
+        const sign=k+lead
+        if(sign===0)this.warnBird()
+        if(sign>=0&&sign<38)io.paint('signadda_fix',sign)
+        if(i===index&&k<0&&k+1===contact[0]-R4(p+0x9c)){
+         W4(p+0x8c,1);W4(p+0x6c,2);W4(p+0x70,5)
+        }
        }
        if(k<0||k>=lengths[type])continue
        if(i!==index){
@@ -199,7 +240,7 @@ export function classicRules(game,mode,seed,descent){
       beaver=skiing
       return 0x4214c1
      })
-     hook(0x21b58,run=>distance<1500||index<course.length?0x421ba5:run())
+     hook(0x21b58,run=>distance<finish||index<course.length?0x421ba5:run())
      for(const a of [0x21715,0x21923])hook(a,()=>{
       W4(cpu.esi+0x1c,6);W4(cpu.esi+0x84,0)
       return a===0x21715?0x421a41:0x42199b

@@ -10,15 +10,21 @@ const names={
   labyrinth:'Лабиринт',icecavern:'Ледяная пещера',forest:'Лес',logbridge:'Мост',nimbus:'Мотоцикл',
   parachute:'Парашют',dolmen:'Пещера',train:'Поезд',balloon:'Полёт на шаре',plane:'Самолёт',
   sledge:'Санки',mountain:'Серпантин',cliffhanger:'Скалолаз',skate:'Скейт',snowboard:'Сноуборд',minetrack:'Шахта',
-  rope:'Верёвки',key:'Ключи',witch:'Ведьма',applejack:'Яблочный урожай',magich:'Напёрстки'
+  rope:'Верёвки',key:'Ключи',witch:'Ведьма',applejack:'Яблочный урожай',gifts:'Подарки',magich:'Напёрстки'
 }
 const query=new URLSearchParams(location.search)
+// Preserve links from when Gifts was an Applejack variant.
+if(query.get('game')==='applejack'&&query.get('version')==='gifts'){
+  query.set('game','gifts')
+  query.delete('version')
+  history.replaceState(null,'','?'+query+location.hash)
+}
 const requested=query.get('game')
 const legacy=query.get('edition')
 const game=Object.hasOwn(names,requested)?requested:legacy==='platin'?'snowboard':legacy==='wild'?'minetrack':'skate'
-const finals=['rope','key','witch','applejack','magich']
+const finals=['rope','key','witch','applejack','gifts','magich']
 const finale=finals.includes(game)
-const gifts=game==='applejack'&&query.get('version')==='gifts'
+const gifts=game==='gifts'
 const preference='hugo.final'
 const library=$('library')
 function pageWidth(){
@@ -65,11 +71,10 @@ $('allGames').onclick=()=>{
 }
 document.querySelector('main small').hidden=!finale
 for(const id of finals)$('final').add(new Option(names[id],id))
-$('final').add(new Option('Подарки','gifts'))
 let other
 $('finalChoice').hidden=finale
 const savedFinal=localStorage.getItem(preference)??localStorage.getItem('hugo.final.platin')??localStorage.getItem('hugo.final.wild')
-$('final').value=savedFinal===''||savedFinal==='gifts'||finals.includes(savedFinal)?savedFinal:'random'
+$('final').value=savedFinal===''||finals.includes(savedFinal)?savedFinal:'random'
 $('final').onchange=()=>localStorage.setItem(preference,$('final').value)
 document.title=names[game]+' · Позвоните Кузе'
 document.querySelector('h1').textContent=names[game]
@@ -208,22 +213,7 @@ function overlay(title,action=''){
   $('resume').textContent=action
 }
 const versionKey='hugo.version.'+game
-if(game==='applejack'){
-  $('versions').hidden=false
-  $('compare').hidden=true
-  $('version').replaceChildren(new Option('Яблочный урожай','late'),new Option('Подарки','gifts'))
-  $('version').value=gifts?'gifts':'late'
-  $('version').onchange=()=>{
-    query.delete('play')
-    query.set('version',$('version').value)
-    location.search=query
-  }
-  if(gifts){
-    document.title='Подарки · Позвоните Кузе'
-    document.querySelector('h1').textContent='Подарки'
-    document.querySelector('.tabs').hidden=true
-  }
-}
+if(gifts)document.querySelector('.tabs').hidden=true
 const classic=()=>!!profiles[game]&&$('version').value==='classic'
 const route=()=>historic[mode]
 const world=(target,i)=>classic()&&films.old?films.old.draw(target,route().bg[Math.min(i,route().bg.length-1)]):films.world.draw(target,i)
@@ -285,9 +275,6 @@ function select(n){
       : 'Следующее препятствие игра выбирает по ходу спуска. Награда выпадает при подборе мешка — 50 или 100 очков. За бобра — 100 очков.'
     note+=' Иногда мешок пуст.'
   }
-  if(game==='applejack')note=gifts
-    ?other?.rule??''
-    :'В меню «Версия» можно выбрать зимнюю игру «Подарки».'
   $('versionNote').textContent=note
   $('variant').textContent=fixed?'Фиксированная трасса':game==='skate'?'Вариант '+(1+variant())+' из 2':''
 }
@@ -489,10 +476,6 @@ function finish(won){
     const next=choice==='random'?finals[Math.floor(Math.random()*finals.length)]:choice
     const url=new URL(location.href)
     url.search=new URLSearchParams({game:next,points:score,seed:$('seed').value,mode,play:1})
-    if(next==='gifts'){
-      url.searchParams.set('game','applejack')
-      url.searchParams.set('version','gifts')
-    }
     location.assign(url)
     return
   }

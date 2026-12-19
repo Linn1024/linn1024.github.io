@@ -8,7 +8,7 @@ const hints={
   snowboard:{pile:'45604560'},parachute:{pile:'465465'},stones:{hugopile:'460460'},
   swamp:{arrows:'8822'},minetrack:{arrows:'446622'},nimbus:{objbuttons:'445566'},
   dolmen:{buttons:'0 234 6 89','buttons-hi':'0 234 6 89'},logbridge:{buttons:'886622','buttons-alt':'886622'},
-  applejack:{key_left:'44',key_right:'66'}
+  applejack:{key_left:'44',key_right:'66'},gifts:{key_left:'44',key_right:'66'}
 }
 const codes={'←':'ArrowLeft','→':'ArrowRight','↑':'ArrowUp','↓':'ArrowDown','Пробел':'Space',Enter:'Enter'}
 const digits={'4':'ArrowLeft','6':'ArrowRight','8':'ArrowUp','2':'ArrowDown'}

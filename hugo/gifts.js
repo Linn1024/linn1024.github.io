@@ -52,9 +52,9 @@ export async function loadGame(api){
   step=steps({assets,sound,random,paint,audio:quiet?()=>{}:audio})
  }
  function preview(){
-  $('versionNote').textContent=rule
+  description.textContent=instructions
   init(1,true)
-  for(let i=0;i<237;i++){commands=[];step(0)}
+  for(let i=0;i<301;i++){commands=[];step(0)}
   render()
  }
  function start(mode,s,points){
@@ -111,11 +111,11 @@ export async function loadGame(api){
   render()
   if(end){
    count=step.read(0xa0)
-   $('versionNote').textContent='В мешке '+count+' из 20 подарков. Нажми Enter, чтобы перейти к итоговому счёту.'
+   description.textContent='В мешке '+count+' из 20 подарков. Нажми Enter, чтобы перейти к итоговому счёту.'
    silence();pad.reset();t=0;endFrame()
   }
  }
- const rule='Чёрные коробки занимают место в корзине, но очков за них не дают.'
+ const description=document.querySelector('aside p')
  const total=document.createElement('select')
  total.id='take'
  total.setAttribute('aria-label','Сколько подарков в мешке')
@@ -127,7 +127,7 @@ export async function loadGame(api){
   $('seek').max=duration-1
   endFrame()
  }
- document.querySelector('aside p').textContent='Лови подарки в корзину стрелками ← и →. Когда вагонетка остановится, подойди к краю и ещё раз нажми стрелку в её сторону. В корзину помещаются три подарка.'
+ const instructions='Лови подарки в корзину стрелками ← и →. Когда вагонетка остановится, подойди к краю и ещё раз нажми стрелку в её сторону. В корзину помещаются три подарка. Чёрные коробки очков не дают.'
  document.querySelector('.keys').innerHTML='<kbd>←</kbd> <kbd>→</kbd> <kbd>Пробел</kbd> Пауза'
  document.querySelector('#gallery h2 span').textContent='01'
  renderGroups($('cards'),[{title:'Финал',cards:['Мешок подарков']}],name=>{
@@ -136,7 +136,7 @@ export async function loadGame(api){
   button.onclick=replay
   return button
  })
- return {preview,start,update,key,release,rule,interval:()=>interval,setVersion(){},
+ return {preview,start,update,key,release,interval:()=>interval,setVersion(){},
   redraw(){if(t<0)render();else show()},
   atEnd:()=>gallery&&t===duration-1,replay,
   seek(i){

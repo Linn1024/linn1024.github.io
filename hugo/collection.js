@@ -93,6 +93,21 @@ export async function loadGame(api){
       recorded.push(...goldGallery({game:name,ctx,graphics,movies,sync,audio,sound,loops,durationMs,showArrows:true},table).cards)
     }
   }
+  // Each alternative is a complete take with its own animation clock and audio.
+  const variants=new Map()
+  if(['applejack','balloon','cliffhanger','icecavern','labyrinth','logbridge','magich','parachute','river','stones','witch'].includes(game)){
+    const {goldGallery}=await import('./gold_gallery.js')
+    const table=await (await fetch('./'+game+'_takes.json')).json()
+    const cards=galleryData?.cards??recorded
+    const resources={game,ctx,graphics,movies,sync,audio,sound,loops,durationMs,showArrows:true}
+    for(const [title,scenes] of Object.entries(table)){
+      const options=scenes.map(scene=>goldGallery(resources,{[title]:scene}).cards[0][1])
+      const base=cards.find(c=>c[0]===title)
+      if(base)options.unshift(base[1])
+      else cards.push([title,options[0]])
+      if(options.length>1)variants.set(title,options)
+    }
+  }
   const preview=new Image()
   if(preview){
     preview.src='./previews/gold/'+game+'.png?v=18e56a5-2'
@@ -272,14 +287,29 @@ export async function loadGame(api){
     action.groups=groupScenes(game,action.cards,recorded)
     action.cards=action.groups.flatMap(g=>g.cards)
   }
-  function open(card){
+  const selector=document.createElement('select')
+  selector.id='take'
+  selector.setAttribute('aria-label','Вариант реплики')
+  selector.hidden=true
+  $('back').before(selector)
+  selector.onchange=()=>open(current,selector.selectedIndex)
+  let selected=0
+  function open(card,index=0){
     api.pad?.reset()
     session=null
     api.gallery()
     gallery=true
     current=card
-    sequence(card[1],api.stopGallery)
-    $('seek').max=duration()-1
+    selected=index
+    const options=variants.get(card[0])
+    selector.hidden=!options
+    if(options){
+      selector.replaceChildren(...options.map((_,i)=>new Option('Реплика '+(i+1)+' из '+options.length,String(i))))
+      selector.selectedIndex=index
+    }
+    const parts=options?.[index]??card[1]
+    $('seek').max=parts.reduce((n,p)=>n+p.length,0)-1
+    sequence(parts,api.stopGallery)
     $('screen').scrollIntoView({block:'center'})
   }
   setup()
@@ -346,6 +376,16 @@ export async function loadGame(api){
     if(sample.soundtrack)sample.draw(frame,true)
     else sample.draw(frame)
     canvas.getContext('2d').drawImage(ctx.canvas,0,0)
+    const options=variants.get(card[0])
+    if(options){
+      const count=options.length+' реплики'
+      button.dataset.variants=options.length
+      button.setAttribute('aria-description',count+'. Выбор в плеере')
+      const badge=document.createElement('span')
+      badge.className='takes-badge'
+      badge.dataset.label=count
+      canvas.after(badge)
+    }
     button.onclick=()=>open(card)
     if(card[3])button.dataset.recorded='true'
     return button
@@ -394,6 +434,6 @@ export async function loadGame(api){
       }else{tick++;action.step();if(!script)action.draw()}
     },
     seek(n){position=n;paintScene(true)},
-    atEnd:()=>gallery&&position+1>=duration(),replay:()=>open(current)
+    atEnd:()=>gallery&&position+1>=duration(),replay:()=>open(current,selected)
   }
 }

@@ -21,6 +21,8 @@ function section(title){
 }
 function recordedSection(game,title){
   if(game==='parachute'&&title==='Катапульта')return 0
+  if(['В воду','В луже','Марионетка','Опасная работа'].includes(title))return 1
+  if(['Идём на посадку','Вперёд!','Подсказка'].includes(title))return 3
   if(game==='stones'&&title==='Неверный ответ')return 4
   if(section(title)!==1)return section(title)
   if(collisions[game]?.includes(title)||['Камнепад','Горгулья','Огонь','Динамит','Удар слева','Удар справа','Молния','Встреча с птицей','Взрыв','В тумане','Снежок','Лавина','Открытая бочка','Камень 1','Камень 2','Камень 3','Водоворот','Тупик'].includes(title))return 1
@@ -56,10 +58,10 @@ export function goldGroups(cards){
   const groups=sections.map(title=>({title,cards:[]}))
   for(const card of cards){
     const title=card[0]
-    const group=['Потеря жизни','Последний шанс','Игра окончена'].includes(title)?3:
+    const group=['Потеря жизни','Последний шанс','Игра окончена','Ожидание'].includes(title)?3:
       ['Перед стартом','Перед отправлением','У подножия','Погружение','Взлёт','Начало пути','В пещере','В шахте','С причала'].includes(title)?0:
       ['Конец пути','Финиш','Вершина','На берегу','Выход из леса','Сокровища','Люк'].includes(title)?4:
-      ['Ворота','Выход из шахты'].includes(title)?2:1
+      ['Ворота','Выход из шахты','У финиша'].includes(title)?2:1
     groups[group].cards.push(card)
   }
   return groups.filter(group=>group.cards.length)

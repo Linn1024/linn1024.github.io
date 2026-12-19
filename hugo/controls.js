@@ -1,6 +1,6 @@
 // Order is the sprite frame order, including pressed states.
 const hints={
-  skate:{arrows:'4646'},plane:{pile:'460460'},mountain:{arrows:'448866'},
+  skate:{arrows:'4646'},plane:{pile:'460460'},mountain:{arrows:'448899'},
   lumberjack:{pile:'6446'},scuba:{pile:'86248624'},forest:{arrows:'88228'},
   icecavern:{pile:'82648264',slutpile:'1231231'},labyrinth:{pile:'4684',gulepile:'468'},
   witch:{pile:'48624862'},key:{knapper:'12369'},cliffhanger:{leftarrow:'444',rightarrow:'666',uparrow:'888'},
@@ -62,14 +62,32 @@ export function controls(game,canvas,active,press,release){
   function keypad(){
     for(const label of document.querySelectorAll('.keys kbd')){
       const name=label.textContent
+      if(name==='Пробел'){
+        const group=document.createElement('span')
+        group.className='pause-key'
+        label.before(group)
+        group.append(label,label.nextSibling)
+      }
       const range=name.match(/^1–(\d)$/)
       const names=range?Array.from({length:+range[1]},(_,i)=>String(i+1)):[name]
       label.replaceWith(...names.map(text=>{
         const button=document.createElement('button')
         button.type='button'
         button.className='control'
-        button.textContent=text
         const code=codes[text]||'Digit'+text
+        // Keep the TV number beside its direction, including the two separate
+        // lift commands and the diagonal shortcut in Mountain.
+        const arrow=game==='mountain'&&text==='9'?'↗':
+          game==='dolmen'&&text==='9'?'⇧':game==='dolmen'&&text==='3'?'⇩':''
+        const digit=Object.keys(digits).find(n=>digits[n]===code)
+        button.textContent=arrow||text
+        button.dataset.code=code
+        if(arrow||digit){
+          const number=arrow?text:digit
+          button.dataset.number=number
+          button.title=(arrow||text)+' · '+number+(game==='mountain'&&text==='9'?' или →':'')
+          button.setAttribute('aria-label',button.title)
+        }
         bind(button,()=>code)
         button.onclick=e=>{
           if(e.detail===0&&active()){press(code);release(code)}

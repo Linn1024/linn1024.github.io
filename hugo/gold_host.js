@@ -11,6 +11,8 @@ export function host(t){
  const arrows=new Set(['pile','arrows','hugopile','slutpile'])
  const mapping={4:0x14b,6:0x14d,8:0x148,2:0x150,5:0x4c,0:0xb}
  const buttons={Right:6,Left:4,Up:8,Down:2,Fire:5,Map:0,Action1:5,Action3:0}
+ // Dolmen has distinct controls for calling the lift and riding it.
+ if(t.game==='dolmen')Object.assign(buttons,{Action1:9,Action2:3})
  let ms=40,code=0,key=-1,ttl=0,ended=false,draws=0,now=0
  let film=null,finalResult
  const forest=t.game==='forest'

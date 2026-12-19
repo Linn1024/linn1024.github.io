@@ -5,7 +5,7 @@ import {bridge} from './bridge.js'
 const plans={
  snowboard:['На спуске меняйте полосу, собирайте мешки и объезжайте снежки. На развилке следите за направлением. Цельтесь в снеговика стрелками и бросайте снежки клавишей 5.', '456','startbaggrund','021-01','hugostop','021-05','sne-sus2-st-lp','tal','ball bag ball ramp ball turn snowfight','diebeav wrongw'],
  balloon:['Стрелка ↑ поднимает шар над скалами, ↓ опускает под шипами. Выбранная высота сохраняется.', '82','intro','018-01','outro','018-16','susen','scoretal','low high low low high','overlaegger underlaegger'],
- dolmen:['Нажмите ← или → в сторону мешка. Одно нажатие выбирает проход. Собирайте мешки, избегайте черепов и пригибайтесь перед драконом.', '462','intro','019-01','outro','019-09','ddrypx','numbers','skull skull dragon skull dragon','death-by-skull death-by-dragon death-by-water'],
+ dolmen:['Выбирайте проход стрелками ← и →. У подъёмника следите за цифрами на стрелках. Кнопки 3 и 9 управляют кабиной, 2 и 8 задают направление. Нажмите 0, чтобы открыть карту.', '462','intro','019-01','outro','019-09','ddrypx','numbers','skull skull dragon skull dragon','death-by-skull death-by-dragon death-by-water'],
  nimbus:['Перестраивайтесь между полосами. Перепрыгивайте камни, отпугивайте козу гудком и пополняйте бак.', '4685','csintrotale','022-01','bgslut',null,'mc_motor','objscorenumber','rock bag goat fuel rock goat fuel','csstendoed csgeddoed cshugovaelter'],
  cliffhanger:['Стрелками ← и → выберите безопасную дорожку и нажмите ↑ до конца отсчёта. На каждом участке нужен новый подъём.', '468','introback','027-01','outro',null,'wind_lp','nums','hole sack flame snake sack dynamite goat','stonedie flamedie gargdie dynadie goatdiev timesup'],
  parachute:['Облетайте тучи и красные шары с бомбами. Ловите мешки. Перед птицей или самолётом поджимайте ноги кнопкой 5.', '465','katapult','025-01','land','025-05','46!suuus','numbers','cloud bag bird bag bomb bag plane','hugolyn waterdeath burn240'],
@@ -19,6 +19,16 @@ const plans={
  magich:['Запомните, где спрятан шарик. Следите за перестановками и выберите напёрсток клавишами 1, 2 или 3.', '456','hugoface','016-01','hugoface','016-04','fugle-lp','numbers','cup','hugoface']
 }
 const arrows={4:'←',6:'→',8:'↑',2:'↓',5:'5'}
+// Include controls for later phases, even if the menu preview never shows them.
+const panelKeys={
+ dolmen:['←','→','↑','9','↓','3','0'],
+ balloon:['←','↑','↓','→','0'],
+ magich:['1','2','3'],
+ stones:['←','→','0','Enter'],
+ swamp:['↑','↓','1–6'],
+ snowboard:['←','5','→','0'],
+ parachute:['←','→','5','0']
+}
 export const editions=Object.fromEntries(Object.keys(plans).map(game=>[game,create]))
 function create(t){
  const {game:g,ctx,at,sprite,movie,part,cut,count,rand,add,sound,text,clamp}=t
@@ -602,7 +612,7 @@ function create(t){
   }
   status()
  }
- return {description,reactions,keys:g==='magich'?['1','2','3']:buttons.split('').map(n=>arrows[n]).concat(g==='stones'?['Enter']:g==='swamp'?['1–6']:[]),intro,cards,key,draw,step,
+ return {description,reactions,keys:panelKeys[g]??buttons.split('').map(n=>arrows[n]),intro,cards,key,draw,step,
   reset(){if(!gate){lane=1;alt=0;gas=36;climbing=false;glide=avoid=0;picked=false;f=pressed=until=dir=0}},
   ambience(){
    if(gate)return

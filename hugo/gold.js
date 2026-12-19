@@ -165,7 +165,16 @@ export function gold(t){
    }
    case 0x55906:return ok(0,ecx)
    case 0x65230:return ok(0,io.clock)
-   case 0x55888:return ok(2,t.sync?.[file]?.[b]??(t.sync?.[file]?0:b<32?1:0))
+   case 0x55888:{
+    // Ice Cavern opens with start_snak (+a8), but the intro loop at
+    // 447b7e reads the first death's track (+ac) from its second draw.
+    const intro=game==='icecavern'&&R4(esp)===0x447b83
+    const track=intro?'009-01':file
+    const poses=t.sync?.[track]
+    // Keep the original phase boundary while holding the closed mouth.
+    if(intro&&b>=poses.length&&b<t.sync[file].length)return ok(2,12)
+    return ok(2,poses?.[b]??(poses?0:b<32?1:0))
+   }
    case 0x59720:fp[0]=Math.acos(fp[0]);return ok()
    case 0x1000:return ok(0,alloc(a))
    case 0x1010:case 0x55820:case 0x5588e:return ok()

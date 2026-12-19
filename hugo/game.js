@@ -1,3 +1,4 @@
+import {controls} from './controls.js'
 import {goldGroups,renderGroups,sceneButton} from './scene_groups.js'
 import {film,sprites,bytes,SkateMix,soundGroup} from './media.js'
 
@@ -36,7 +37,7 @@ function showGames(book){
     link.href='?game='+id+'&edition='+book
     link.textContent=title
     const img=new Image()
-    img.src='previews/gold/'+id+'.png'
+    img.src='previews/gold/'+id+'.png?v=18e56a5-2'
     img.alt=''
     link.prepend(img)
     if(finals.includes(id))link.classList.add('bonus')
@@ -85,7 +86,7 @@ const clips=[
 ]
 const gfx={},films={}, voices={}, sounds=new Set()
 let tracks,moves,mode=0,phase='menu',paused=false,muted=false,frame=0,score,lives,events
-let state,tick,queued=0,scene,progress,after,previous=0,elapsed=0,voice,voiceLength
+let state,tick,queued=0,scene,progress,after,previous=0,elapsed=0
 
 const groups=[
   ['master','Общая громкость'],
@@ -105,7 +106,7 @@ function updateMix(){
     mix.master.gain.value=muted?0:volumes.master
     for(const [key,bus] of Object.entries(mix.buses))bus.gain.value=volumes[key]
   }
-  for(const a of sounds)applyVolume(a)
+  for(const a of sounds)if(!a.source)applyVolume(a)
   if(preview)applyVolume(preview)
 }
 function makeAudio(name,volume,group){
@@ -166,9 +167,15 @@ $('resetMix').onclick=()=>{
   }
 }
 $('mixer').ontoggle=e=>{if(e.newState==='closed')stopSample()}
-function play(name,loop=false,volume=1,group){
+function play(name,loop=false,volume=1,group,offset=0){
+  if(mix.buffers[name]){
+    const cue=mix.cue(name,loop,volume,offset,a=>sounds.delete(a),group)
+    sounds.add(cue)
+    return cue
+  }
   const a=makeAudio(name,volume,group)
   a.loop=loop
+  if(offset)a.currentTime=offset
   sounds.add(a)
   a.stop=()=>{a.pause();sounds.delete(a)}
   a.onended=()=>sounds.delete(a)
@@ -177,7 +184,7 @@ function play(name,loop=false,volume=1,group){
 }
 function silence(){
   mix.stop()
-  for(const a of sounds)a.pause()
+  for(const a of sounds)a.stop()
   sounds.clear()
 }
 $('sound').onclick=()=>{
@@ -213,6 +220,7 @@ $('another').onclick=()=>{
 }
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('screen').requestFullscreen()
 function menu(){
+  pad.reset()
   silence()
   phase='menu'
   paused=false
@@ -229,6 +237,7 @@ function start(){
   if(phase!=='menu')return menu()
   if(!$('seed').reportValidity())return
   if(other){
+    mix.audio.resume()
     phase='other'
     $('settings').disabled=true
     $('start').textContent='Завершить игру'
@@ -264,20 +273,28 @@ function introStep(){
   }
   paintIntro()
 }
+// Gold 0x43b456 / 0x43b5f4 consumes one OOS byte per 120 ms,
+// followed by a neutral pose. With one life left Hugo knocks first.
+const knockPoses=[11,11,11,14,15,14,15,14,11,11]
+function talkPose(n,k){
+  if(n===4){
+    if(k<knockPoses.length)return knockPoses[k]
+    k-=knockPoses.length
+  }
+  return (voices[n][k]||12)-1
+}
 function talk(n,next){
   silence()
   phase='talk'
   progress=0
+  scene=n===6?7:n+2
   after=next
-  voice=voices[n]
-  voiceLength=Math.ceil(voiceSeconds[n]*25)
-  play('011-0'+n)
+  clipSounds()
   paintTalk()
 }
 function paintTalk(){
   films.world.draw(ctx,Math.min(frame,2338))
-  const k=voice[Math.min(voice.length-1,Math.floor(progress*voice.length/voiceLength))]
-  gfx.hugotalk[k-1]?.(ctx)
+  gfx.hugotalk[talkPose(clips[scene][3],progress)](ctx)
   drawHud()
 }
 function ride(){
@@ -288,6 +305,8 @@ function ride(){
   drawRide()
 }
 function clip(index,gallery=false){
+  pad.reset()
+  if(gallery)mix.audio.resume()
   paused=false
   overlay('')
   scene=index
@@ -304,7 +323,7 @@ function clip(index,gallery=false){
 // World and finish use 40 ms, crash reels 80 ms, dialogue 120 ms.
 function interval(){
   if(phase==='other')return other.interval()
-  if(phase==='intro')return 120
+  if(phase==='intro'||phase==='talk'||phase==='gallery'&&scene>=5)return 120
   if(phase==='gallery'&&scene>=4)return 40
   if((phase==='cut'||phase==='gallery')&&scene!==3)return 80
   return 40
@@ -314,7 +333,7 @@ function clipLength(sceneIndex=scene){
   const scene=sceneIndex
   if(scene>=4){
     const n=clips[scene][3]
-    return n===1?(voices[1].length+1)*3+10:Math.ceil(voiceSeconds[n]*25)
+    return n===1?(voices[1].length+1)*3+10:voices[n].length+1+(n===4?knockPoses.length:0)
   }
   const count=films[clips[scene][0]].count
   if(scene===0)return count+19
@@ -327,30 +346,25 @@ const cues=[
   [[0,'weeee'],[0,'011-05'],[0,'wind',127,true],[20,'plask'],[21,'flyby'],[29,'bonk'],[29,'011-08']],
   [[0,'011-07']],
   [[0,'011-01'],[0,'birds',70,true]],
-  [[0,'011-03']],[[0,'011-04']],[[0,'011-06']]
+  [[0,'011-03']],[[4,'knock'],[6,'knock'],[10,'011-04']],[[0,'011-06']]
 ]
 function clipSounds(seek=false){
   const soundsAtFrame=scene===4?[...cues[4],[(voices[1].length+1)*3+8,'onboard']]:cues[scene]
   for(const [at,name,volume=127,loop=false] of soundsAtFrame){
     if(at>progress||(!seek&&at!==progress))continue
     const offset=(progress-at)*interval()/1000
-    const a=play(name,loop,volume/127)
-    if(offset){
-      const seek=()=>{
-        if(!sounds.has(a))return
-        if(!loop&&offset>=a.duration){a.stop();return}
-        a.currentTime=loop?offset%a.duration:offset
-      }
-      if(a.readyState)seek()
-      else a.addEventListener('loadedmetadata',seek,{once:true})
-    }
+    if(!loop&&offset>=mix.buffers[name].duration)continue
+    play(name,loop,volume/127,undefined,offset)
+  }
+  if(scene>=5&&(seek||progress===0)){
+    const wind=phase==='talk'&&((frame>=517&&frame<1063)||(frame>=1590&&frame<2137))
+    play(wind?'wind':'birds',true,wind?1:70/127,undefined,progress*.12)
   }
 }
 function syncClip(){
   silence()
   clipSounds(true)
 }
-const voiceSeconds={}
 function drawClip(target,index,k){
   const [name,,,n]=clips[index]
   if(name){
@@ -365,8 +379,7 @@ function drawClip(target,index,k){
     const board=k-(voices[1].length+1)*3
     gfx.startup[board<0?(voices[1][Math.floor(k/3)]||12)-1:12+board](target)
   }else{
-    const cue=Math.floor(k*voices[n].length/Math.ceil(voiceSeconds[n]*25))
-    gfx.hugotalk[voices[n][cue]-1]?.(target)
+    gfx.hugotalk[talkPose(n,k)](target)
     drawHud(target,n===3?2:n===4?1:0,0)
   }
 }
@@ -417,6 +430,7 @@ function drawHud(target=ctx,remaining=lives,points=score){
   Array.from(String(points)).reverse().forEach((digit,i)=>gfx.score[digit](target,290-17*i,10))
 }
 function drawRide(){
+  pad.reset()
   drawWorld()
   const active=events.filter(([t])=>frame>=t&&frame-t<75).reverse()
   for(const [t,id] of active){
@@ -428,8 +442,10 @@ function drawRide(){
   if($('arrows').checked){
     const left=state===1||state===3||state===6
     const right=state===2||state===4||state===7
-    gfx.arrows[left?2:0](ctx,110,60)
-    gfx.arrows[right?3:1](ctx,180,60)
+    for(const [i,x] of [[left?2:0,110],[right?3:1,180]]){
+      gfx.arrows[i](ctx,x,60)
+      pad.register('arrows',i,gfx.arrows[i],x,60)
+    }
   }
 }
 function advance(){
@@ -469,8 +485,8 @@ function pause(){
   if(phase==='other'&&paused&&other.atEnd())return other.replay()
   if(phase==='gallery'&&paused&&progress===Number($('seek').max))return clip(scene,true)
   paused=!paused
-  if(phase==='ride')paused?mix.audio.suspend():mix.audio.resume()
-  for(const a of sounds)paused?a.pause():a.play().catch(()=>{})
+  paused?mix.audio.suspend():mix.audio.resume()
+  for(const a of sounds)if(!a.source)paused?a.pause():a.play().catch(()=>{})
   if(!$('player').hidden)$('toggle').textContent=paused?'Играть':'Пауза'
   else overlay(paused?'Пауза':'','Продолжить')
 }
@@ -497,23 +513,31 @@ window.addEventListener('keydown',e=>{
   if($('mixer').matches(':popover-open')&&(e.code==='Escape'||$('mixer').contains(e.target)))return
   if(e.target===$('seed')||e.target.tagName==='SELECT'||phase==='menu')return
   if(e.target===$('seek')&&e.code!=='Space')return
-  if(phase==='other'&&other.key(e.code,paused,e.repeat)){e.preventDefault();return}
-  if(['ArrowLeft','ArrowRight','Space','Digit4','Digit6','Numpad4','Numpad6'].includes(e.code))e.preventDefault()
-  if(e.repeat)return
-  if(e.code==='Space')pause()
-  if(e.code==='Escape'&&!document.fullscreenElement)menu()
-  if(phase!=='ride'||paused||state)return
-  if(['ArrowLeft','Digit4','Numpad4'].includes(e.code))queued=1
-  if(['ArrowRight','Digit6','Numpad6'].includes(e.code))queued=2
+  if(e.target.classList?.contains('control')&&['Space','Enter'].includes(e.code))return
+  if(handleKey(e.code,e.repeat))e.preventDefault()
 })
+const pad=controls(game,$('game'),()=>!['menu','done'].includes(phase)&&$('player').hidden,
+  handleKey,code=>other?.release(code))
+function handleKey(code,repeat=false){
+  if(phase==='other'&&other.key(code,paused,repeat))return true
+  const handled=['ArrowLeft','ArrowRight','Space','Digit4','Digit6','Numpad4','Numpad6'].includes(code)
+  if(repeat)return handled
+  if(code==='Space')pause()
+  if(code==='Escape'&&!document.fullscreenElement)menu()
+  if(phase==='ride'&&!paused&&!state){
+    if(['ArrowLeft','Digit4','Numpad4'].includes(code))queued=1
+    if(['ArrowRight','Digit6','Numpad6'].includes(code))queued=2
+  }
+  return handled
+}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused)pause()})
 function update(){
   if(phase==='other')other.update()
   else if(phase==='intro'||phase==='board')introStep()
   else if(phase==='ride')advance()
   else if(phase==='talk'){
-    if(++progress>=voiceLength)after()
-    else paintTalk()
+    if(++progress>=clipLength())after()
+    else {clipSounds();paintTalk()}
   }else if(phase==='gallery'||phase==='cut'){
     if(progress+1>=clipLength())endClip()
     else {
@@ -535,8 +559,11 @@ function loop(now){
 async function init(){
   if(game!=='skate'){
     const {loadGame}=await import('./collection.js')
-    other=await loadGame({game,ctx,$,play,silence,overlay,finish:(won,points)=>{score=points;finish(won)},
+    mix.init()
+    updateMix()
+    other=await loadGame({game,ctx,pad,$,preload:name=>mix.preload(name),play,silence,overlay,finish:(won,points)=>{score=points;finish(won)},
       gallery:()=>{
+        mix.audio.resume()
         silence();overlay('');paused=false;phase='other'
         $('settings').disabled=true
         $('player').hidden=false
@@ -545,6 +572,7 @@ async function init(){
       },
       stopGallery:()=>{if(!paused)pause()},
       paused:()=>paused})
+    pad.keypad()
     if(query.has('seed'))$('seed').value=Number(query.get('seed'))>>>0
     select(Number(query.get('mode'))===1?1:0)
     menu()
@@ -553,22 +581,21 @@ async function init(){
     requestAnimationFrame(loop)
     return
   }
+  pad.keypad()
   ;({tracks,moves}=await (await fetch('skate.json')).json())
   await Promise.all([
-    mix.load(),
+    mix.load([...cues.flat().map(cue=>cue[1]),'onboard','crow','scylla','gold','toside']),
     ...['world',...clips.map(c=>c[0]).filter(Boolean)].map(async k=>films[k]=await film(k)),
     ...['startup','arrows','score','bird','afskylia','vulcan','hugoboard','hugotalk',...Object.values(objects).flat()].map(async k=>gfx[k]=await sprites(k)),
     ...[1,3,4,6].map(async n=>{
       const data=await bytes('011-0'+n+'.oos')
       voices[n]=data.slice(new DataView(data.buffer).getUint32(24,true))
-      const wav=await bytes('011-0'+n+'.wav')
-      voiceSeconds[n]=(await mix.audio.decodeAudioData(wav.buffer)).duration
     })
   ])
   document.querySelector('#gallery h2 span').textContent=String(clips.length).padStart(2,'0')
   const cards=clips.map(([,label,k],index)=>[label,k,index])
   renderGroups($('cards'),goldGroups(cards),([label,k,index])=>{
-    const [card,thumb]=sceneButton(label,clipLength(index)*(index<3?80:40),index)
+    const [card,thumb]=sceneButton(label,clipLength(index)*(index<3?80:index>=5?120:40),index)
     drawClip(thumb.getContext('2d'),index,k)
     card.onclick=()=>{clip(index,true);$('screen').scrollIntoView({block:'center'})}
     return card

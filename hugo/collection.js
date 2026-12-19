@@ -5,7 +5,7 @@ import {editions} from './editions.js'
 import {challenges} from './challenges.js'
 
 // Each collection has its own namespace. Names such as score and pile are reused.
-export async function loadResources(game){
+export async function loadResources(game,preload){
   const catalog=await (await fetch(Object.hasOwn(editions,game)?'./editions.json':'./catalog.json')).json()
   const parts=game==='rope'?['ropeintro','ropeoutro']:[game]
   const extra=Object.hasOwn(editions,game)?(await (await fetch('./extra_files.json')).json())[game]:null
@@ -25,7 +25,11 @@ export async function loadResources(game){
         graphics[name]=[Object.assign((ctx,x,y)=>ctx.drawImage(img,x,y),{x:0,y:0,w:img.width,h:img.height,bitmap:()=>img})]
         continue
       }
-      if(ext==='wav'){audio[name]=path.slice(0,-4);continue}
+      if(ext==='wav'){
+        audio[name]=path.slice(0,-4)
+        if(/^\d{3}-/.test(name))await preload?.(audio[name])
+        continue
+      }
       if((ext==='raw'||ext==='iff')&&['forest','icecavern','labyrinth'].includes(game)){graphics[name]=picture(await bytes(path));continue}
       if(!['lzp','til','cgf','oos'].includes(ext)||name==='font')continue
       const data=await bytes(path)
@@ -48,6 +52,8 @@ export async function loadResources(game){
     palette=Uint32Array.from({length:256},(_,i)=>0xff000000|data[12+3*i]|data[13+3*i]<<8|data[14+3*i]<<16)
   }
   for(const [name,data] of Object.entries(raw))graphics[name]=await sprites(name,data,palette)
+  // The floor overlay has a placeholder green entry. The room uses the TIL palette.
+  if(game==='key')graphics.kistehid.palette[32]=palette[32]
   // The streams mark the empty part of the tunnel with purple at index 0.
   if(game==='dolmen')for(const clip of Object.values(movies)){
     if(clip.palette[0]===0xff800080)clip.palette[0]=palette[0]
@@ -73,22 +79,22 @@ export async function loadGame(api){
   const translated=['mountain','train','plane','forest','scuba','lumberjack','icecavern','labyrinth'].includes(game)
   const engine=await import(translated?'./gold.js':game==='rope'||game==='key'||game==='witch'?'./final_engine.js':
     ['river','minetrack','stones','swamp'].includes(game)?'./wild_engine.js':'./platin_engine.js')
-  const {audio,graphics,movies,sync,durationMs,files,loops,partsCatalog}=await loadResources(game)
+  const {audio,graphics,movies,sync,durationMs,files,loops,partsCatalog}=await loadResources(game,api.preload)
   const galleryData=translated?(await import('./gold_gallery.js')).goldGallery(
     {game,ctx,graphics,movies,audio,sound,loops,durationMs,showArrows:true},
-    await (await fetch('./'+game+'_scenes.json')).json()
+    await (await fetch('./'+game+'_scenes.json?v=18e56a5-2')).json()
   ):null
   const recorded=[]
   if(!translated){
     const {goldGallery}=await import('./gold_gallery.js')
     for(const name of game==='rope'?['ropeintro','ropeoutro']:[game]){
-      const table=await (await fetch('./'+name+'_scenes.json')).json()
+      const table=await (await fetch('./'+name+'_scenes.json?v=18e56a5-2')).json()
       recorded.push(...goldGallery({game:name,ctx,graphics,movies,audio,sound,loops,durationMs,showArrows:true},table).cards)
     }
   }
   const preview=new Image()
   if(preview){
-    preview.src='./previews/gold/'+game+'.png'
+    preview.src='./previews/gold/'+game+'.png?v=18e56a5-2'
     await preview.decode()
   }
   let session=null
@@ -118,11 +124,11 @@ export async function loadGame(api){
     target.restore()
   }
   function movie(name,i=0){movies[name].draw(target,clamp(Math.floor(i),0,movies[name].count-1))}
-  function sound(name,loop=false,volume=1){
+  function sound(name,loop=false,volume=1,offset=0){
     if(!name)return
     const group=/^\d{3}-/.test(name)?'voice':/ambien|birds|wind|susen|suuus|bagg2|baevsne|sne-sus|vand-lp|st-sub|afgrund|vogels|fugle|brusen|atmos|vand1|vind|water|hulelyd|undervand|kvidr|cikader/.test(name)?'environment':/mus|midi/.test(name)?'music':'effects'
     if(!audio[name])throw Error('Audio: '+name)
-    return play(audio[name],loop,volume,group)
+    return play(audio[name],loop,volume,group,offset)
   }
   function rand(n){
     seed=(Math.imul(214013,seed)+2531011)>>>0
@@ -210,8 +216,7 @@ export async function loadGame(api){
         for(const [when,name] of [[0,part.audio],...part.cues||[]]){
           const offset=(k-when)*part.ms
           if(!name||offset<0||offset>=durationMs[name])continue
-          const a=sound(name)
-          if(offset)a.currentTime=offset/1000
+          sound(name,false,1,offset/1000)
         }
       }
       else for(const [when,name] of part.cues||[])if(k===when)sound(name)
@@ -267,6 +272,7 @@ export async function loadGame(api){
     action.cards=action.groups.flatMap(g=>g.cards)
   }
   function open(card){
+    api.pad?.reset()
     session=null
     api.gallery()
     gallery=true
@@ -348,12 +354,13 @@ export async function loadGame(api){
     preview(){setup();if(preview)ctx.drawImage(preview,0,0);else if(action.preview)action.preview();else action.draw()},
     redraw(){if(!script&&!session){if(preview)ctx.drawImage(preview,0,0);else action.draw()}},
     start(...args){
+      api.pad?.reset()
       setup(args[0],args[1],args[2],true)
       if(engine){
         silence()
         ctx.clearRect(0,0,320,240)
         const launch=(module,initial)=>{
-        session=engine.gold({continuousKeys:!translated,game:module,files:module===game?files:partsCatalog[module],loops,audio,durationMs,ctx,graphics,movies,sync,score:initial,hard:!!mode,rand,count,sound,stopAll:silence,
+        session=engine.gold({pad:api.pad,continuousKeys:!translated,game:module,files:module===game?files:partsCatalog[module],loops,audio,durationMs,ctx,graphics,movies,sync,score:initial,hard:!!mode,rand,count,sound,stopAll:silence,
           get showArrows(){return tools.showArrows},
           complete(won,value){
             if(module==='ropeintro'){silence();launch('ropeoutro',value);return}

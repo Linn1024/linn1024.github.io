@@ -25,7 +25,8 @@ export function goldGallery(t,scenes){
  const ids=t.game==='plane'?Object.keys(planeTitles):Object.keys(scenes)
  for(const id of ids){
   const title=t.game==='plane'?planeTitles[id]:id
-  const {length,pictures,events,times=[[0,20]]}=scenes[id]
+  const {length:recorded,pictures,events,times=[[0,20]]}=scenes[id]
+  let length=recorded
   const elapsed=[0]
   let j=0
   const frames=[]
@@ -36,6 +37,19 @@ export function goldGallery(t,scenes){
    elapsed.push(elapsed[k]+delay)
    while(j+1<pictures.length&&pictures[j+1][0]<=k)j++
    frames.push(pictures[j][1])
+  }
+  // A stand-alone card can end while a Russian voice is still playing.
+  // Keep the last image for its tail, unless the game explicitly cut it off.
+  for(const [at,op,name,,channel,offset=0] of events){
+   if(op!=='audio'||!/^\d{3}-/.test(name))continue
+   if(events.some(([end,cmd,arg])=>end>at&&(cmd==='stopAll'||cmd==='stopFile'&&arg===name||cmd==='stop'&&arg===channel)))continue
+   const until=elapsed[at]+t.durationMs[name]-offset
+   if(until-elapsed[length]<120)continue
+   while(elapsed[length]<until){
+    elapsed.push(Math.min(until,elapsed[length]+delay))
+    frames.push(frames[recorded-1])
+    length++
+   }
   }
   // These scenes update only part of the previous canvas on some ticks.
   const incremental=(t.game==='lumberjack'&&id==='Финиш')||(t.game==='icecavern'&&id==='Ворота')

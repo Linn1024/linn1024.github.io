@@ -24,19 +24,37 @@ export class SkateMix {
   buffers={}
   channels=new Map()
   buses={}
-  async load(){
+  init(){
     this.audio=new AudioContext()
     this.master=this.audio.createGain()
     this.master.connect(this.audio.destination)
-    for(const group of ['music','effects','environment']){
+    for(const group of ['music','effects','environment','voice']){
       const bus=this.audio.createGain()
       bus.connect(this.master)
       this.buses[group]=bus
     }
-    await Promise.all([...music,...ambient].map(async name=>{
-      const wav=await bytes(name+'.wav')
-      this.buffers[name]=await this.audio.decodeAudioData(wav.buffer)
-    }))
+  }
+  async preload(name){
+    const wav=await bytes(name+'.wav')
+    this.buffers[name]=await this.audio.decodeAudioData(wav.buffer)
+  }
+  async load(extra=[]){
+    this.init()
+    await Promise.all([...new Set([...music,...ambient,...extra])].map(name=>this.preload(name)))
+  }
+  // Short cues share the ride clock. All buffers are decoded before Start.
+  cue(name,loop,volume,offset,onend,group=soundGroup(name)){
+    const source=this.audio.createBufferSource(),gain=this.audio.createGain()
+    source.buffer=this.buffers[name]
+    source.loop=loop
+    gain.gain.value=volume
+    source.connect(gain).connect(this.buses[group])
+    const cue={source,group,loop,src:'./media/'+name+'.wav',ended:false,
+      setGain(value){gain.gain.value=value},
+      stop(){source.stop();cue.ended=true;onend(cue)}}
+    source.onended=()=>{cue.ended=true;onend(cue)}
+    source.start(0,loop?offset%source.buffer.duration:offset)
+    return cue
   }
   stop(names=[...this.channels.keys()]){
     for(const name of names){

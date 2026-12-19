@@ -21,6 +21,7 @@ export function host(t){
   if(t.game==='ropeoutro'&&(file==='caselive'||file==='casedie'))finalResult=file==='caselive'
   if(t.game==='key'&&(file==='kugleend'||file==='gitter'))finalResult=file==='kugleend'
   if(t.game==='witch'&&file==='timeout')finalResult=false
+  if(draws===now)t.pad?.reset()
   draws++
   if(!ctx)return
   const film=movies[file]
@@ -39,6 +40,7 @@ export function host(t){
    ctx.rect(clip[0],clip[1],clip[2]-clip[0],clip[3]-clip[1])
    ctx.clip()
   }
+  t.pad?.register(file,k,img,x,y,clip)
   img(ctx,x,y)
   if(clip)ctx.restore()
  }
@@ -55,13 +57,12 @@ export function host(t){
   const loop=t.loops.has(file)
   if(loop&&playing(file,channel))return
   const gain=volume<0?1:Math.min(1,volume/127)
-  const player=t.sound(file,loop,gain*(levels.get(channel)??1))
+  const player=t.sound(file,loop,gain*(levels.get(channel)??1),offset)
   const duration=t.durationMs?.[file]
   const until=loop||!duration?Infinity:clock+duration-offset*1000
   const voice={file,player,channel,gain,until}
   voices.add(voice)
-  player.addEventListener('ended',()=>voices.delete(voice),{once:true})
-  if(offset)player.currentTime=offset
+  ;(player.source||player).addEventListener('ended',()=>voices.delete(voice),{once:true})
  }
  function volume(channel,value){
   const level=Math.max(0,Math.min(1,value/127))

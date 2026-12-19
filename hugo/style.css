@@ -39,9 +39,14 @@ canvas{width:100%;display:block;image-rendering:pixelated}
 .console i{width:9px;height:9px;flex-shrink:0}
 .speaker{width:16%;height:23px;background:repeating-linear-gradient(110deg,#0b132e 0 4px,#637199 4px 5px,transparent 5px 9px);border-radius:4px;transform:skew(-2deg)}
 .keys{font-size:14px;gap:7px;flex:1;color:#e1e7ff;justify-content:center}
+#game,.control{touch-action:none;user-select:none;-webkit-touch-callout:none}
+.control:hover,.control:focus-visible{color:var(--gold)}
+.control.pressed,.control:active{background:#ffce52;color:#211723;transform:translateY(2px);box-shadow:none}
+.console{min-height:60px;height:auto;padding-block:8px 12px}
+.keys{flex-wrap:wrap}
 .keys:before{content:"";margin-right:auto}
-kbd,#full{background:linear-gradient(#566689,#3b4767);border:2px solid #0f152f;border-radius:7px;color:#fff;box-shadow:inset 0 1px #9caace,0 2px #0c1127}
-kbd{font:900 14px Nunito,sans-serif;padding:2px 8px;min-width:30px;text-align:center}
+.control,#full{background:linear-gradient(#566689,#3b4767);border:2px solid #0f152f;border-radius:7px;color:#fff;box-shadow:inset 0 1px #9caace,0 2px #0c1127}
+.control{font:900 14px Nunito,sans-serif;padding:2px 8px;min-width:30px;text-align:center}
 #full{font:24px/28px Arial;width:39px;margin-left:auto}
 #full:hover{color:var(--gold)}
 #overlay,#player{position:absolute;inset:0}
@@ -162,7 +167,7 @@ summary::marker{color:var(--gold);font-size:15px}
  .console{padding:4px 1px 7px;min-height:48px;height:auto;gap:6px}
  .speaker{display:none}
  .keys{gap:3px;font-size:12px;flex-wrap:wrap}
- kbd{padding:2px 4px;font-size:12px;min-width:21px}
+ .control{padding:2px 4px;font-size:12px;min-width:21px}
  #full{font-size:20px;width:29px;line-height:23px}
  #player{font-size:12px;gap:6px;padding:10px 7px}
  aside{padding:18px}

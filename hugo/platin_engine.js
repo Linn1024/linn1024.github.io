@@ -24141,7 +24141,7 @@ export function gold(t){
    return eax
   }catch(e){throw Error(game+' #'+frame+' '+hex(start)+' at '+hex(last)+' '+e.message)}
  }
- t.classic?.install({blocks,root,R4,W4,R1,W1,ret,get esi(){return esi},get edi(){return edi},
+ t.classic?.install({blocks,root,io,R4,W4,R1,W1,ret,get esi(){return esi},get edi(){return edi},
   get esp(){return esp},get eax(){return eax},get ecx(){return ecx},get edx(){return edx},
   set eax(v){eax=v},set ecx(v){ecx=v},set edx(v){edx=v}})
  const [init,bind,load,start,tick]=entry[game]

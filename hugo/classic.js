@@ -129,38 +129,77 @@ export function classicRules(game,mode,seed,descent){
      })
      break
     }
-    case 'sledge':
-     // On a busy track wait for the active sprite to finish before
-     // starting the next 108B entry. Keep the original airborne input windows.
-     // The old sign and the bird animation each issue an AddaSnd
-     // command (DB71, F0F5). Platin loops while the bird is active.
-     let distance=0
+    case 'sledge':{
+     // 108B (ED14–F65A) visits every visible entry. Platin has one
+     // collision slot. Align each film by its contact frame, keeping
+     // independent approach and departure frames on either side.
+     // Bird, dynamite, snowman, skier, sack. Platin tests input at
+     // contact and starts the crash a few frames later if it was missed.
+     const contact=[10,15,17,57,14],miss=[13,19,22,63,14]
+     const films=['adda_fix','dyna_fix','snowman_fix','beavkast_fix','sack_fix']
+     const lengths=[23,20,51,81,14],lead=mode?12:25
+     const {io}=cpu
+     // Use the sack as the time reference. Film lengths never change
+     // the distance between two entries on the 108B course.
+     const age=item=>distance-item.at-contact[4]
+     let distance=0,index=0,beaver=false
+     // The Platin fallback turns a beaver without an ambient skier into
+     // a sack. Here the skier comes from the course itself.
+     hook(0x213fc,()=>0x42142c)
+     hook(0x2168d,()=>0x4216c4)
      hook(0x215d8,()=>{
       if(R4(cpu.esi+0x84)===3)this.warnBird()
       return 0x4216c4
      })
+     // A successful dodge may still be playing at the next prompt.
+     hook(0x20e3e,run=>R4(cpu.esi+0x18)<7?0x420e43:run())
+     hook(0x2180c,run=>{
+      if(course[index])course[index++].failed=true
+      return run()
+     })
      hook(0x2145b,()=>{
       const p=cpu.esi
-      if(!distance){
-       W4(p+0x1c,6);W4(p+0x84,0);W4(p+0x88,38)
-      }
+      if(distance>=1500&&index===course.length)return 0x4214c1
       W4(p+0x94,81)
-      const item=course[0],idle=R4(p+0x1c)===6&&R4(p+0x88)>=38
-      const lead=item?.type===0?(mode?12:25):0
-      if(idle||!item||distance<item.at-lead)distance++
-      if(idle&&item&&distance>=item.at-lead){
-       course.shift()
-       reward=item.value
-       W4(p+0x84,0)
-       if(!item.type){
-        W4(p+0x88,38-lead)
-        this.warnBird()
+      W4(p+0x88,38)
+      W4(p+0x1c,6)
+      W4(p+0x84,0)
+      if(R4(p+0x18)>=7)return 0x4214c1
+      distance++
+      // Retire the collision only after the last possible hit check.
+      const last=course[index]
+      if(last&&age(last)>miss[last.type]-contact[last.type])index++
+      let skiing=false
+      for(let i=course.length-1;i>=0;i--){
+       const item=course[i],type=item.type
+       const k=age(item)+contact[type]-1
+       if(item.failed)continue
+       if(type===3&&k>=0&&k<54)skiing=true
+       if(type===0&&k>=-lead&&k<=0){
+        if(k===-lead)this.warnBird()
+        if(i===index)W4(p+0x88,37+k)
+        else io.paint('signadda_fix',37+k)
        }
-       else W4(p+0x1c,item.type)
+       if(k<0||k>=lengths[type])continue
+       if(i!==index){
+        io.paint(films[type],k)
+        continue
+       }
+       reward=item.value
+       W4(p+0x1c,type)
+       W4(p+0x84,k)
+       // Finish the previous successful pose so it cannot suppress
+       // this obstacle's failure check.
+       if(k+1===contact[type]&&R4(p+0x18)!==0){
+        W4(p+0x18,0);W4(p+0x7c,0)
+       }
       }
+      if(skiing&&!beaver)io.audio('baevsne',-1,'skier')
+      if(!skiing&&beaver)io.stopFile('baevsne')
+      beaver=skiing
       return 0x4214c1
      })
-     hook(0x21b58,run=>distance<1500||course.length?0x421ba5:run())
+     hook(0x21b58,run=>distance<1500||index<course.length?0x421ba5:run())
      for(const a of [0x21715,0x21923])hook(a,()=>{
       W4(cpu.esi+0x1c,6);W4(cpu.esi+0x84,0)
       return a===0x21715?0x421a41:0x42199b
@@ -168,6 +207,7 @@ export function classicRules(game,mode,seed,descent){
      if(mode)bonus(0x21294,p=>0x2c+16*R4(p+0x5c),()=>100)
      bonus(0x218e0,p=>0x2c+16*R4(p+0x5c),()=>reward-100)
      break
+    }
     case 'parachute':
      hook(0x26390,run=>{
       const pc=run()

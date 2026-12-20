@@ -3,7 +3,7 @@ const names={
   swamp:'Болото',lumberjack:'Брёвна',river:'Дикая река',stones:'Камни',scuba:'Кузя-ныряльщик',
   labyrinth:'Лабиринт',icecavern:'Ледяная пещера',forest:'Лес',logbridge:'Мост',nimbus:'Мотоцикл',
   parachute:'Парашют',dolmen:'Пещера',train:'Поезд',balloon:'Полёт на шаре',plane:'Самолёт',
-  sledge:'Санки',mountain:'Серпантин',cliffhanger:'Скалолаз',skate:'Скейт',snowboard:'Сноуборд',minetrack:'Шахта',
+  sledge:'Санки',mountain:'Серпантин',cliffhanger:'Скалолаз',skate:'Скейт',snowboard:'Сноуборд',minetrack:'Шахта',pumpkin:'Тыквы',
   rope:'Верёвки',key:'Ключи',witch:'Ведьма',applejack:'Яблочный урожай',gifts:'Подарки',magich:'Напёрстки'
 }
 const query=new URLSearchParams(location.search)
@@ -42,6 +42,12 @@ for(const [id,title] of Object.entries(names)){
   img.src='previews/gold/'+id+'.png?v=digits-1'
   img.alt=''
   link.prepend(img)
+  if(id==='pumpkin'){
+    const badge=document.createElement('span')
+    badge.className='reconstruction'
+    badge.textContent='Реконструкция'
+    link.append(badge)
+  }
   if(finals.includes(id)){
     link.classList.add('bonus')
     link.setAttribute('aria-description','Финальный уровень')

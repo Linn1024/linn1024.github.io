@@ -8,7 +8,7 @@ const hints={
   snowboard:{pile:'45604560'},parachute:{pile:'465465'},stones:{hugopile:'460460'},
   swamp:{arrows:'8822'},minetrack:{arrows:'446622'},nimbus:{objbuttons:'445566'},
   dolmen:{buttons:'0 234 6 89','buttons-hi':'0 234 6 89'},logbridge:{buttons:'886622','buttons-alt':'886622'},
-  applejack:{key_left:'44',key_right:'66'},gifts:{key_left:'44',key_right:'66'}
+  pumpkin:{keys:'456'},applejack:{key_left:'44',key_right:'66'},gifts:{key_left:'44',key_right:'66'}
 }
 const codes={'←':'ArrowLeft','→':'ArrowRight','↑':'ArrowUp','↓':'ArrowDown','Пробел':'Space',Enter:'Enter'}
 const digits={'4':'ArrowLeft','6':'ArrowRight','8':'ArrowUp','2':'ArrowDown'}
@@ -34,7 +34,7 @@ export function controls(game,canvas,active,press,release){
   function hit(e){
     if(!active())return
     const rect=canvas.getBoundingClientRect()
-    const x=(e.clientX-rect.left)*320/rect.width,y=(e.clientY-rect.top)*240/rect.height
+    const x=(e.clientX-rect.left)*320/rect.width,y=(e.clientY-rect.top)*canvas.height/rect.height
     return targets.findLast(t=>x>=t.x0&&x<t.x1&&y>=t.y0&&y<t.y1)?.code
   }
   const pointers=new Map()
@@ -71,7 +71,7 @@ export function controls(game,canvas,active,press,release){
         const code=codes[text]||'Digit'+text
         // Keep the TV number beside its direction, including the two separate
         // lift commands and the diagonal shortcut in Mountain.
-        const arrow=game==='parachute'&&text==='5'?'↑':game==='mountain'&&text==='9'?'↗':
+        const arrow=(game==='parachute'||game==='pumpkin')&&text==='5'?'↑':game==='mountain'&&text==='9'?'↗':
           game==='dolmen'&&text==='9'?'⇧':game==='dolmen'&&text==='3'?'⇩':''
         const digit=Object.keys(digits).find(n=>digits[n]===code)
         button.textContent=arrow||text

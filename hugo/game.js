@@ -416,6 +416,10 @@ function finish(won){
     location.assign(url)
     return
   }
+  if(game==='pumpkin'){
+    overlay('Светлячков у бобров — '+score,'Сыграть ещё')
+    return
+  }
   overlay(gifts?'Итоговый счёт — '+score:(won?'Финиш! ':'Игра окончена · ')+score+' очков','Сыграть ещё')
 }
 function endClip(){
@@ -608,7 +612,7 @@ function loop(now){
 }
 async function init(){
   if(game!=='skate'){
-    const {loadGame}=await import(gifts?'./gifts.js':'./collection.js')
+    const {loadGame}=await import(game==='pumpkin'?'./pumpkin.js':gifts?'./gifts.js':'./collection.js')
     mix.init()
     updateMix()
     other=await loadGame({game,ctx,pad,$,preload:name=>mix.buffers[name]?undefined:mix.preload(name),play,silence,overlay,finish:(won,points)=>{score=points;finish(won)},
@@ -622,6 +626,14 @@ async function init(){
         $('toggle').textContent='Пауза'
       },
       stopGallery:()=>{if(!paused)pause()},
+      trackMedia(element,group,volume=1){
+        element.group=group
+        element.baseVolume=volume
+        applyVolume(element)
+        element.stop=()=>{element.pause();sounds.delete(element)}
+        sounds.add(element)
+      },
+      audio:mix.audio,buses:mix.buses,
       paused:()=>paused})
     await prepareVersion()
     pad.keypad()

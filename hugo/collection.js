@@ -55,6 +55,22 @@ export async function loadResources(game,preload){
     palette=Uint32Array.from({length:256},(_,i)=>0xff000000|data[12+3*i]|data[13+3*i]<<8|data[14+3*i]<<16)
   }
   for(const [name,data] of Object.entries(raw))graphics[name]=await sprites(name,data,palette)
+  // 108B SAKB.PBR and BALBOMB.PBR use SKYEROP.TIL's RGB palette.
+  // Keep separate frame caches because sprites() decodes each bitmap only once.
+  let balloons
+  if(game==='parachute'){
+    const rgb={9:0xff1100,17:0x4364a3,25:0x001877,26:0x887788,27:0xddccdd,
+      33:0xd11100,35:0x551111,41:0x004466,45:0xa81100,49:0xdd7755,52:0x000011,
+      53:0xffccaa,54:0xaa4422,61:0xcccccc,79:0xff4600,83:0xffffff,104:0x6a94d3,105:0xffaa88}
+    balloons={late:{},classic:{}}
+    for(const name of ['blueballoon','redballoon']){
+      balloons.late[name]=graphics[name]
+      const frames=balloons.classic[name]=await sprites(name,raw[name])
+      for(const [i,c] of Object.entries(rgb)){
+        frames.palette[i]=0xff000000|((c&255)<<16)|(c&0xff00)|(c>>>16)
+      }
+    }
+  }
   // The floor overlay has a placeholder green entry. The room uses the TIL palette.
   if(game==='key')graphics.kistehid.palette[32]=palette[32]
   // The streams mark the empty part of the tunnel with purple at index 0.
@@ -73,7 +89,7 @@ export async function loadResources(game,preload){
   }
   const files=Object.fromEntries(Object.entries(extra||catalog[game]||{}).map(([k,v])=>[k.toLowerCase(),v]))
   const loops=new Set(entries.filter(r=>r[2]).map(([p])=>p.split('/').pop().slice(0,-4)))
-  return {audio,graphics,movies,sync,durationMs,files,loops,partsCatalog:catalog}
+  return {audio,graphics,balloons,movies,sync,durationMs,files,loops,partsCatalog:catalog}
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
 const keys={ArrowLeft:4,ArrowRight:6,ArrowUp:8,ArrowDown:2,KeyA:4,KeyD:6,KeyW:8,KeyS:2}
@@ -84,7 +100,7 @@ export async function loadGame(api){
   const translated=['mountain','train','plane','forest','scuba','lumberjack','icecavern','labyrinth'].includes(game)
   const engine=await import(translated?'./gold.js':game==='rope'||game==='key'||game==='witch'?'./final_engine.js':
     ['river','minetrack','stones','swamp'].includes(game)?'./wild_engine.js':'./platin_engine.js')
-  const {audio,graphics,movies,sync,durationMs,files,loops,partsCatalog}=await loadResources(game,api.preload)
+  const {audio,graphics,balloons,movies,sync,durationMs,files,loops,partsCatalog}=await loadResources(game,api.preload)
   let descent,early=false,loaded=false
   const effects=earlyAudio[game]||{}
   const normalDurations={...durationMs}
@@ -414,6 +430,7 @@ export async function loadGame(api){
   renderGroups($('cards'),action.groups,makeCard)
   function setVersion(value){
     early=value
+    if(balloons)Object.assign(graphics,early?balloons.classic:balloons.late)
     for(const [id,[,duration]] of Object.entries(effects))durationMs[id]=early?duration:normalDurations[id]
     if(fixedTakes){
       for(const card of action.cards){

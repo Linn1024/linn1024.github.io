@@ -63,7 +63,7 @@ export function host(t){
   if(t.classic&&t.game==='logbridge'&&file==='outro-code-lock'&&(k===24||k===7)){
    audio(k===24?'frog':'owl',-1,'lock-animal')
   }
-  if(t.classic?.flight?.paint(ctx,file))return
+  if(t.classic?.flight?.paint(ctx,file,k))return
   if(!ctx)return
   const film=movies[file]
   if(film){
@@ -99,6 +99,8 @@ export function host(t){
  // Core groups multiple simultaneous voices under the same channel number.
  function audio(file,volume,channel,offset=0){
   if((t.classic||t.galleryVersion?.())&&t.game==='dolmen'&&file==='skull-open')return
+  // 108B triggers the canopy sounds from the movement frames instead.
+  if(t.classic?.flight&&(file==='35-knirk'||file==='37-ritzz'))return
   if(!t.audio?.[file])return
   if(deferred&&!t.loops.has(file)){
    deferred.push([file,volume,channel,offset])

@@ -303,9 +303,18 @@ function flight(mode,next,descent){
  const lastFrame=(descent?.sky.count??1537)-2
  const delay=(min,extra)=>40*(min+Math.floor(next()*extra/32767))
  const birdTime=()=>delay(mode?100:200,200)
- let bird=birdTime()
+ let bird=birdTime(),lastMove
  return {
-  paint(ctx,file){
+  paint(ctx,file,k){
+   // 108B 23105/23171/231CA. Each pose is drawn for several ticks.
+   if(file==='avoid'||file==='glideh'||file==='glidev'){
+    const move=file+':'+k
+    if(move!==lastMove){
+     if(file==='avoid'&&k===5)descent?.sound('43-skarm')
+     if(file!=='avoid'&&k===4)descent?.sound('44-skam2')
+    }
+    lastMove=move
+   }
    if(file==='skyback'&&ctx)descent.sky.draw(ctx,Math.min(lastFrame,Math.floor(elapsed/40)))
    return ['skyback','skies','map0','maphugo'].includes(file)
   },
@@ -321,6 +330,9 @@ function flight(mode,next,descent){
   },
   install(cpu,hook){
    const {W4,R4}=cpu
+   // The two 108B TIL sequences already played before this session.
+   // Use Platin's normal exit from the jump, including its game-mode choice.
+   if(descent?.intro)hook(0x274f0,()=>0x42757a)
    // 108B keeps all three lives (21332), drawing only reserves (21E26).
    // Platin subtracts one at startup, then ends at zero (2D12D).
    hook(0x2d329,run=>{

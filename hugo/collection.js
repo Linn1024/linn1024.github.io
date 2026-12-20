@@ -139,6 +139,7 @@ export async function loadGame(api){
     }
   }
   const preview=new Image()
+  const drawPreview=()=>ctx.drawImage(early&&descent?descent.preview:preview,0,0)
   if(preview){
     preview.src='./previews/gold/'+game+'.png?v=digits-1'
     await preview.decode()
@@ -172,7 +173,7 @@ export async function loadGame(api){
   function movie(name,i=0){movies[name].draw(target,clamp(Math.floor(i),0,movies[name].count-1))}
   function sound(name,loop=false,volume=1,offset=0){
     if(!name)return
-    const group=/^\d{3}-/.test(name)?'voice':/ambien|birds|wind|susen|suuus|bagg2|baevsne|sne-sus|vand-lp|st-sub|afgrund|vogels|fugle|brusen|atmos|vand1|vind|water|hulelyd|undervand|kvidr|cikader/.test(name)?'environment':/mus|midi/.test(name)?'music':'effects'
+    const group=name==='32!skov1'?'environment':/^\d{3}-/.test(name)?'voice':/ambien|birds|wind|susen|suuus|bagg2|baevsne|sne-sus|vand-lp|st-sub|afgrund|vogels|fugle|brusen|atmos|vand1|vind|water|hulelyd|undervand|kvidr|cikader/.test(name)?'environment':/mus|midi/.test(name)?'music':'effects'
     if(!audio[name])throw Error('Audio: '+name)
     return play((early&&effects[name]?.[0])||audio[name],loop,volume,group,offset)
   }
@@ -326,7 +327,7 @@ export async function loadGame(api){
   let selected=0
   function earlyParts(title){
     if(!early)return
-    if(game==='parachute'&&title==='Финал')return [descent.outro]
+    if(descent?.scenes.has(title))return descent.scenes.get(title)
     if(fixedTakes)return variants.get(title)?.find(parts=>!parts.some(p=>p.alternate))
   }
   function open(card,index=0){
@@ -434,11 +435,11 @@ export async function loadGame(api){
     for(const [id,[,duration]] of Object.entries(effects))durationMs[id]=early?duration:normalDurations[id]
     if(fixedTakes){
       for(const card of action.cards){
-        if(!variants.has(card[0])&&!(game==='parachute'&&card[0]==='Финал'))continue
+        if(!variants.has(card[0])&&!descent?.scenes.has(card[0]))continue
         const button=$('cards').querySelector('[data-scene-index="'+action.cards.indexOf(card)+'"]')
         button?.replaceWith(makeCard(card))
       }
-      if(preview)ctx.drawImage(preview,0,0)
+      if(preview)drawPreview()
     }
     for(const option of soundList?.options??[]){
       option.hidden=early&&((fixedTakes&&/^0\d\d-\d\d[ab]$/.test(option.value))||
@@ -446,18 +447,60 @@ export async function loadGame(api){
     }
   }
   return {
-    preview(){setup();if(preview)ctx.drawImage(preview,0,0);else if(action.preview)action.preview();else action.draw()},
-    redraw(){if(!script&&!session){if(preview)ctx.drawImage(preview,0,0);else action.draw()}},
+    preview(){setup();if(preview)drawPreview();else if(action.preview)action.preview();else action.draw()},
+    redraw(){if(!script&&!session){if(preview)drawPreview();else action.draw()}},
     setVersion,
     async prepareClassic(){
       if(loaded)return
       if(game==='parachute'&&!descent){
-        const [sky,end]=await Promise.all([film('classic-layer'),bytes('classic-land.til')])
-        // The 30 108B ParaOutroSync poses match 025-05.oos byte for byte.
-        const landing=tiles(end),poses=sync['025-05']
-        descent={sky,outro:part(poses.length,k=>landing.draw(ctx,poses[k]-1),'025-05',120)}
+        const still=new Image()
+        still.src='./media/classic/parachute/preview.png'
+        const [sky,end,first,second]=await Promise.all([
+          film('classic-layer'),bytes('classic-land.til'),
+          bytes('classic/parachute/intro1.til'),bytes('classic/parachute/intro2.til'),still.decode()
+        ])
+        const cat=tiles(first),jump=tiles(second),landing=tiles(end)
+        // 108B runs at 50 Hz. Speech uses six ticks per pose, action three.
+        // 22E46 plays ParaIntroSync before continuing at INTRO1 frame 12.
+        const speech=sync['025-01'],poses=sync['025-05']
+        for(const [name,ms] of Object.entries({'32!skov1':7975,'36-klik':451,'43-skarm':829,'44-skam2':612})){
+          audio[name]='classic/parachute/'+name
+          durationMs[name]=ms
+        }
+        // Udfold plays in the jump. The entry into gameplay uses Udfold2.
+        originalFiles['sound/sfx_udfold']=[audio['43-skarm']+'.wav',829,false]
+        const hold=20,launch=hold+speech.length*2
+        const catapult=part(launch+cat.count-12,k=>{
+          const pose=k<hold?12:k<launch?speech[(k-hold)>>1]-1:12+k-launch
+          cat.draw(ctx,pose)
+        },'32!skov1',60,[[hold,'025-01'],[launch+4,'36-klik'],[launch+6,'33-fjedr'],[launch+7,'afskud']])
+        // 22EC9 primes frame 0 before the 0..18 loop. 22D45 opens the chute at 14.
+        const takeoff=part(jump.count+1,k=>jump.draw(ctx,Math.max(0,k-1)),null,60,[[15,'39-udfol']])
+        // Stop the forest at the scene boundary but let the launch sound
+        // carry into the jump, up to the opening of the parachute.
+        let forest,shot
+        catapult.soundtrack=(k,fresh)=>{
+          for(const [at,name] of [[0,catapult.audio],...catapult.cues]){
+            const offset=(k-at)*60
+            if(offset<0||offset>=durationMs[name]||(!fresh&&offset!==0))continue
+            const cue=sound(name,false,1,offset/1000)
+            if(!at)forest=cue
+            if(name==='afskud')shot=cue
+          }
+        }
+        takeoff.soundtrack=(k,fresh)=>{
+          if(!k&&!gallery)forest?.stop()
+          if(k===15&&!gallery)shot?.stop()
+          const [at,name]=takeoff.cues[0]
+          if(k===at||fresh&&k>at)sound(name,false,1,(k-at)*.06)
+        }
+        const outro=part(poses.length,k=>landing.draw(ctx,poses[k]-1),'025-05',120)
+        descent={sky,outro,sound,preview:still,intro:[catapult,takeoff],scenes:new Map([
+          ['Катапульта',[catapult]],['Прыжок',[takeoff]],['Финал',[outro]]
+        ])}
       }
       const paths=[...new Set(Object.values(effects).map(([path])=>path))]
+      if(descent)paths.push(audio['32!skov1'],audio['36-klik'],audio['43-skarm'],audio['44-skam2'])
       if(game==='logbridge')paths.push(audio.frog,audio.owl)
       if(game==='sledge')paths.push(audio['30_adah'])
       for(let i=0;i<paths.length;i+=6)await Promise.all(paths.slice(i,i+6).map(path=>api.preload(path)))
@@ -488,7 +531,12 @@ export async function loadGame(api){
           }})
         session.step()
         }
-        launch(game==='rope'?'ropeintro':game,score)
+        if(early&&descent){
+          sequence(descent.intro,()=>{
+            script=null
+            launch(game,score)
+          })
+        }else launch(game==='rope'?'ropeintro':game,score)
       }else if(action.intro?.length)sequence(action.intro)
       else resume()
     },

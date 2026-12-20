@@ -12,7 +12,6 @@ const numbers={ArrowLeft:4,ArrowUp:5,ArrowRight:6,Digit4:4,Digit5:5,Digit6:6,Num
 export async function loadGame(api){
  const {$,ctx,pad,trackMedia}=api
  const img={}
- const courses=await fetch(base+'courses.json').then(r=>r.json())
  await Promise.all('hill bush tree dirt scare fence bounce rival fly giveR give net poses secured held keys dial'.split(' ').map(async n=>{
   const picture=img[n]=new Image()
   picture.src=base+n+'.png'
@@ -28,18 +27,12 @@ export async function loadGame(api){
  $('directions').innerHTML='<kbd>←</kbd> <kbd>5</kbd> <kbd>→</kbd>'
  $('settings').classList.add('pumpkin')
  $('settings').insertAdjacentHTML('beforeend',`<div id="pumpkinOptions">
-   <label class="row">Полёт светлячков <select id="pumpkinRoute"></select></label>
    <label class="row">Озвучка <select id="pumpkinAudio" aria-describedby="pumpkinNote">
     <option value="rtr">Русская (РТР)</option><option value="sv">Шведская</option>
    </select></label><div id="pumpkinNote"></div>
-   <label class="arrows"><input type="checkbox" id="pumpkinDemo" aria-describedby="pumpkinHint"> Повторить ходы игрока из эфира</label>
-   <div id="pumpkinHint" style="font-size:13px;color:var(--dim)">В каждой партии светлячки летают по-разному. В режиме повтора Кузя играет сам.</div>
   </div>`)
- const route=$('pumpkinRoute'),dub=$('pumpkinAudio'),demo=$('pumpkinDemo')
- courses.forEach((_,i)=>route.add(new Option('Партия '+(i+1),i)))
+ const dub=$('pumpkinAudio')
  const query=new URLSearchParams(location.search)
- const requested=Number(query.get('route'))
- route.selectedIndex=Number.isInteger(requested)&&requested>=1&&requested<=courses.length?requested-1:3
  const pref='hugo.pumpkin.audio'
  dub.value=(query.get('audio')||localStorage.getItem(pref))==='sv'?'sv':'rtr'
  const duration=i=>dub.value==='rtr'&&scenes[i][3]||scenes[i][2]
@@ -66,7 +59,7 @@ export async function loadGame(api){
  document.querySelector('#gallery h2 span').textContent='07'
  galleryCards()
 
- let model,course,held=0,index=0,auto=false,video=null,after=null,viewing=false,current=0,ended=false
+ let model,held=0,video=null,after=null,viewing=false,current=0,ended=false
  const music=new Audio(base+'theme.mp3')
  music.loop=true
  function render(){
@@ -88,7 +81,7 @@ export async function loadGame(api){
  function preview(){
   close()
   viewing=false
-  model=game(courses[route.selectedIndex])
+  model=game()
   render()
  }
  function paint(){
@@ -137,9 +130,8 @@ export async function loadGame(api){
  }
  function start(){
   close()
-  viewing=false;auto=demo.checked
-  course=courses[route.selectedIndex]
-  index=0;model=game(course)
+  viewing=false
+  model=game()
   music.currentTime=0
   clip(0,ride)
  }
@@ -155,9 +147,7 @@ export async function loadGame(api){
  function update(){
   if(video){paint();return}
   const before=model.view()
-  if(auto){
-   while(course.inputs[index]?.[0]===before.tick)model.key(course.inputs[index++][1])
-  }else if(held&&!before.action&&!before.queued)model.key(held)
+  if(held&&!before.action&&!before.queued)model.key(held)
   model.step()
   const s=model.view()
   render()
@@ -171,7 +161,7 @@ export async function loadGame(api){
  function key(code,paused,repeat){
   const n=numbers[code]
   if(!n)return false
-  if(!paused&&!repeat&&!video&&!auto){
+  if(!paused&&!repeat&&!video){
    model.key(n)
    if(n!==5)held=n
   }

@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="home">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Скейт · Позвоните Кузе</title>
+<title>Игры · Позвоните Кузе</title>
 <link rel="icon" href="art/phone.svg">
-<link rel="stylesheet" href="style.css?v=collage-1">
+<link rel="stylesheet" href="style.css?v=catalog-credits-1">
 <header><div class="wrap top">
-<a class="brand" href="#play" aria-label="Позвоните Кузе"><span class="call"></span><span class="name"></span></a>
-<a href="#catalog"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2-2h.2"/></svg>Игры</a>
-<a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9l-1-4 18-3 1 4ZM7 5l3 3m3-4 3 3M10 13l4 2-4 2z"/></svg>Анимации</a>
+<a class="brand" href="./" aria-label="Позвоните Кузе"><span class="call"></span><span class="name"></span></a>
+<a href="./" aria-label="Игры"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-2 2q-5 4-5-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.2m2-2h.2"/></svg>Игры</a>
+<a href="credits.html" class="credits-link" aria-label="Авторы"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 5a4 4 0 0 1 0 7m2 2q4 1 4 7"/></svg>Авторы</a>
+<a href="#gallery" aria-label="Анимации"><svg viewBox="0 0 24 24"><path d="M3 9h18v12H3zM3 9l-1-4 18-3 1 4ZM7 5l3 3m3-4 3 3M10 13l4 2-4 2z"/></svg>Анимации</a>
 <button id="openMix" popovertarget="mixer" title="Микшер (M)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/><g fill="#11121b"><circle cx="6" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="8" cy="15" r="2"/></g></svg>Микшер</button><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="muted" d="m16 9 6 6m0-6-6 6"/></svg><span>Звук включён</span></button></div></header>
 <section id="mixer" popover aria-label="Микшер">
 <div class="mix-head"><strong>Микшер</strong><button popovertarget="mixer" popovertargetaction="hide" aria-label="Закрыть микшер">×</button></div>
@@ -25,7 +26,7 @@
 <div id="player" hidden><button id="toggle">Пауза</button><input id="seek" type="range" min="0" value="0" aria-label="Кадр"><span id="time"></span><button id="back">Закрыть</button></div>
 </section>
 </div>
-<div class="console"><i></i><div class="speaker"></div><div class="keys"><kbd>←</kbd><kbd>→</kbd> Манёвр <kbd>Пробел</kbd> Пауза <button id="full" title="На весь экран" aria-label="На весь экран">⛶</button></div>
+<div class="console"><i></i><div class="speaker"></div><div class="keys"><span id="directions"><kbd>←</kbd><kbd>→</kbd></span><span class="pause-key"><kbd>Пробел</kbd> Пропуск</span> <span class="pause-key"><kbd>Enter</kbd> Пауза</span> <button id="full" title="На весь экран" aria-label="На весь экран">⛶</button></div>
 </div></div>
 <aside>
 <small hidden>Финальный уровень</small>
@@ -47,12 +48,13 @@
 </div>
 <section id="catalog" class="shelf">
 <div class="shelf-head"><h2>Игры <span id="gameCount"></span></h2>
+<a class="versions-link" href="versions.html">Версии игр</a>
 <button id="allGames" aria-controls="library" aria-expanded="false">Все игры</button>
 <div class="paging"><button id="prev" aria-label="Предыдущие игры">‹</button><button id="next" aria-label="Следующие игры">›</button></div></div>
 <nav id="library" aria-label="Выбор игры"></nav>
 </section>
 <section id="gallery" class="shelf"><h2>Анимации <span>04</span></h2><div id="cards"></div></section>
 </main>
-<script type="importmap">{"imports": {"./gifts.js": "./gifts.js?v=collage-1", "./platin_engine.js": "./platin_engine.js?v=sledge-2", "./final_engine.js": "./final_engine.js?v=classic-1", "./wild_engine.js": "./wild_engine.js?v=forest-42-1", "./editions.js": "./editions.js?v=balloon-1", "./scene_groups.js": "./scene_groups.js?v=takes-1", "./dubbing.js": "./dubbing.js?v=ru-sync-3", "./collection.js": "./collection.js?v=blue-3", "./controls.js": "./controls.js?v=collage-1", "./gold.js": "./gold.js?v=classic-1", "./gold_gallery.js": "./gold_gallery.js?v=help-1", "./gold_host.js": "./gold_host.js?v=classic-1", "./media.js": "./media.js?v=18e56a5-2", "./bridge.js": "./bridge.js?v=help-1", "./challenges.js": "./challenges.js?v=help-1", "./courses.js": "./courses.js?v=help-1", "./mine.js": "./mine.js?v=help-1", "./river.js": "./river.js?v=help-1", "./classic.js": "./classic.js?v=balloon-1", "./classic-data.js": "./classic-data.js?v=classic-1", "./classic-audio.js": "./classic-audio.js?v=classic-1"}}</script>
-<script type="module" src="game.js?v=collage-1"></script>
+<script type="importmap">{"imports": {"./gifts.js": "./gifts.js?v=catalog-credits-1", "./platin_engine.js": "./platin_engine.js?v=sledge-2", "./final_engine.js": "./final_engine.js?v=classic-1", "./wild_engine.js": "./wild_engine.js?v=forest-42-1", "./editions.js": "./editions.js?v=catalog-credits-1", "./scene_groups.js": "./scene_groups.js?v=takes-1", "./dubbing.js": "./dubbing.js?v=ru-sync-3", "./collection.js": "./collection.js?v=catalog-credits-1", "./controls.js": "./controls.js?v=catalog-credits-1", "./gold.js": "./gold.js?v=classic-1", "./gold_gallery.js": "./gold_gallery.js?v=help-1", "./gold_host.js": "./gold_host.js?v=catalog-credits-1", "./media.js": "./media.js?v=18e56a5-2", "./bridge.js": "./bridge.js?v=help-1", "./challenges.js": "./challenges.js?v=help-1", "./courses.js": "./courses.js?v=help-1", "./mine.js": "./mine.js?v=help-1", "./river.js": "./river.js?v=help-1", "./classic.js": "./classic.js?v=balloon-1", "./classic-data.js": "./classic-data.js?v=classic-1", "./classic-audio.js": "./classic-audio.js?v=classic-1", "./library.js": "./library.js?v=catalog-credits-1", "./game.js": "./game.js?v=catalog-credits-1"}}</script>
+<script type="module" src="library.js?v=catalog-credits-1"></script>
 </html>

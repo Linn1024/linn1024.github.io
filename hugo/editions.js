@@ -14,7 +14,7 @@ const plans={
  minetrack:['', '462','intro','007-01','end_good','007-09','vogn','score','','intoloft intobar end_bad'],
  swamp:['Перепрыгивай ямы (↑) и пригибайся под птицами и летучими мышами (↓). Запомни голоса двух животных. У ворот выбери их в том же порядке кнопками 1–6.', '82','introspeak','020-01','endgate','020-13','bg_birds','scoretal','mud bird sack bat water','mudhul bird_crash bat1 mlhul_wave'],
  river:['', '465','talk','030-01','outro','outro','ambience','items','','rockf whirlanim1 deadend1'],
- stones:['Прыгай между дорожками (← и →), избегая камней и сетей. Запомни два знака из книги совы. У ворот стрелками поверни колесо первым знаком вверх и нажми 0 или Enter. Повтори со вторым знаком.', '46','hugoind_04','029-01','hugoud_01',null,'rulle2-lp','hugoscore','lava sack net lava sign','stenrammersekvensa netsekvens stenskreda2'],
+ stones:['Прыгай между дорожками (← и →), избегая камней и сетей. Запомни два знака из книги совы. У ворот стрелками поверни колесо первым знаком вверх и нажми 0. Повтори со вторым знаком.', '46','hugoind_04','029-01','hugoud_01',null,'rulle2-lp','hugoscore','lava sack net lava sign','stenrammersekvensa netsekvens stenskreda2'],
  applejack:['Лови яблоки, пока они не упали на землю. Передвигай Кузю стрелками ← и →.', '46','intro1','015-01','outro','015-05','mainmusic',null,'apple','preoutro'],
  magich:['Под каким напёрстком шарик? Следи за ним, пока напёрстки меняются местами, а потом нажми 1, 2 или 3.', '456','hugoface','016-01','hugoface','016-04','fugle-lp','numbers','cup','hugoface']
 }
@@ -24,7 +24,7 @@ const panelKeys={
  dolmen:['←','→','↑','9','↓','3','0'],
  balloon:['←','↑','↓','→','0'],
  magich:['1','2','3'],
- stones:['←','→','0','Enter'],
+ stones:['←','→','0'],
  swamp:['↑','↓','1–6'],
  snowboard:['←','5','→','0'],
  parachute:['←','→','5','0']
@@ -206,7 +206,7 @@ function create(t){
   movie('tremmer_op_07',0)
   sprite('drejehjul_13',wheel,0,-16)
   sprite('hugo_pos_11',2-turn*2,0,-16)
-  if(t.showArrows)text('←   Enter   →',160,28,15)
+  if(t.showArrows)text('←   0   →',160,28,15)
  }
  if(g==='swamp'){
   const first=rand(6)+1,other=rand(5)+1

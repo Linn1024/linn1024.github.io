@@ -64,7 +64,7 @@ export async function loadGame(api){
  }
  function key(code,paused,repeat){
   const d=/^(ArrowLeft|KeyA|Digit4|Numpad4)$/.test(code)?-1:/^(ArrowRight|KeyD|Digit6|Numpad6)$/.test(code)?1:0
-  if(!paused&&!repeat&&!gallery&&t>=0&&(d||code==='Enter')){
+  if(!paused&&!repeat&&!gallery&&t>=0&&d){
    t=duration-1
    return true
   }
@@ -111,7 +111,7 @@ export async function loadGame(api){
   render()
   if(end){
    count=step.read(0xa0)
-   description.textContent='В мешке '+count+' из 20 подарков. Нажми Enter, чтобы перейти к итоговому счёту.'
+   description.textContent='В мешке '+count+' из 20 подарков. Нажми пробел, чтобы перейти к итоговому счёту.'
    silence();pad.reset();t=0;endFrame()
   }
  }
@@ -128,7 +128,7 @@ export async function loadGame(api){
   endFrame()
  }
  const instructions='Лови подарки в корзину стрелками ← и →. Когда вагонетка остановится, подойди к краю и ещё раз нажми стрелку в её сторону. В корзину помещаются три подарка. Чёрные коробки очков не дают.'
- document.querySelector('.keys').innerHTML='<kbd>←</kbd> <kbd>→</kbd> <kbd>Пробел</kbd> Пауза'
+ $('directions').innerHTML='<kbd>←</kbd> <kbd>→</kbd>'
  document.querySelector('#gallery h2 span').textContent='01'
  renderGroups($('cards'),[{title:'Финал',cards:['Мешок подарков']}],name=>{
   const [button,canvas]=sceneButton(name,duration*interval,0)
@@ -137,6 +137,7 @@ export async function loadGame(api){
   return button
  })
  return {preview,start,update,key,release,interval:()=>interval,setVersion(){},
+  skip(){if(t>=0&&!gallery){t=duration-1;update()}},
   redraw(){if(t<0)render();else show()},
   atEnd:()=>gallery&&t===duration-1,replay,
   seek(i){

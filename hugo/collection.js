@@ -76,12 +76,10 @@ export async function loadResources(game,preload){
   return {audio,graphics,movies,sync,durationMs,files,loops,partsCatalog:catalog}
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
-const keys={ArrowLeft:4,ArrowRight:6,ArrowUp:8,ArrowDown:2,Enter:5,KeyA:4,KeyD:6,KeyW:8,KeyS:2}
+const keys={ArrowLeft:4,ArrowRight:6,ArrowUp:8,ArrowDown:2,KeyA:4,KeyD:6,KeyW:8,KeyS:2}
 export async function loadGame(api){
   const {game,ctx,$,play,silence,overlay}=api
-  // The Stones gate accepts Return or phone key 0, not the usual fire key 5.
-  const keyNumber=code=>game==='stones'&&(code==='Enter'||code==='NumpadEnter')?0:
-    game==='parachute'&&(code==='ArrowUp'||code==='KeyW')?5:
+  const keyNumber=code=>game==='parachute'&&(code==='ArrowUp'||code==='KeyW')?5:
     keys[code]??Number(code.replace(/^(Digit|Numpad)/,''))
   const translated=['mountain','train','plane','forest','scuba','lumberjack','icecavern','labyrinth'].includes(game)
   const engine=await import(translated?'./gold.js':game==='rope'||game==='key'||game==='witch'?'./final_engine.js':
@@ -337,7 +335,7 @@ export async function loadGame(api){
   }
   setup()
   document.querySelector('aside p').textContent=action.description
-  document.querySelector('.keys').innerHTML=action.keys.map(k=>'<kbd>'+k+'</kbd>').join('')+' <kbd>Пробел</kbd> Пауза '
+  $('directions').innerHTML=action.keys.map(k=>'<kbd>'+k+'</kbd>').join('')
   // Keep the individual layers available without making hundreds of thumbnails.
   const layers=document.createElement('details')
   const label=document.createElement('summary')
@@ -381,10 +379,7 @@ export async function loadGame(api){
     text((k*.04).toFixed(1)+' / '+(durationMs[name]/1000).toFixed(1)+' с',160,144,11,'#eee')
   },name,40))
   $('cards').after(layers)
-  const full=document.createElement('button')
-  full.id='full';full.textContent='⛶';full.title='На весь экран'
-  full.onclick=()=>$('screen').requestFullscreen()
-  document.querySelector('.keys').append(full)
+
   document.querySelector('#gallery h2 span').textContent=String(action.cards.length).padStart(2,'0')
   function makeCard(card){
     let ms=0
@@ -482,6 +477,10 @@ export async function loadGame(api){
     },
     release(code){
       if(session)session.io.release(code===undefined?undefined:keyNumber(code))
+    },
+    skip(){
+      if(session)session.io.skip(session.step)
+      else if(script){silence();next()}
     },
     key(code,paused,repeat){
       const n=keyNumber(code)

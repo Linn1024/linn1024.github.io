@@ -5,70 +5,7 @@ import {tracks as historic} from './classic-data.js'
 import {tiles,film,sprites,bytes,SkateMix,soundGroup} from './media.js'
 
 const $=id=>document.getElementById(id), ctx=$('game').getContext('2d')
-const names={
-  swamp:'Болото',lumberjack:'Брёвна',river:'Дикая река',stones:'Камни',scuba:'Кузя-ныряльщик',
-  labyrinth:'Лабиринт',icecavern:'Ледяная пещера',forest:'Лес',logbridge:'Мост',nimbus:'Мотоцикл',
-  parachute:'Парашют',dolmen:'Пещера',train:'Поезд',balloon:'Полёт на шаре',plane:'Самолёт',
-  sledge:'Санки',mountain:'Серпантин',cliffhanger:'Скалолаз',skate:'Скейт',snowboard:'Сноуборд',minetrack:'Шахта',
-  rope:'Верёвки',key:'Ключи',witch:'Ведьма',applejack:'Яблочный урожай',gifts:'Подарки',magich:'Напёрстки'
-}
-const query=new URLSearchParams(location.search)
-// Preserve links from when Gifts was an Applejack variant.
-if(query.get('game')==='applejack'&&query.get('version')==='gifts'){
-  query.set('game','gifts')
-  query.delete('version')
-  history.replaceState(null,'','?'+query+location.hash)
-}
-const requested=query.get('game')
-const legacy=query.get('edition')
-const game=Object.hasOwn(names,requested)?requested:legacy==='platin'?'snowboard':legacy==='wild'?'minetrack':'skate'
-const finals=['rope','key','witch','applejack','gifts','magich']
-const finale=finals.includes(game)
-const gifts=game==='gifts'
-const preference='hugo.final'
-const library=$('library')
-function pageWidth(){
-  const step=library.children[1].offsetLeft-library.firstElementChild.offsetLeft
-  return step*Math.max(1,Math.round(library.clientWidth/step)-1)
-}
-function updateArrows(){
-  $('prev').disabled=library.scrollLeft<=1
-  $('next').disabled=library.scrollLeft+library.clientWidth>=library.scrollWidth-1
-}
-for(const [id,dir] of [['prev',-1],['next',1]]){
-  $(id).onclick=()=>library.scrollBy({left:dir*pageWidth(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-}
-library.addEventListener('scroll',updateArrows)
-new ResizeObserver(updateArrows).observe(library)
-for(const [id,title] of Object.entries(names)){
-  const link=document.createElement('a')
-  link.href='?game='+id
-  link.textContent=title
-  const img=new Image()
-  img.src='previews/gold/'+id+'.png?v=digits-1'
-  img.alt=''
-  link.prepend(img)
-  if(finals.includes(id)){
-    link.classList.add('bonus')
-    link.setAttribute('aria-description','Финальный уровень')
-  }
-  if(id===game)link.setAttribute('aria-current','page')
-  library.append(link)
-}
-$('gameCount').textContent=library.childElementCount
-function centerGame(){
-  const current=library.querySelector('[aria-current]')
-  library.scrollLeft=current.offsetLeft-(library.clientWidth-current.offsetWidth)/2
-  updateArrows()
-}
-centerGame()
-$('allGames').onclick=()=>{
-  const expanded=library.classList.toggle('expanded')
-  $('allGames').setAttribute('aria-expanded',String(expanded))
-  $('allGames').textContent=expanded?'Свернуть':'Все игры'
-  document.querySelector('.paging').hidden=expanded
-  if(!expanded)centerGame()
-}
+import {game,names,query,finals,finale,gifts,preference} from './library.js'
 document.querySelector('main small').hidden=!finale
 for(const id of finals)$('final').add(new Option(names[id],id))
 let other
@@ -605,17 +542,29 @@ window.addEventListener('keydown',e=>{
   }
   if($('mixer').matches(':popover-open')&&(e.code==='Escape'||$('mixer').contains(e.target)))return
   if(e.target===$('seed')||e.target.tagName==='SELECT'||phase==='menu')return
-  if(e.target===$('seek')&&e.code!=='Space')return
+  if(e.target===$('seek')&&!['Space','Enter','NumpadEnter'].includes(e.code))return
   if(e.target.classList?.contains('control')&&['Space','Enter'].includes(e.code))return
   if(handleKey(e.code,e.repeat))e.preventDefault()
 })
 const pad=controls(game,$('game'),()=>!['menu','done'].includes(phase)&&$('player').hidden,
   handleKey,code=>other?.release(code))
 function handleKey(code,repeat=false){
+  if(code==='Enter'||code==='NumpadEnter'){
+    if(!repeat)pause()
+    return phase!=='done'
+  }
+  if(code==='Space'){
+    if(repeat||paused)return true
+    if(!$('player').hidden)menu()
+    else if(phase==='other')other.skip()
+    else if(phase==='intro'||phase==='board')ride()
+    else if(phase==='talk'){silence();after()}
+    else if(phase==='cut')endClip()
+    return true
+  }
   if(phase==='other'&&other.key(code,paused,repeat))return true
-  const handled=['ArrowLeft','ArrowRight','Space','Digit4','Digit6','Numpad4','Numpad6'].includes(code)
+  const handled=['ArrowLeft','ArrowRight','Digit4','Digit6','Numpad4','Numpad6'].includes(code)
   if(repeat)return handled
-  if(code==='Space')pause()
   if(code==='Escape'&&!document.fullscreenElement)menu()
   if(phase==='ride'&&!paused&&!state){
     if(['ArrowLeft','Digit4','Numpad4'].includes(code))queued=1

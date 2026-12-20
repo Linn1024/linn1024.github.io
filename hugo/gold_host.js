@@ -5,6 +5,25 @@ import {dialogue} from './dubbing.js'
 export function pictureIndex(file,k,count){
  return file==='baggrund_m.sand4' && k===count ? 0 : k
 }
+// Some releases do not poll Space during dialogue. Only advance while
+// the same non-interactive sequence is being drawn. Exclude maps and puzzles.
+const sequences={
+ witch:['dooropen','bombdie','timeout'],
+ river:['mund','rockf','outro'],
+ swamp:['introspeak','bat1 bat2'],
+ forest:['hugo_hello','hugo-rock hgrock msyncrck','branch-groggy branch-speak','hgsaks trap-hurts traptalk','hgkatfly catapult-speak hgkathng hanging_mouth'],
+ mountain:['start','hugofall china hugotree treemout','bcrash rocktalk','timeout2 timeout1','endtalk','hugotalk'],
+ train:['scrllay','brase','htalest'],
+ plane:['intrback introlaunch','flydyna plane_hitground hugo_crashed hugohitbombtalk','flylyn crash_cloud hugocrashedcloud cldsync','gascrash1 gascrash2 gascrash3 gascrash4 gascrash5','cataend faldend kranslot hugoout'],
+ scuba:['badbrotale2 jump&splash','blaeksekv blaeksekvtale','krabbid bobbleblow','wfall1 wfall2 wfall3 vandmund','emptybaby2','slutsekvens slutsekvenstale2','dykstortale'],
+ lumberjack:['mole startmth hghoptilstamme','hugofalderi_final','hugoroterer+v','svup&elgudtilvv svup&elgudtilhv','scyllaspellfin','hghugovenderrundt slutmundframes','bighugobackv'],
+ icecavern:['startspk_02tw vendhf3','hoppeforkertvenstre hoppeforkerthojre ramtafboksevenstre ramtafboksehojre ramtafsten','sluttale','hugobig'],
+ labyrinth:['intropic','hblownr2','hugoturnswagon hugowagonspeak','faldegennemhul faldened2 riverhead','hugobig'],
+ cliffhanger:['introback introspeak','gargdie gargspeak','diespeak','stonedie stonespeak','dynadie dynspeak','flamedie flamespeak','goatdiev goatdieh','timesup timespeak','outro outhugo'],
+ minetrack:['intro','intobar intoloft gabemund','end_bad','end_good slutmund'],
+ stones:['scyllab scylla eye hugoturn','stenrammersekvensa stenrammersekvensb','netsekvens netsekvenssnak','stenskreda2 stenskredb2 stenskredc2','fangetsync_05'],
+ applejack:['intro1','@speak1','intro2 speak2 intro3','outro']
+}
 export function host(t){
  const {ctx,graphics,movies}=t
  const clips=new Map(),streams=new Map(),voices=new Set(),levels=new Map()
@@ -14,6 +33,13 @@ export function host(t){
  // Dolmen has distinct controls for calling the lift and riding it.
  if(t.game==='dolmen')Object.assign(buttons,{Action1:9,Action2:3})
  let ms=40,code=0,key=-1,ttl=0,ended=false,draws=0,now=0
+ const parts=new Map()
+ for(const group of sequences[t.game]||[])for(const name of group.split(' '))parts.set(name,group)
+ let section,observed=false,skipPending=0,deferred=null
+ function observe(name){
+  if(!observed){section=null;observed=true}
+  section??=parts.get(name)
+ }
  let film=null,finalResult
  const forest=t.game==='forest'
  let rockFrame=false
@@ -30,6 +56,7 @@ export function host(t){
   if(t.game==='key'&&(file==='kugleend'||file==='gitter'))finalResult=file==='kugleend'
   if(t.game==='witch'&&file==='timeout')finalResult=false
   if(draws===now)t.pad?.reset()
+  observe(file)
   draws++
   // 108B sequences 445200 / 4452C8 play the chosen animal two
   // frames after the lock clicks, even if the guess was wrong.
@@ -73,6 +100,10 @@ export function host(t){
  function audio(file,volume,channel,offset=0){
   if((t.classic||t.galleryVersion?.())&&t.game==='dolmen'&&file==='skull-open')return
   if(!t.audio?.[file])return
+  if(deferred&&!t.loops.has(file)){
+   deferred.push([file,volume,channel,offset])
+   return
+  }
   if(!t.gallery&&/^\d{3}-/.test(file))speech=dialogue(file,t.sync)
   const loop=t.loops.has(file)
   if(loop&&playing(file,channel))return
@@ -148,15 +179,42 @@ export function host(t){
     if(sampled||n===undefined){ttl=0;key=-1;code=0}
    }else ttl=1
   },
+  // The original routines test the DirectInput space scan code.
+  // Keep it separate from held directions.
+  skip(step){
+   // Some games draw their first scene several ticks after launch.
+   if(parts.size&&!draws)for(let i=0;i<12&&!draws&&!ended;i++)step()
+   if(!section){
+    // Allow for input polling at a lower frequency than the main timer.
+    skipPending=8
+    return
+   }
+   const current=section
+   for(const v of voices)if(!t.loops.has(v.file))discard(v)
+   deferred=[]
+   try{
+    for(let i=0;i<1200&&!ended&&current===section;i++){
+     deferred.length=0
+     step()
+    }
+   }finally{
+    const last=deferred
+    deferred=null
+    if(!ended&&current!==section)for(const args of last)audio(...args)
+   }
+  },
   before(state){
    state.fill(0,0,t.game==='stones'?512:400)
    if(key>=0&&!(t.classic?.flight&&key===0)){state[code]=1;state[key===0?0x52:code&255]=1;state[key===0?11:key+1]=1}
+   if(skipPending){state[0x39]=1;skipPending--}
+   observed=false
    now=draws
    speech?.advance(ms)
    clock+=rockFrame?2*ms:ms
    rockFrame=false
   },
   after(){
+   if(draws!==now)skipPending=0
    // Wild River runs the looping film independently of the mouth poses.
    const roll=streams.get('bird_loop')
    if(roll){

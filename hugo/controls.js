@@ -62,12 +62,6 @@ export function controls(game,canvas,active,press,release){
   function keypad(){
     for(const label of document.querySelectorAll('.keys kbd')){
       const name=label.textContent
-      if(name==='Пробел'){
-        const group=document.createElement('span')
-        group.className='pause-key'
-        label.before(group)
-        group.append(label,label.nextSibling)
-      }
       const range=name.match(/^1–(\d)$/)
       const names=range?Array.from({length:+range[1]},(_,i)=>String(i+1)):[name]
       label.replaceWith(...names.map(text=>{

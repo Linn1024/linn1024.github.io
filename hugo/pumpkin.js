@@ -28,14 +28,15 @@ export async function loadGame(api){
  $('directions').innerHTML='<kbd>←</kbd> <kbd>5</kbd> <kbd>→</kbd>'
  $('settings').classList.add('pumpkin')
  $('settings').insertAdjacentHTML('beforeend',`<div id="pumpkinOptions">
-   <label class="row">Маршрут <select id="pumpkinRoute"></select></label>
+   <label class="row">Полёт светлячков <select id="pumpkinRoute"></select></label>
    <label class="row">Озвучка <select id="pumpkinAudio" aria-describedby="pumpkinNote">
     <option value="rtr">Русская (РТР)</option><option value="sv">Шведская</option>
    </select></label><div id="pumpkinNote"></div>
-   <label class="arrows"><input type="checkbox" id="pumpkinDemo"> Повтор из телеигры</label>
+   <label class="arrows"><input type="checkbox" id="pumpkinDemo" aria-describedby="pumpkinHint"> Повторить ходы игрока из эфира</label>
+   <div id="pumpkinHint" style="font-size:13px;color:var(--dim)">В каждой партии светлячки летают по-разному. В режиме повтора Кузя играет сам.</div>
   </div>`)
  const route=$('pumpkinRoute'),dub=$('pumpkinAudio'),demo=$('pumpkinDemo')
- courses.forEach((_,i)=>route.add(new Option((i+1)+' из '+courses.length,i)))
+ courses.forEach((_,i)=>route.add(new Option('Партия '+(i+1),i)))
  const query=new URLSearchParams(location.search)
  const requested=Number(query.get('route'))
  route.selectedIndex=Number.isInteger(requested)&&requested>=1&&requested<=courses.length?requested-1:3

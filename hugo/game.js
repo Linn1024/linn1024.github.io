@@ -9,7 +9,8 @@ import {game,names,query,finals,finale,gifts,preference} from './library.js'
 document.querySelector('main small').hidden=!finale
 for(const id of finals)$('final').add(new Option(names[id],id))
 let other
-$('finalChoice').hidden=finale
+const allowFinal=!finale&&game!=='pumpkin'
+$('finalChoice').hidden=!allowFinal
 const savedFinal=localStorage.getItem(preference)??localStorage.getItem('hugo.final.platin')??localStorage.getItem('hugo.final.wild')
 $('final').value=savedFinal===''||finals.includes(savedFinal)?savedFinal:'random'
 $('final').onchange=()=>localStorage.setItem(preference,$('final').value)
@@ -408,7 +409,7 @@ function paintClip(){
 function finish(won){
   silence()
   phase='done'
-  if(won&&!finale&&$('final').value){
+  if(won&&allowFinal&&$('final').value){
     const choice=$('final').value
     const next=choice==='random'?finals[Math.floor(Math.random()*finals.length)]:choice
     const url=new URL(location.href)

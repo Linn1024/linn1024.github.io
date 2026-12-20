@@ -12,6 +12,7 @@ const numbers={ArrowLeft:4,ArrowUp:5,ArrowRight:6,Digit4:4,Digit5:5,Digit6:6,Num
 export async function loadGame(api){
  const {$,ctx,pad,trackMedia}=api
  const img={}
+ const flights=await fetch(base+'flights.json').then(r=>r.json())
  await Promise.all('hill bush tree dirt scare fence bounce rival fly giveR give net poses secured held keys dial'.split(' ').map(async n=>{
   const picture=img[n]=new Image()
   picture.src=base+n+'.png'
@@ -81,7 +82,7 @@ export async function loadGame(api){
  function preview(){
   close()
   viewing=false
-  model=game()
+  model=game({flies:flights[0]})
   render()
  }
  function paint(){
@@ -131,7 +132,7 @@ export async function loadGame(api){
  function start(){
   close()
   viewing=false
-  model=game()
+  model=game({flies:flights[Math.floor(Math.random()*flights.length)]})
   music.currentTime=0
   clip(0,ride)
  }

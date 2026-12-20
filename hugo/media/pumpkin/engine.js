@@ -7,35 +7,9 @@ export function game(course){
  let tick=0,slot=0,held=0,delivered=0,misses=0,action=null,queued=null
  let returned=-1,caught=-1,hitTick=-1000,notice='',camera=0
  const history=[]
- // The local footage viewer supplies a course. Live play chooses destinations
- // only on simulation ticks, so repainting or pausing never rerolls a flight.
- const pick=n=>Math.floor(Math.random()*n)
- let flight
- function spawn(){
-  const from=delivered?slot-Math.sign(slot):pick(3)-1
-  const start=delivered?tick+35:0
-  flight={from,to:from,start,end:start+(delivered?65:0),depart:start+(delivered?65:period*(3+pick(2)))}
- }
- function travel(){
-  const from=flight.to
-  const inbound=delivered&&flight.from===from
-  const dir=inbound||Math.abs(from)===4?-Math.sign(from):pick(2)?1:-1
-  const distance=inbound?2+pick(2):1+pick(Math.min(3,4-dir*from))
-  const end=tick+distance*84
-  flight={from,to:from+dir*distance,start:tick,end,depart:end+period*(distance+2+pick(2))}
- }
- if(!course)spawn()
  function fly(){
-  if(held)return null
-  if(!course){
-   const {from,to,start,end}=flight
-   if(tick<start)return null
-   const u=end===start?1:Math.min(1,(tick-start)/(end-start))
-   const x=196+84*interpolate(from,to,u)
-   const y=from===to?interpolate(-12,38,u):38-21*Math.sin(Math.PI*u)
-   return {id:delivered,x,y:Math.round(y),pose:Math.floor((tick-start)/4)%5}
-  }
   const paths=course.flies
+  if(held)return null
   const incoming=paths[caught+1]?.[0]
   if(caught>=0&&incoming&&tick<incoming[0]){
    // After a delivery, let the next light approach its first measured point.
@@ -102,7 +76,6 @@ export function game(course){
   notice=''
   if(tick>=3000)return
   tick++
-  if(!course&&!held&&tick>=flight.depart)travel()
   if(action&&tick>=action.start+period)action=null
   if(queued&&tick>=queued.start&&!action){
    action=queued;queued=null
@@ -123,7 +96,6 @@ export function game(course){
   }
   if(action.type==='give'&&t===42&&held){
    held--;delivered++;returned=tick;hitTick=tick;notice='give'
-   if(!course)spawn()
   }
  }
  function view(){

@@ -7,25 +7,46 @@ export function game(course){
  let tick=0,slot=0,held=0,delivered=0,misses=0,action=null,queued=null
  let returned=-1,caught=-1,hitTick=-1000,notice='',camera=0
  const history=[]
- function fly(){
-  const paths=course.flies
-  if(held)return null
+ // Video time includes the TV player's detours. Start each subsequent
+ // recorded segment on delivery instead of waiting for the broadcast clock.
+ let offset=0
+ const paths=course.flies.slice()
+ const extra=course.extra||course.flies.slice(1)
+ function nextLight(){
+  if(delivered>=6)return
+  const next=paths[caught+1]
+  // Players can hand off on either side. Reflect the recorded path if
+  // they chose the other beaver, keeping its distance and timing intact.
+  if(next&&Math.abs(next[0][1]-(196+slot*84))>340)
+   paths[caught+1]=next.map(([at,x,...rest])=>[at,392-x,...rest])
+  if(!next){
+   const near=extra.filter(r=>Math.abs(r[0][1]-(196+slot*84))<=96)
+   const pool=near.length?near:extra
+   if(!pool.length)return
+   const segment=pool[(delivered-1)%pool.length]
+   const delta=paths[caught].at(-1)[0]+100-segment[0][0]
+   paths.push(segment.map(([at,...pose])=>[at+delta,...pose]))
+  }
+  offset=paths[caught+1][0][0]-returned-65
+ }
+ function fly(now=tick+offset){
+  if(held||delivered>=6)return null
   const incoming=paths[caught+1]?.[0]
-  if(caught>=0&&incoming&&tick<incoming[0]){
+  if(caught>=0&&incoming&&now<incoming[0]){
    // After a delivery, let the next light approach its first measured point.
-   const start=Math.min(returned+35,incoming[0]-65)
-   if(tick<start)return null
-   return {id:caught+1,x:incoming[1],y:interpolate(-12,incoming[2],(tick-start)/65)}
+   const start=incoming[0]-65
+   if(now<start)return null
+   return {id:caught+1,x:incoming[1],y:interpolate(-12,incoming[2],(now-start)/65)}
   }
   for(let i=paths.length-1;i>=0;i--){
    const route=paths[i],a=route[0],b=route.at(-1)
-   if(tick<a[0])continue
+   if(now<a[0])continue
    if(i<=caught)return null
    let x=b[1],y=b[2],sample=b
-   if(tick>b[0]){
+   if(now>b[0]){
     // Bridge unobserved stretches with flights between reachable pumpkins.
     const next=paths[i+1]?.[0]
-    const dt=tick-b[0],gap=next?next[0]-b[0]:Infinity
+    const dt=now-b[0],gap=next?next[0]-b[0]:Infinity
     const near=clamp(Math.round((x-196)/84),-4,4)
     const target=next?next[1]:196
     const direction=Math.sign(target-x)||1
@@ -42,17 +63,17 @@ export function game(course){
      y=interpolate(38,next[2],u)-12*Math.sin(Math.PI*u)
     }else{x=stop;y=38}
    }else{
-    const j=route.findIndex(pt=>pt[0]>=tick)
-    sample=route[j][0]===tick?route[j]:route[j-1]
+    const j=route.findIndex(pt=>pt[0]>=now)
+    sample=route[j][0]===now?route[j]:route[j-1]
     if(j<1){x=a[1];y=a[2]}
     else{
      const p=route[j-1],q=route[j]
-     x=interpolate(p[1],q[1],(tick-p[0])/(q[0]-p[0]))
-     y=interpolate(p[2],q[2],(tick-p[0])/(q[0]-p[0]))
+     x=interpolate(p[1],q[1],(now-p[0])/(q[0]-p[0]))
+     y=interpolate(p[2],q[2],(now-p[0])/(q[0]-p[0]))
     }
    }
    // Hold each recorded video pose while collision coordinates interpolate.
-   const elapsed=tick-sample[0]
+   const elapsed=now-sample[0]
    const pose=((sample[3]??0)+Math.floor(elapsed/4))%5
    const frame=elapsed<4&&sample.length===4?sample:null
    return {id:i,x,y:Math.round(y),pose,px:frame?.[1],py:frame?.[2]}
@@ -65,7 +86,7 @@ export function game(course){
   const from=action?.to??slot
   const d=n-5,edge=Math.abs(from+d)>4
   const type=!d?'net':edge?'give':'move'
-  if(edge&&!held)return false
+  if(edge&&!held||!d&&held)return false
   let k=Math.ceil((tick-launch-(type==='move'?0:12+Math.floor(tick/500)))/period)
   if(action)k=Math.max(k,1+(action.start-launch)/period)
   const start=launch+k*period
@@ -95,7 +116,7 @@ export function game(course){
    history.push([tick,notice,slot,goal?.x])
   }
   if(action.type==='give'&&t===42&&held){
-   held--;delivered++;returned=tick;hitTick=tick;notice='give'
+   held--;delivered++;returned=tick;hitTick=tick;notice='give';nextLight()
   }
  }
  function view(){
@@ -112,7 +133,12 @@ export function draw(g,img,s,arrows){
  g.fillStyle='#57332b';g.fillRect(0,0,320,256)
  tile('hill',-34-Math.round(cam/12),55)
  tile('bush',-68-Math.round(cam/6),102)
- tile('tree',-136-Math.round(cam/3),0)
+ const treeX=-136-Math.round(cam/3)
+ tile('tree',treeX,0)
+ // Use clean canopy samples from the same panorama at the two capture seams.
+ for(const [dst,src] of [[400,245],[536,68]]){
+  g.drawImage(img.tree,src,10,44,8,treeX+dst,10,44,8)
+ }
  for(let j=-cam%84-84;j<320;j+=84)tile('dirt',j,193)
  tile('scare',191-Math.round(cam/2),109)
  tile('fence',-272-Math.round(cam*2/3),159)

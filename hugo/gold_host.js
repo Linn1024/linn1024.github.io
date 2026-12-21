@@ -47,7 +47,12 @@ export function host(t){
  let speech=null
  let clock=0,mode=Number(t.hard)
  const settings={PlayMode:mode,OneScore:t.score||0,Players:1,OneLifes:3,EndScene:0}
+ let harvesting=false
  function paint(file,k,x=0,y=0){
+  if(t.game==='applejack'&&t.orchard&&(file==='mainback'||file==='outro')){
+   const active=file==='mainback'
+   if(harvesting!==active){harvesting=active;t.orchard(active)}
+  }
   // Hold each new boulder frame for two ticks, including in gallery exports.
   // HUD-only draws and the following dialogue keep the normal Forest rate.
   if(forest&&(file==='hugo-rock'||file==='hgrock'))rockFrame=true

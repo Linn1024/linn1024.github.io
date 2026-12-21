@@ -250,3 +250,27 @@ summary::marker{color:var(--gold);font-size:15px}
 #settings.pumpkin select{font-size:14px;background:#101d3c;border:2px solid #506a9b;border-radius:10px;padding:6px 8px}
 #pumpkinOptions .row{margin-top:7px}
 #pumpkinNote{font-size:13px;color:var(--dim)}
+
+.top .vk-link{white-space:nowrap;margin-left:auto}
+.top #sound+.vk-link{margin-left:0}
+.home .top #sound+.vk-link{margin-left:auto}
+.fan-note{font-size:12px;line-height:1.55;font-weight:600;text-align:center;color:#b9c8eb;margin-block:28px 0;padding:16px 5% 24px;border-top:1px solid var(--line)}
+.book-nav{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.book-nav .vk-link{display:flex;align-items:center;gap:6px;font-size:14px}
+.book-nav svg{width:24px;height:24px}
+@media(max-width:1210px){html:not(.home,.credits) .top #sound+.vk-link span{display:none}}
+@media(max-width:680px){
+ .home .top .vk-link,.credits .top .vk-link{font-size:14px;gap:5px}
+ .top .vk-link span{display:none}
+ .top .vk-link{flex-shrink:0}
+}
+@media(max-width:400px){.top{gap:7px}.top .brand{width:90px}.top a:not(.brand) svg,#openMix svg{width:22px;height:22px}}
+
+@media(min-width:1101px){
+ .top:has(#openMix){gap:19px}
+ .top:has(#openMix) .brand{margin-right:12px}
+ .home .top:has(#openMix) .brand{margin-right:auto}
+}
+@media(min-width:681px) and (max-width:760px){
+ html:not(.home,.credits) .top{gap:10px}
+}

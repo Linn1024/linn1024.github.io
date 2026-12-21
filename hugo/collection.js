@@ -101,6 +101,15 @@ export async function loadGame(api){
   const engine=await import(translated?'./gold.js':game==='rope'||game==='key'||game==='witch'?'./final_engine.js':
     ['river','minetrack','stones','swamp'].includes(game)?'./wild_engine.js':'./platin_engine.js')
   const {audio,graphics,balloons,movies,sync,durationMs,files,loops,partsCatalog}=await loadResources(game,api.preload)
+  const orchardMusic=game==='applejack'?new Audio('./media/pumpkin/theme.mp3?v=harvest'):null
+  function orchard(start){
+    if(!orchardMusic)return
+    if(!start){orchardMusic.stop?.();return}
+    orchardMusic.currentTime=0
+    orchardMusic.loop=true
+    api.trackMedia(orchardMusic,'music',.52)
+    orchardMusic.play().catch(()=>{})
+  }
   let descent,early=false,loaded=false
   const effects=earlyAudio[game]||{}
   const normalDurations={...durationMs}
@@ -516,7 +525,7 @@ export async function loadGame(api){
         const launch=(module,initial)=>{
         const classic=args[3]?classicRules(module,mode,args[1],descent):null
         if(classic&&module==='sledge')classic.warnBird=()=>sound('30_adah')
-        session=engine.gold({classic,pad:api.pad,continuousKeys:!translated,game:module,files:module===game?(classic?originalFiles:files):partsCatalog[module],loops,audio,durationMs,ctx,graphics,movies,sync,score:initial,hard:!!mode,rand,count,sound,stopAll:silence,
+        session=engine.gold({classic,orchard,pad:api.pad,continuousKeys:!translated,game:module,files:module===game?(classic?originalFiles:files):partsCatalog[module],loops,audio,durationMs,ctx,graphics,movies,sync,score:initial,hard:!!mode,rand,count,sound,stopAll:silence,
           get showArrows(){return tools.showArrows},
           complete(won,value){
             if(module==='ropeintro'){silence();launch('ropeoutro',value);return}

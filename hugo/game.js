@@ -321,10 +321,18 @@ function soundtrackFrame(){
   if(bg>=160&&bg<463)return 517+Math.floor((bg-160)*483/303)
   return 250
 }
+// Gold 43A46A: the board moves each tick, the riding pose every other tick.
+// The post-bag poses (row 5) can be interrupted by the next turn.
+let glideX,glideSpeed,glideRow
+function glide(){
+  glideX+=glideSpeed
+  if(Math.abs(glideX)>30)glideSpeed=-glideSpeed
+}
 function ride(){
   silence()
   phase='ride'
-  state=tick=queued=0
+  state=tick=queued=glideRow=glideX=0
+  if(frame===0)glideSpeed=0
   mix.draw(soundtrackFrame())
   drawRide()
 }
@@ -468,8 +476,13 @@ function drawRide(){
   for(const [t,id] of active){
     for(const sprite of objects[id])gfx[sprite][frame-t]?.(ctx)
   }
-  const dx=state>5?(state===6?-1:1)*tick*10:0
-  gfx.hugoboard[state>5?0:moves[state][tick]](ctx,dx)
+  let dx=state===0?glideX:0
+  if(state>5){
+    // Start from the current board position without shifting the input window.
+    const target=state===6?-40:40
+    dx=Math.round(glideX+(target-glideX)*tick/4)
+  }
+  gfx.hugoboard[state>5?0:moves[state||glideRow][tick]](ctx,dx)
   drawHud()
   if($('arrows').checked){
     const left=state===1||state===3||state===6
@@ -497,7 +510,17 @@ function advance(){
       state=(left?1:2)+(bag>40&&bag<70?2:0)
       tick=0
     }
-  }else if(++tick>=moves[state].length)state=tick=0
+  }else if(!state){
+    glide()
+    if(frame%2===0&&++tick>=moves[glideRow].length)tick=glideRow=0
+  }else if(++tick>=moves[state].length){
+    // Gold 43A733: return from the side, then drift through the centre.
+    glideSpeed=state===1||state===3?2:-2
+    glideX=-10*glideSpeed
+    glideRow=state>=3?5:0
+    state=tick=0
+    glide()
+  }
   const left=state===1||state===3,right=state===2||state===4
   const hit=id=>classic()?age(id)===70:age(id)>64&&age(id)<71
   if((hit(104)&&left)||(hit(105)&&right)||(hit(106)&&!left&&!right))return clip(0)

@@ -332,7 +332,9 @@ function ride(){
   silence()
   phase='ride'
   state=tick=queued=glideRow=glideX=0
-  if(frame===0)glideSpeed=0
+  // Gold 43BDFE / 43BF01 starts drifting right before the first draw.
+  glideSpeed=2
+  glide()
   mix.draw(soundtrackFrame())
   drawRide()
 }
@@ -512,7 +514,8 @@ function advance(){
     }
   }else if(!state){
     glide()
-    if(frame%2===0&&++tick>=moves[glideRow].length)tick=glideRow=0
+    // 43A7C0 increments the background counter before the pose check.
+    if(frame%2===1&&++tick>=moves[glideRow].length)tick=glideRow=0
   }else if(++tick>=moves[state].length){
     // Gold 43A733: return from the side, then drift through the centre.
     glideSpeed=state===1||state===3?2:-2

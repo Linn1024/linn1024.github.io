@@ -76,6 +76,17 @@ $('allGames').onclick=()=>{
 
 export {game,names,query,finals,finale,gifts,preference}
 if(game){
+  // Fill the game panel before revealing it, even on a cold module load.
+  document.title=names[game]+' · Позвоните Кузе'
+  const heading=document.querySelector('h1')
+  heading.textContent=names[game]
+  heading.classList.toggle('long',names[game].length>10)
+  document.querySelector('main small').hidden=!finale
+  $('finalChoice').hidden=finale||game==='pumpkin'
+  if(game==='skate'){
+    document.querySelector('aside p').textContent='Собирай золото и объезжай камни стрелками ← и →. Увидишь бобра — держись левой полосы.'
+    $('directions').innerHTML='<kbd>←</kbd><kbd>→</kbd>'
+  }
   document.documentElement.classList.remove('home')
   import('./game.js')
 }

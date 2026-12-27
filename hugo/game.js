@@ -6,18 +6,12 @@ import {tiles,film,sprites,bytes,SkateMix,soundGroup} from './media.js'
 
 const $=id=>document.getElementById(id), ctx=$('game').getContext('2d')
 import {game,names,query,finals,finale,gifts,preference} from './library.js'
-document.querySelector('main small').hidden=!finale
 for(const id of finals)$('final').add(new Option(names[id],id))
 let other
 const allowFinal=!finale&&game!=='pumpkin'
-$('finalChoice').hidden=!allowFinal
 const savedFinal=localStorage.getItem(preference)??localStorage.getItem('hugo.final.platin')??localStorage.getItem('hugo.final.wild')
 $('final').value=savedFinal===''||finals.includes(savedFinal)?savedFinal:'random'
 $('final').onchange=()=>localStorage.setItem(preference,$('final').value)
-document.title=names[game]+' · Позвоните Кузе'
-document.querySelector('h1').textContent=names[game]
-document.querySelector('h1').classList.toggle('long',names[game].length>10)
-if(game!=='skate')document.querySelector('aside p').textContent='Загружаю ресурсы игры…'
 const mix=new SkateMix()
 $('arrows').checked=localStorage.getItem('skate.arrows')!=='off'
 $('arrows').onchange=()=>{

@@ -239,7 +239,10 @@ export function host(t){
   },
   before(state){
    state.fill(0,0,t.game==='stones'?512:400)
-   if(key>=0&&!(t.classic?.flight&&key===0)){state[code]=1;state[key===0?0x52:code&255]=1;state[key===0?11:key+1]=1}
+   // Dolmen polls both the scan table (43EB50) and named actions (43EC67).
+   // Its default scan branch 43EBE6 calls the lift, even for Digit2/8.
+   // Use the named bindings alone to avoid a second command for each tap.
+   if(key>=0&&t.game!=='dolmen'&&!(t.classic?.flight&&key===0)){state[code]=1;state[key===0?0x52:code&255]=1;state[key===0?11:key+1]=1}
    if(skipPending){state[0x39]=1;skipPending--}
    observed=false
    now=draws

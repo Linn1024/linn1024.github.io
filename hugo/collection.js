@@ -47,7 +47,8 @@ export async function loadResources(game,preload){
     }
   }
   await Promise.all(Array.from({length:6},worker))
-  const base={dolmen:'ordinary+tunnel',logbridge:'stream',snowboard:'snevejr',balloon:'2dgyngeny_final3',nimbus:'bgnormal',train:'trackcb',key:'baggrund',witch:'backpic',rope:'stairs',icecavern:'lysvenstre'}[game]
+  // Rope's TELE buttons and SCORE digits belong to the castle, not the stairs.
+  const base={dolmen:'ordinary+tunnel',logbridge:'stream',snowboard:'snevejr',balloon:'2dgyngeny_final3',nimbus:'bgnormal',train:'trackcb',key:'baggrund',witch:'backpic',rope:'caselive',icecavern:'lysvenstre'}[game]
   let palette=movies[base]?.palette
   if(raw[base])palette=(await sprites(base,raw[base])).palette
   if(['dolmen','logbridge'].includes(game)){

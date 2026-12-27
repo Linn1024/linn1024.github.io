@@ -48,7 +48,27 @@ export function host(t){
  let clock=0,mode=Number(t.hard)
  const settings={PlayMode:mode,OneScore:t.score||0,Players:1,OneLifes:3,EndScene:0}
  let harvesting=false
- function paint(file,k,x=0,y=0){
+ let witchScorePalette
+ const tilePalettes=new Map()
+ function tilePalette(fade){
+  if(!tilePalettes.has(fade)){
+   const base=graphics.backpic.palette,lit=graphics.pladepal.palette
+   const from=fade>0?base:lit,to=fade>0?lit:base,step=Math.abs(fade)
+   const palette=base.slice()
+   // PLADEPAL changes only the six stone shades in FLISER.
+   for(let i=32;i<=37;i++){
+    let color=0xff000000
+    for(const shift of [0,8,16]){
+     const a=from[i]>>>shift&255,b=to[i]>>>shift&255
+     color|=(a+Math.max(-step,Math.min(step,b-a)))<<shift
+    }
+    palette[i]=color
+   }
+   tilePalettes.set(fade,palette)
+  }
+  return tilePalettes.get(fade)
+ }
+ function paint(file,k,x=0,y=0,tileFade){
   if(t.game==='applejack'&&t.orchard&&(file==='mainback'||file==='outro')){
    const active=file==='mainback'
    if(harvesting!==active){harvesting=active;t.orchard(active)}
@@ -71,6 +91,12 @@ export function host(t){
   if(t.classic?.flight?.paint(ctx,file,k))return
   if(!ctx)return
   const film=movies[file]
+  // Both digit sheets use the current scene's palette. In particular,
+  // SCORE2 indices 11 and 30 are grey and black only in ENDSCENE.
+  if(t.game==='witch'){
+   if(film)witchScorePalette=film.palette
+   else if(file==='backpic')witchScorePalette=undefined
+  }
   if(film){
    k=pictureIndex(file,k,film.count)
    if(k>=0&&k<film.count){film.draw(ctx,k)}
@@ -91,7 +117,8 @@ export function host(t){
    ctx.clip()
   }
   t.pad?.register(file,k,img,x,y,clip)
-  img(ctx,x,y)
+  const digits=file==='score'||file==='score2'
+  img(ctx,x,y,tileFade?tilePalette(tileFade):digits?witchScorePalette:undefined)
   if(clip)ctx.restore()
  }
  function fill(i){

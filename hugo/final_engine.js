@@ -182,7 +182,18 @@ export function gold(t){
    case 'image/4':return ok([0x433696,0x433576,0x41b2d1].includes(R4(esp))?2:0)
    case 'image/32':if(io.streams.has(file))io.streams.get(file).k=a;W4(ecx+8,a);W4(ecx+12,b);return ok(2)
    case 'image/36':if(a)W4(a,t.count(file));if(b)W4(b,40);return ok(2,t.count(file))
-   case 'image/12':io.paint(file,a,R4(ecx+8),R4(ecx+12));return ok(3)
+   case 'image/12':{
+    // 413808 draws the tile before advancing its palette cycle. 4138B8
+    // marks the return to backpic with state 2000. Preserve the direction
+    // because 414CB0 steps each RGB channel independently, clamping at target.
+    let tileFade
+    if(game==='witch'&&file==='fliser'){
+     const state=R4(esi+0xa0)
+     if(state>=2)tileFade=state>=2000?-R4(esi+0x300):R4(esi+0x300)
+    }
+    io.paint(file,a,R4(ecx+8),R4(ecx+12),tileFade)
+    return ok(3)
+   }
    case 'audio/12':io.stopFile(resource(str(a)));return ok(2)
    case 'screen/16':return obj(4,'surface')
    case 'image/16':io.paint(file,a);return ok(1)

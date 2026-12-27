@@ -128,7 +128,7 @@ export async function loadGame(api){
   if(!translated){
     const {goldGallery}=await import('./gold_gallery.js')
     for(const name of game==='rope'?['ropeintro','ropeoutro']:[game]){
-      const table=await (await fetch('./'+name+'_scenes.json?v=forest-42-1')).json()
+      const table=await (await fetch('./'+name+'_scenes.json?v='+(name==='witch'?'witch-light-1':'forest-42-1'))).json()
       recorded.push(...goldGallery({game:name,ctx,graphics,movies,sync,audio,sound,loops,durationMs,galleryVersion,showArrows:true},table).cards)
     }
   }
@@ -418,7 +418,7 @@ export async function loadGame(api){
     const sample=parts[card[2]||0]
     ctx.clearRect(0,0,320,240)
     // Avoid the white flash in the orchard and the iris transition in Stones.
-    const fraction=card[0]==='У яблони' ? .12:card[0]==='Сцилла' ? .75:.48
+    const fraction=game==='witch'&&card[0]==='Молнии' ? .25:card[0]==='У яблони' ? .12:card[0]==='Сцилла' ? .75:.48
     const frame=Math.floor(sample.length*fraction)
     if(sample.soundtrack)sample.draw(frame,true)
     else sample.draw(frame)

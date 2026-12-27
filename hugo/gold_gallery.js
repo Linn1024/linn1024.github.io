@@ -73,13 +73,13 @@ export function goldGallery(t,scenes){
    paint(frames[k],poses[k])
   }
   function paint(commands,pose){
-   for(const [file,index,x,y,clip] of commands){
+   for(const [file,index,x,y,clip,tileFade] of commands){
     if(file==='!text')io.label(index,x,y,clip)
     else if(file==='fill')io.fill(index)
     else{
      if(clip)io.clips.set(file,clip)
      else io.clips.delete(file)
-     io.paint(file,pose?.[0]===file?pose[1]:index,x,y)
+     io.paint(file,pose?.[0]===file?pose[1]:index,x,y,tileFade)
     }
    }
   }

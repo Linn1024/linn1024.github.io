@@ -139,8 +139,9 @@ export async function sprites(name,data,shared){
   const frames=Array.from({length:word(8)},(_,k)=>{
     const h=28+24*k,x=word(h),y=word(h+4),w=word(h+8),height=word(h+12)
     if(w<=0||height<=0)return ()=>{}
-    let canvas
-    function decode(){
+    let canvas,decodedPalette
+    function decode(colors){
+    decodedPalette=colors
     canvas=document.createElement('canvas')
     canvas.width=w;canvas.height=height
     const img=new ImageData(w,height), out=new Uint32Array(img.data.buffer)
@@ -164,11 +165,11 @@ export async function sprites(name,data,shared){
     }
     canvas.getContext('2d').putImageData(img,0,0)
     }
-    const draw=(ctx,dx=0,dy=-16)=>{
-      if(!canvas)decode()
+    const draw=(ctx,dx=0,dy=-16,palette=colors)=>{
+      if(decodedPalette!==palette)decode(palette)
       ctx.drawImage(canvas,x+dx,y+dy)
     }
-    return Object.assign(draw,{x,y,w,h:height}, {bitmap(){if(!canvas)decode();return canvas}})
+    return Object.assign(draw,{x,y,w,h:height}, {bitmap(){if(decodedPalette!==colors)decode(colors);return canvas}})
   })
   frames.palette=colors
   return frames

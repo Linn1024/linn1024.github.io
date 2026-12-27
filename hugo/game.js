@@ -219,14 +219,26 @@ function select(n){
 $('tv').onclick=()=>select(0)
 $('arcade').onclick=()=>select(1)
 $('seed').oninput=()=>select(mode)
-$('another').onclick=()=>{
-  const before=variant()
+// Prepare the next seed in the menu so the displayed value is the one played.
+let seedUsed=false
+function freshSeed(changeTrack){
+  const previous=Number($('seed').value),before=variant()
   do $('seed').value=crypto.getRandomValues(new Uint32Array(1))[0]
-  while(game==='skate'&&variant()===before)
+  while(Number($('seed').value)===previous||(changeTrack&&game==='skate'&&!classic()&&variant()===before))
+}
+if(query.has('seed'))$('seed').value=Number(query.get('seed'))>>>0
+else freshSeed(false)
+$('another').onclick=()=>{
+  freshSeed(true)
   select(mode)
 }
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('screen').requestFullscreen()
 function menu(){
+  if(seedUsed){
+    seedUsed=false
+    freshSeed(true)
+    select(mode)
+  }
   pad.reset()
   silence()
   phase='menu'
@@ -243,6 +255,7 @@ function menu(){
 function start(){
   if(phase!=='menu')return menu()
   if(!$('seed').reportValidity())return
+  seedUsed=true
   resetClock()
   if(other){
     mix.audio.resume()
@@ -413,7 +426,7 @@ function finish(won){
     const choice=$('final').value
     const next=choice==='random'?finals[Math.floor(Math.random()*finals.length)]:choice
     const url=new URL(location.href)
-    url.search=new URLSearchParams({game:next,points:score,seed:$('seed').value,mode,play:1})
+    url.search=new URLSearchParams({game:next,points:score,mode,play:1})
     location.assign(url)
     return
   }
@@ -638,7 +651,6 @@ async function init(){
       paused:()=>paused})
     await prepareVersion()
     pad.keypad()
-    if(query.has('seed'))$('seed').value=Number(query.get('seed'))>>>0
     select(Number(query.get('mode'))===1?1:0)
     menu()
     $('version').disabled=false
@@ -668,7 +680,6 @@ async function init(){
     return card
   })
   updateMix()
-  if(query.has('seed'))$('seed').value=Number(query.get('seed'))>>>0
   select(Number(query.get('mode'))===1?1:0)
   menu()
   $('version').disabled=false

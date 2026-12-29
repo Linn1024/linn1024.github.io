@@ -1,5 +1,6 @@
 import {controls} from './controls.js'
 import {goldGroups,renderGroups,sceneButton} from './scene_groups.js'
+import {earlyAudio} from './classic-audio.js'
 import {profiles} from './classic.js'
 import {tracks as historic} from './classic-data.js'
 import {tiles,film,sprites,bytes,SkateMix,soundGroup} from './media.js'
@@ -113,7 +114,7 @@ $('resetMix').onclick=()=>{
 }
 $('mixer').ontoggle=e=>{if(e.newState==='closed')stopSample()}
 function play(name,loop=false,volume=1,group,offset=0){
-  if(mix.buffers[name]){
+  if(mix.buffer(name)){
     const cue=mix.cue(name,loop,volume,offset,a=>sounds.delete(a),group)
     sounds.add(cue)
     return cue
@@ -150,8 +151,12 @@ const classic=()=>!!profiles[game]&&$('version').value==='classic'
 const route=()=>historic[mode]
 const world=(target,i)=>classic()&&films.old?films.old.draw(target,route().bg[Math.min(i,route().bg.length-1)]):films.world.draw(target,i)
 async function prepareVersion(){
+  if(game==='skate')mix.aliases=classic()?earlyAudio.skate:{}
   if(!classic()){other?.setVersion(false);return}
-  if(game==='skate'&&!films.old)films.old=tiles(await bytes('skate-old.til'))
+  if(game==='skate'&&!films.old){
+    const [tileset]=await Promise.all([bytes('skate-old.til'),...Object.values(earlyAudio.skate).map(([name])=>mix.preload(name))])
+    films.old=tiles(tileset)
+  }
   if(other){
     await other.prepareClassic()
     other.setVersion(true)
@@ -317,9 +322,9 @@ function soundtrackFrame(){
   if(!classic())return frame
   const bg=route().bg[frame]
   if(bg>=529)return 2180+3*(bg-529)
-  if(bg>=463&&bg<527)return 1000+bg-463
+  if(bg>=463&&bg<=528)return Math.min(1062,1000+bg-463)
   if(bg>=160&&bg<463)return 517+Math.floor((bg-160)*483/303)
-  return 250
+  return frame>=655?1100:250
 }
 // Gold 43A46A: the board moves each tick, the riding pose every other tick.
 // The post-bag poses (row 5) can be interrupted by the next turn.
@@ -335,7 +340,7 @@ function ride(){
   // Gold 43BDFE / 43BF01 starts drifting right before the first draw.
   glideSpeed=2
   glide()
-  mix.draw(soundtrackFrame())
+  mix.draw(soundtrackFrame(),classic())
   drawRide()
 }
 function clip(index,gallery=false){
@@ -357,6 +362,8 @@ function clip(index,gallery=false){
 // World and finish use 40 ms, crash reels 80 ms, dialogue 120 ms.
 function interval(){
   if(phase==='other')return other.interval()
+  // 103I-1 1E680 and 1DB74 wait for three 50 Hz ticks.
+  if(classic()&&(phase==='ride'||scene===3&&(phase==='cut'||phase==='gallery')))return 60
   if(phase==='intro'||phase==='talk'||phase==='gallery'&&scene>=5)return 120
   if(phase==='gallery'&&scene>=4)return 40
   if((phase==='cut'||phase==='gallery')&&scene!==3)return 80
@@ -369,26 +376,34 @@ function clipLength(sceneIndex=scene){
     const n=clips[scene][3]
     return n===1?(voices[1].length+1)*3+10:voices[n].length+1+(n===4?knockPoses.length:0)
   }
+  if(scene===3&&classic())return 85
   const count=films[clips[scene][0]].count
   if(scene===0)return count+19
   if(scene===2)return count+29
-  return scene===3?Math.max(count,92):count
+  // Gold 43B330 / 43B280: 75 approach frames, then one OOS pose per
+  // 120 ms. Keep the gallery clock at 40 ms so seeking stays continuous.
+  return scene===3?75+voices[7].length*3:count
 }
 const cues=[
   [[0,'stonedie'],[0,'birds',70,true],[17,'dizzy']],
   [[0,'intowood'],[0,'birds',70,true],[2,'board_b',80,true],[2,'board_c',80,true],[15,'011-02',90]],
   [[0,'weeee'],[0,'011-05'],[0,'wind',127,true],[20,'plask'],[21,'flyby'],[29,'bonk'],[29,'011-08']],
-  [[0,'011-07']],
+  [[0,'birds',70,true],[0,'board_b',80,true],[0,'board_c',80,true],[39,'pickup'],[65,'onboard'],[75,'011-07']],
   [[0,'011-01'],[0,'birds',70,true]],
   [[0,'011-03']],[[4,'knock'],[6,'knock'],[10,'011-04']],[[0,'011-06']]
 ]
+// 103I-1 1DBCE starts forest ambience. 1DBE7 stops the rolling
+// channel before frame zero. 1DC2E plays the short board cue at 63.
+const oldFinish=[[0,'finish-forest-dos',70,true],[62,'finish-board-dos']]
 function clipSounds(seek=false){
-  const soundsAtFrame=scene===4?[...cues[4],[(voices[1].length+1)*3+8,'onboard']]:cues[scene]
+  const soundsAtFrame=scene===3&&classic()?oldFinish:scene===4?[...cues[4],[(voices[1].length+1)*3+8,'onboard']]:cues[scene]
   for(const [at,name,volume=127,loop=false] of soundsAtFrame){
     if(at>progress||(!seek&&at!==progress))continue
+    if(classic()&&scene===1&&name==='011-02')continue
+    if(scene===3&&name.startsWith('board_')&&progress>=39)continue
     const offset=(progress-at)*interval()/1000
-    if(!loop&&offset>=mix.buffers[name].duration)continue
-    play(name,loop,volume/127,undefined,offset)
+    if(!loop&&offset>=mix.buffer(name).duration)continue
+    play(name,loop,volume/127,name==='finish-forest-dos'?'environment':undefined,offset)
   }
   if(scene>=5&&(seek||progress===0)){
     const f=soundtrackFrame()
@@ -404,7 +419,9 @@ function drawClip(target,index,k){
   const [name,,,n]=clips[index]
   if(name){
     const f=films[name]
-    f.draw(target,Math.min(k,f.count-1))
+    const pose=index===3&&k>=75?classic()?74:74+(voices[7][Math.floor((k-75)/3)]||12):k
+    f.draw(target,Math.min(pose,f.count-1))
+    if(index===3&&phase==='cut')drawHud(target,1,score)
     return
   }
   world(target,0)
@@ -419,6 +436,9 @@ function drawClip(target,index,k){
   }
 }
 function paintClip(){
+  if(scene===3&&!classic()&&progress===39)for(const a of sounds){
+    if(/board_[bc]\.wav$/.test(a.src))a.stop()
+  }
   drawClip(ctx,scene,progress)
   $('seek').value=progress
   $('time').textContent=(progress+1)+' / '+clipLength()
@@ -471,6 +491,14 @@ function drawHud(target=ctx,remaining=lives,points=score){
   for(let i=0;i<remaining-1;i++)gfx.score[10](target,5+40*i,5)
   Array.from(String(points)).reverse().forEach((digit,i)=>gfx.score[digit](target,290-17*i,10))
 }
+// DOS 103I-1 side, bridge and sack tables (9B64..A068).
+// Each numbered pose is held for two ticks.
+const twice=frames=>frames.flatMap(k=>[k,k])
+const sidePoses=hold=>[null,...[13,14].map((start,i)=>
+  twice([0,1,2,3,...Array(hold).fill(4),3,2,1,0].map(k=>start+(i?1:-1)*k)))]
+const shortSide=sidePoses(1),bridgeSide=sidePoses(5)
+const bagSide={3:twice(Array.from({length:15},(_,i)=>34+i)),4:twice(Array.from({length:15},(_,i)=>19+i))}
+let trick
 function drawRide(){
   pad.reset()
   drawWorld()
@@ -484,7 +512,7 @@ function drawRide(){
     const target=state===6?-40:40
     dx=Math.round(glideX+(target-glideX)*tick/4)
   }
-  gfx.hugoboard[state>5?0:moves[state||glideRow][tick]](ctx,dx)
+  gfx.hugoboard[state>5?0:state?trick[tick]:moves[glideRow][tick]](ctx,dx)
   drawHud()
   if($('arrows').checked){
     const left=state===1||state===3||state===6
@@ -496,8 +524,8 @@ function drawRide(){
   }
 }
 function advance(){
-  if(++frame>=(classic()?route().bg.length:2337))return clip(3)
-  mix.draw(soundtrackFrame())
+  if(++frame>=(classic()?route().bg.length:2310))return clip(3)
+  mix.draw(soundtrackFrame(),classic())
   if(!classic()&&(frame===517||frame===594))play('crow')
   if(!classic()&&frame===1670)play('scylla')
   if(!state && queued){
@@ -509,14 +537,17 @@ function advance(){
   if(state>5){
     if(++tick>=4){
       const left=state===6, bag=age(left?100:101)
-      state=(left?1:2)+(bag>40&&bag<70?2:0)
+      const bg=classic()?route().bg[frame]+1:0
+      const bridge=bg>140&&bg<458
+      state=(left?1:2)+(!bridge&&bag>40&&bag<70?2:0)
+      trick=!classic()?moves[state]:state>=3?bagSide[state]:(bridge?bridgeSide:shortSide)[state]
       tick=0
     }
   }else if(!state){
     glide()
     // 43A7C0 increments the background counter before the pose check.
     if(frame%2===1&&++tick>=moves[glideRow].length)tick=glideRow=0
-  }else if(++tick>=moves[state].length){
+  }else if(++tick>=trick.length){
     // Gold 43A733: return from the side, then drift through the centre.
     glideSpeed=state===1||state===3?2:-2
     glideX=-10*glideSpeed
@@ -534,7 +565,7 @@ function advance(){
   }else for(const [begin,side] of bridges){
     if(frame>begin && frame<begin+10 && (side?state!==side:state===1||state===2))return clip(2)
   }
-  const pose=moves[state]?.[tick]
+  const pose=state>=1&&state<=4?trick[tick]:undefined
   const collect=id=>age(id)===70||(classic()&&age(id)>=61&&age(id)<70)
   if((collect(100)&&pose>=41&&pose<=43)||(collect(101)&&pose>=26&&pose<=28)){
     if(classic())events=events.filter(([t,k])=>k!==(left?100:101)||frame-t<61||frame-t>70)
@@ -682,11 +713,11 @@ async function init(){
   pad.keypad()
   ;({tracks,moves}=await (await fetch('skate.json')).json())
   await Promise.all([
+    mix.load([...cues.flat().map(cue=>cue[1]),'onboard','pickup','crow','scylla','gold','toside']),
     prepareVersion(),
-    mix.load([...cues.flat().map(cue=>cue[1]),'onboard','crow','scylla','gold','toside']),
     ...['world',...clips.map(c=>c[0]).filter(Boolean)].map(async k=>films[k]=await film(k)),
     ...['startup','arrows','score','bird','afskylia','vulcan','hugoboard','hugotalk',...Object.values(objects).flat()].map(async k=>gfx[k]=await sprites(k)),
-    ...[1,3,4,6].map(async n=>{
+    ...[1,3,4,6,7].map(async n=>{
       const data=await bytes('011-0'+n+'.oos')
       voices[n]=data.slice(new DataView(data.buffer).getUint32(24,true))
     })
@@ -694,7 +725,7 @@ async function init(){
   document.querySelector('#gallery h2 span').textContent=String(clips.length).padStart(2,'0')
   const cards=clips.map(([,label,k],index)=>[label,k,index])
   renderGroups($('cards'),goldGroups(cards),([label,k,index])=>{
-    const [card,thumb]=sceneButton(label,clipLength(index)*(index<3?80:index>=5?120:40),index)
+    const [card,thumb]=sceneButton(label,clipLength(index)*(index<3?80:index>=5?120:index===3&&classic()?60:40),index)
     drawClip(thumb.getContext('2d'),index,k)
     card.onclick=()=>{clip(index,true);$('screen').scrollIntoView({block:'center'})}
     return card

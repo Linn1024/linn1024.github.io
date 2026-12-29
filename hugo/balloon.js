@@ -57,7 +57,145 @@ function canDrop(s){
  return s.stone===0?scroll>=527:s.stone===1&&scroll>=1725
 }
 
-export function installBalloon({root:p,R4,W4,W1},hook){
+
+// 105B backzoom.tab has 1200 big-endian records of 14 bytes.
+// Each mark is checked 22..26 ticks ahead (ScreenUpdate 16D09).
+// Bags 1/2 hang from branches, 3/4 sit by the walls.
+const bags=[[84,1],[156,3],[252,1],[384,4],[480,3],[672,4],[828,3],[852,2],[912,2],[1020,4],[1128,3]]
+const hazards=[[168,5],[312,2],[444,1],[588,4],[708,1],[780,4],[996,1],[1092,4]]
+const lift=[0,0,1,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,0]
+const drift=[254,252,244,231,214,192,166,137,105,71,36].map(v=>Math.trunc(v/22))
+const bagArt=['','zoommodgrensaekvenstre','zoommodgrensaekhoejre','zoommodhulsaekvenstre','zoommodhulsaekhoejre']
+
+// Keep the cutscenes and ravine in the Platin scene manager.
+// The first leg uses a separate simulation clock and DOS checkpoints.
+function valley({root:p,R4,W4,io},hook){
+ let tick=1,x=0,y=-25,lane=0,h=-1,v=0,dir,vertical,reset=false,warning=false
+ const taken=new Set()
+ function restart(){
+  tick=tick<350?2:tick<800?321:781
+  x=lane=v=0;h=-1;y=-25
+  taken.clear()
+  warning=false
+ }
+ function move(){
+  if(tick>=1141){
+   if(tick===1141){io.stopFile('sfx96-dos');io.audio('fanfare',-1,4)}
+   const left=1198-tick
+   if(left>0){x-=Math.trunc(x/Math.min(left,18));y-=Math.trunc((y+25)/Math.min(left,18))}
+   return
+  }
+  if(h<0){
+   const d=io.check('4')?-1:io.check('6')?1:0
+   if(d&&lane!==d){dir=d;h=0}
+  }
+  if(!v&&(io.check('8')||io.check('2'))){
+   vertical=io.check('8')?-3:2
+   v=1
+   if(h<0)io.audio('fire2-dos',-1,1)
+  }
+  if(h===8)io.audio('018-17',-1,1)
+  if(h===16)lane+=dir
+  if(h>=12)x+=dir*drift[h-12]
+  if(v)y+=vertical*lift[v]
+  if(y< -131){y=-131;v=18}
+  y++
+  if(y>80&&!warning){warning=true;io.audio('sfx96-dos',-1,2)}
+  if(y<=80&&warning){warning=false;io.stopFile('sfx96-dos')}
+ }
+ function contact(){
+  if(y>113)return 1
+  for(const [at,type] of hazards){
+   if(at-tick<22||at-tick>26)continue
+   if(type===1&&y<40)return 3
+   if(type===4&&y> -35)return 2
+   if(type===2&&lane===-1||type===5&&lane===1)return 4
+  }
+  for(const [at,type] of bags){
+   if(taken.has(at)||at-tick<22||at-tick>26)continue
+   if(type<=2&&!lane)return 3
+   if(lane!==(type%2?-1:1))continue
+   taken.add(at)
+   W4(p+0x838,R4(p+0x838)+50)
+   io.audio('sfx57',-1,3)
+  }
+  return 0
+ }
+ function draw(){
+  // Use empty stretches of the supplied canyon. Some other Platin
+  // frames have bags burnt into the scenery at unrelated positions.
+  // Align the shadow of the arch with the five collision ticks.
+  // These sections contain no pre-rendered pickups.
+  const arch=hazards.find(([at,type])=>type===1&&at-tick>=6&&at-tick<=50)
+  const ridge=hazards.find(([at,type])=>type===4&&at-tick>=10&&at-tick<=46)
+  const frame=Math.floor(tick*5/6)%81
+  io.paint('background',arch?836+50-(arch[0]-tick):
+   ridge?80+Math.floor((46-ridge[0]+tick)*.8):
+   frame<29?541+frame:frame<55?302+frame-29:611+frame-55)
+  // ScreenUpdate 16DE6 / 16E52: the two hanging bags both have
+  // a solid column in the middle, even when the bag has been taken.
+  function column(at,side){
+   const distance=at-tick-22
+   if(distance< -5||distance>36)return
+   const depth=Math.min(1,12/(distance+8))
+   // The source pillars are centred around x=144 and x=176 respectively.
+   // Align the near edge with the lane that actually causes a collision.
+   const sign=side||1
+   io.project(sign<0?'zoommodhulb':'zoommodhula',Math.max(0,4-distance),
+    160,120,depth,1,Math.round((side*80-sign*16)*depth))
+  }
+  for(const [at,type] of hazards){
+   if(type===2||type===5)column(at,type===2?-1:1)
+  }
+  for(const [at,type] of bags){
+   const distance=at-tick-22
+   if(type<=2)column(at,0)
+   if(distance<0||distance>27||taken.has(at))continue
+   const size=Math.min(1,13/(distance+9))
+   io.project(bagArt[type],0,160,120,size,size)
+  }
+  const bob=tick%40,dx=Math.round(-7*Math.sin(bob*Math.PI/20))
+  io.paint('3dgynge_bruges2',bob,x,y)
+  io.paint(v?'flamme_'+(vertical<0?'stor':'lille'):'flamme',tick%4,x+dx,y)
+  if(tick>=1141)io.paint('hugo_setilbage',Math.min(2,tick-1141),x+dx,y)
+  else if(h>=0)io.paint(dir<0?'hugo_pusteh':'hugo_pustev',h,x+dx,y)
+  else if(v)io.paint('hugo_hive',Math.min(v,19-v),x+dx,y)
+  else io.paint('3dstand',0,x+dx,y)
+  io.paint('3dgynge_kurv',bob,x,y)
+  if(tick<1141){
+   if(lane>-1)io.paint('pile',0,111,136)
+   if(lane<1)io.paint('pile',2,125,136)
+   io.paint('pile',1,118,136)
+   io.paint('pile',3,118,136)
+  }
+  for(let i=0;i<R4(p+0x83c);i++)io.paint('scoretal',10,2+40*i,2)
+  const digits=String(R4(p+0x838))
+  for(let j=0;j<digits.length;j++)io.paint('scoretal',Number(digits[digits.length-1-j]),302-16*j,2)
+ }
+ hook(0x1ea2a,run=>{if(reset)io.time(60);return run()})
+ hook(0x1ea41,()=>{
+  if(reset){restart();reset=false}
+  io.time(tick>=1141?102:100)
+  move()
+  draw()
+  const hit=contact()
+  if(h>=0&&++h===23)h=-1
+  if(v&&++v===19)v=0
+  W4(p+0x2a0,Math.floor(tick*999/1197))
+  if(hit||tick===1197){
+   if(warning)io.stopFile('sfx96-dos')
+   reset=true
+   if(!hit)W4(p+0x2a0,1000)
+   W4(p+0x828,2)
+   W4(p+0x824,hit||6)
+  }else tick++
+  return 0x41ee7c
+ })
+}
+
+export function installBalloon(cpu,hook,mode){
+ const {root:p,R4,W4,W1}=cpu
+ if(!mode)valley(cpu,hook)
  let s=start(),hit=0
  for(const [addr,dir] of [[0x1d415,-1],[0x1d3e4,1]]){
   hook(addr,()=>{
@@ -101,6 +239,34 @@ export function installBalloon({root:p,R4,W4,W1},hook){
   }else if(s.y>=2320)return 0x41ecf0
   return 0x41ed43
  })
+}
+
+// Trace the playable opening, including split passages and horizontal ledges.
+// Cache the overlay in background coordinates so it scrolls with the rock.
+let rim
+export function drawRavine(ctx,x,y){
+ if(!rim){
+  const w=1280,h=walls.length
+  const open=new Uint8Array(w*h)
+  for(let row=0;row<h;row++){
+   const span=walls[row]
+   for(let j=0;j<span.length;j+=2)open.fill(1,row*w+span[j],row*w+span[j+1]+1)
+  }
+  rim=document.createElement('canvas')
+  rim.width=w;rim.height=h
+  const layer=rim.getContext('2d'),image=layer.createImageData(w,h)
+  for(let i=w;i<w*(h-1);i++){
+   if(open[i])continue
+   const edge=open[i-1]||open[i+1]||open[i-w]||open[i+w]
+   const j=i*4
+   image.data[j]=edge?244:161
+   image.data[j+1]=edge?156:39
+   image.data[j+2]=edge?54:4
+   image.data[j+3]=edge?235:76
+  }
+  layer.putImageData(image,0,0)
+ }
+ ctx.drawImage(rim,x,y)
 }
 
 // Open intervals on each scanline of the DOS ravine (0x13430).

@@ -1,5 +1,5 @@
 import {dialogue} from './dubbing.js'
-import {host} from './gold_host.js'
+import {host,sinkTime,iceCues,waterFrameMs,diveSound} from './gold_host.js'
 
 const instructions={
  train:{description:'На карте справа видны тупики и встречные поезда. Когда появится стрелка, смени путь клавишей ← или →.',keys:['←','→']},
@@ -26,7 +26,22 @@ export function goldGallery(t,scenes){
  const ids=t.game==='plane'?Object.keys(planeTitles):Object.keys(scenes)
  for(const id of ids){
   const title=t.game==='plane'?planeTitles[id]:id
-  const {length:recorded,pictures,events,times=[[0,20]]}=scenes[id]
+  const {length:recorded,pictures,events:rawEvents,times=[[0,20]]}=scenes[id]
+  // Some handlers request the same sound on every tick of a held pose.
+  const events=rawEvents.filter(([at,op,name,,channel],i)=>{
+   if(op!=='audio'||!(name==='hexehyl'||/^\d{3}-/.test(name)))return true
+   for(let j=i-1;j>=0&&rawEvents[j][0]>=at-1;j--){
+    const [,cmd,file,,ch]=rawEvents[j]
+    if(cmd==='stopAll'||cmd==='stopFile'&&file===name||cmd==='stop'&&file===channel)break
+    if(cmd==='audio'&&file===name&&channel===ch)return false
+   }
+   return true
+  })
+  if(t.game==='lumberjack'&&id==='Заклинание'&&!events.some(e=>e[2]==='st-scylla')){
+   events.push([20,'audio','st-scylla',-1,'spell'])
+   events.sort((a,b)=>a[0]-b[0])
+  }
+  const splashEnd=t.game==='scuba'&&id==='Водопад'?pictures.find(([at,p])=>p.some(c=>c[0]==='vandmund'))?.[0]:0
   let length=recorded
   const elapsed=[0]
   let j=0
@@ -63,14 +78,21 @@ export function goldGallery(t,scenes){
    if(fresh){
     t.ctx.clearRect(0,0,320,240)
     if(incremental){
+     let last=0
      for(const [at,commands] of pictures){
       if(at>k)break
+      while(last<at){io.gateTick();last++}
       paint(commands)
      }
+     while(last<k){io.gateTick();last++}
      return
     }
    }
-   paint(frames[k],poses[k])
+   if(incremental&&t.game==='icecavern'){
+    io.gateTick()
+    if(k&&frames[k]===frames[k-1])return
+   }
+   paint(sinking&&t.galleryVersion?.()&&k===58?frames[57]:frames[k],poses[k])
   }
   function paint(commands,pose){
    for(const [file,index,x,y,clip,tileFade] of commands){
@@ -85,24 +107,44 @@ export function goldGallery(t,scenes){
   }
   const alternate=events.some(([,op,name])=>op==='audio'&&/^0\d\d-\d\d[ab]$/.test(name))
   const animal=t.game==='logbridge'?({'Лягушка':'frog','Сова':'owl'})[id]:null
-  const earlyEvents=animal?[...events,[6,'audio',animal,-1,'lock-animal']].sort((a,b)=>a[0]-b[0]):events
+  const ice=t.game==='icecavern'&&iceCues[pictures[0]?.[1][0]?.[0]]
+  const spikes=t.game==='balloon'&&id==='Шипы'?events.find(([,op,f])=>op==='audio'&&f==='018-07')?.[0]:null
+  const earlyEvents=ice?[[0,'stopAll'],...ice.map(([k,name])=>[k,'audio',name,-1,'ice-dos'])]:
+   spikes!=null?events.map(e=>e[1]==='audio'&&e[2]==='lsd'?[spikes,...e.slice(1)]:e).sort((a,b)=>a[0]-b[0]):
+   t.game==='icecavern'&&id==='Ворота'?events.filter(e=>e[2]!=='ia-62'):
+   t.game==='dolmen'&&id==='У входа'?events.filter(e=>e[2]!=='lukke').map(e=>e[2]==='sfx86'?[e[0],e[1],'thunder',...e.slice(3)]:e):
+   animal?[...events,[6,'audio',animal,-1,'lock-animal']].sort((a,b)=>a[0]-b[0]):events
+  const sinking=t.game==='lumberjack'&&id==='На бревне'
+  const water=t.game==='lumberjack'&&id==='Под водой'
+  const waterTimes=[0]
+  if(water){
+   const delays=new Map()
+   for(const [at,commands] of pictures){
+    const pose=commands.find(([f])=>f==='hugofalderi_final')
+    if(pose)delays.set(at,waterFrameMs(pose[1]))
+   }
+   for(let k=0;k<length;k++)waterTimes.push(waterTimes[k]+(delays.get(k)??(elapsed[k+1]-elapsed[k])))
+  }
+  const timeAt=k=>!t.galleryVersion?.()?elapsed[k]:sinking?sinkTime(k):water?waterTimes[k]:elapsed[k]
   function soundtrack(k,seek){
    if(seek)io.stopAll()
-   for(const [at,op,...args] of (t.galleryVersion?.()?earlyEvents:events)){
+   const track=t.galleryVersion?.()?earlyEvents:events
+   for(const [at,op,...args] of track){
     if(at>k)break
     if(!seek&&at!==k)continue
     if(op==='audio'){
-     const [name,volume,channel,offset=0]=args
-     const duration=t.durationMs[name],age=elapsed[k]-elapsed[at]+offset
+     const [rawName,volume,channel,offset=0]=args
+     const name=t.game==='scuba'&&t.galleryVersion?.()?diveSound(rawName,channel):rawName
+     const duration=t.durationMs[name],age=timeAt(k)-timeAt(at)+offset
      if(age>=duration&&!t.loops.has(name))continue
-     if(seek&&events.some(([end,cmd,value])=>end>at&&end<=k&&
+     if(seek&&track.some(([end,cmd,value])=>end>at&&end<=k&&
        (cmd==='stopAll'||cmd==='stopFile'&&value===name||cmd==='stop'&&value===channel)))continue
      io.audio(name,volume,channel,(age%duration)/1000)
     }else io[op](...args)
    }
   }
 
-  cards.push([title,[{alternate,length,ms:elapsed[1],interval:k=>elapsed[k+1]-elapsed[k],draw,soundtrack}]])
+  cards.push([title,[{alternate,get length(){return splashEnd&&t.galleryVersion?.()?splashEnd:length},ms:elapsed[1],interval:k=>timeAt(k+1)-timeAt(k),draw,soundtrack}]])
  }
  return {...instructions[t.game],cards}
 }

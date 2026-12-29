@@ -22,6 +22,8 @@ export function soundGroup(name){
 }
 export class SkateMix {
   buffers={}
+  aliases={}
+  buffer(name){return this.buffers[this.aliases[name]?.[0]??name]}
   channels=new Map()
   buses={}
   init(){
@@ -45,7 +47,7 @@ export class SkateMix {
   // Short cues share the ride clock. All buffers are decoded before Start.
   cue(name,loop,volume,offset,onend,group=soundGroup(name)){
     const source=this.audio.createBufferSource(),gain=this.audio.createGain()
-    source.buffer=this.buffers[name]
+    source.buffer=this.buffer(name)
     source.loop=loop
     gain.gain.value=volume
     source.connect(gain).connect(this.buses[group])
@@ -67,7 +69,7 @@ export class SkateMix {
     for(const [i,name] of names.entries()){
       if(!this.channels.has(name)){
         const source=this.audio.createBufferSource(),gain=this.audio.createGain()
-        source.buffer=this.buffers[name]
+        source.buffer=this.buffer(name)
         source.loop=true
         gain.gain.value=0
         source.connect(gain).connect(this.buses[soundGroup(name)])
@@ -77,9 +79,10 @@ export class SkateMix {
       this.channels.get(name).gain.gain.setTargetAtTime(values[i]/127,now,.008)
     }
   }
-  draw(frame){
+  draw(frame,classic=false){
     const i=levels.findIndex(row=>row[0]>=frame)
-    if(i<0||levels[i][1]<0)this.stop(music)
+    if(classic)this.mix(music,frame>=1000&&frame<2180?[0,0,127]:frame>=517&&frame<1000?[127,0,0]:[0,127,0])
+    else if(i<0||levels[i][1]<0)this.stop(music)
     else {
       const from=levels[Math.max(0,i-1)],to=levels[i]
       const t=i?(frame-from[0])/(to[0]-from[0]):1

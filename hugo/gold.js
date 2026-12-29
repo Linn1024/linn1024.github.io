@@ -22845,6 +22845,8 @@ export function gold(t){
  // Offline scene builder uses the same entry routines as a live collision.
  if(game==='lumberjack')t.bindScenes?.({branch:()=>run(0x34590),spell:()=>run(0x344a0)})
  const state=bytes.subarray(handle('state')+16,handle('state')+480)
- return {key:io.key,get ms(){return io.ms},step(){if(io.ended)return;frame++;io.before(state);run(tick);io.after()},io,root,bytes,R4,W4,names}
+ return {key:io.key,get ms(){return io.ms},step(){if(io.ended)return;frame++;io.before(state);run(tick);io.after()
+  if(game==='icecavern'&&t.classic&&R4(root+0x35c)===11)
+   io.gateScore(R4(root+0x1bc+60*R4(root+0x274)))},io,root,bytes,R4,W4,names}
 }
 

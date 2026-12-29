@@ -2,14 +2,14 @@ import {profiles} from './classic.js'
 import {earlyAudio} from './classic-audio.js'
 
 const games=[
- ['skate','Скейт'],
+ ['skate','Скейт',[['Трюк','toside'],['Ветер на мосту','wind']]],
  ['icecavern','Ледяная пещера'],
- ['lumberjack','Брёвна'],
- ['scuba','Ныряльщик'],
+ ['lumberjack','Брёвна',[['Смех Сциллы','st-scylla'],['Шум реки','st-vand3-lp']]],
+ ['scuba','Ныряльщик',[['Под водой','undervand2'],['Клад','bag_hmmm-st']]],
  ['key','Ключи'],
- ['dolmen','Пещера',[['Треск черепа','glascrsh'],['Рёв дракона','tiger1'],['Гул лифта','elevator-modified']]],
- ['snowboard','Сноуборд',[['Лавина','lavine-lp']]],
- ['nimbus','Мотоцикл',[['Тормоза','mc_brakes']]],
+ ['dolmen','Пещера',[['Прыжок','hugo-jump-0'],['Треск черепа','glascrsh'],['Рёв дракона','tiger1'],['Гул лифта','elevator-modified']]],
+ ['snowboard','Сноуборд',[['Ветер','wind-st-lp'],['Камень','bulder'],['Лавина','lavine-lp']]],
+ ['nimbus','Мотоцикл',[['Мотор','mc_motor'],['Ветер','ambience_wind'],['Тормоза','mc_brakes']]],
  ['balloon','Полёт на шаре'],
  ['logbridge','Мост'],
  ['sledge','Санки',[['Пригибание','33_duk']]],
@@ -38,10 +38,11 @@ for(const [id,title,examples=[]] of games){
  <p>${profiles[id]}</p>
  <a href="./?game=${id}&version=classic">Старая</a> · <a href="./?game=${id}&version=late">Новая</a></div>`
  for(const [name,key] of examples){
+  const folder=id==='skate'?'':['lumberjack','scuba','icecavern'].includes(id)?id+'data/sndfx/':'platin/'+id+'/'
   const sounds=document.createElement('details')
   sounds.innerHTML=`<summary>${name} · сравнить звук</summary><div class="listen">
     <label>Старая<audio controls preload="none" src="media/${earlyAudio[id][key][0]}.wav"></audio></label>
-    <label>Новая<audio controls preload="none" src="media/platin/${id}/${key}.wav"></audio></label></div>`
+    <label>Новая<audio controls preload="none" src="media/${folder}${key}.wav"></audio></label></div>`
   block.lastElementChild.append(sounds)
  }
  $('list').append(block)

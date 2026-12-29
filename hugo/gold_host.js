@@ -2,6 +2,14 @@
 // When an explosion freezes the scrolling mine at the loop boundary,
 // the phase keeps requesting the next background without advancing it.
 import {dialogue} from './dubbing.js'
+// 103I-1 3FC3, 41DB, 35AC, 378E. Round 40 ms DOS ticks to Gold movie frames.
+const fall=[[12,'009-04'],[17,'ia-67'],[17,'ia-68']]
+const box=[[0,'009-05'],[4,'ba-22'],[8,'ga-39']]
+export const iceCues={
+ hoppeforkertvenstre:fall,hoppeforkerthojre:fall,
+ ramtafboksevenstre:box,ramtafboksehojre:box,
+ ramtafsten:[[0,'009-05'],[4,'da-95'],[11,'ga-39']]
+}
 export function pictureIndex(file,k,count){
  return file==='baggrund_m.sand4' && k===count ? 0 : k
 }
@@ -24,6 +32,19 @@ const sequences={
  stones:['scyllab scylla eye hugoturn','stenrammersekvensa stenrammersekvensb','netsekvens netsekvenssnak','stenskreda2 stenskredb2 stenskredc2','fangetsync_05'],
  applejack:['intro1','@speak1','intro2 speak2 intro3','outro']
 }
+// 103I-1 diesink: 41 poses at 80 ms, then hold the last image for 1 s.
+// Distribute the same duration over Gold's 58 available movie frames.
+export function sinkTime(frame){
+ return frame>=58?3280+(frame-58)*1000:Math.round(frame*3280/58)
+}
+// DOS 103I-1 godiewater CAAD–CB04. Gold follows pose 54 with a blank
+// 60 ms transition tick, counted inside the three-second final hold.
+export const waterFrameMs=k=>k===54?2940:80
+// DOS 103I-1 11A23: the fish effect starts with 008-05. The intro
+// uses a different sound, though Gold requests zoo-st-lp for both.
+export function diveSound(file,channel){
+ return file==='zoo-st-lp'&&channel===3?'indfisk-dos':file
+}
 export function host(t){
  const {ctx,graphics,movies}=t
  const clips=new Map(),streams=new Map(),voices=new Set(),levels=new Map()
@@ -42,13 +63,34 @@ export function host(t){
  }
  let film=null,finalResult
  const forest=t.game==='forest'
- let rockFrame=false
+ let rockFrame=false,turnFrame=0
+ const earlyBalloon=t.game==='balloon'&&t.classic&&t.hard&&!t.gallery
+ // DOS 105B 1699C..175E8 leaves the last 59 updates for the turn.
+ // Platin starts the same cue with 41 display ticks left (979..999).
+ const turnMs=earlyBalloon?Math.ceil((t.durationMs?.fanfare||5800)/41):0
  let held=false,sampled=false
  let speech=null
  let clock=0,mode=Number(t.hard)
  const settings={PlayMode:mode,OneScore:t.score||0,Players:1,OneLifes:3,EndScene:0}
  let harvesting=false
  let witchScorePalette
+ // Gate frames update just one arrow. Keep the clean panel to erase
+ // the white outline, which is larger than the normal arrow.
+ let gatePanel,gateFlash=0,atGate=false,gateOpened=false
+ function gateTick(){
+  if(gateFlash&&!--gateFlash&&gatePanel)ctx.putImageData(gatePanel,15,18)
+ }
+ function gateScore(score){
+  if(!ctx||!graphics.score)return
+  if(!gateScore.bg)gateScore.bg=ctx.getImageData(140,0,180,40)
+  ctx.putImageData(gateScore.bg,140,0)
+  let x=314
+  for(const d of String(score).split('').reverse()){
+   const digit=graphics.score[d]
+   x-=digit.w
+   digit(ctx,x-digit.x,4-digit.y)
+  }
+ }
  const tilePalettes=new Map()
  function tilePalette(fade){
   if(!tilePalettes.has(fade)){
@@ -68,19 +110,74 @@ export function host(t){
   }
   return tilePalettes.get(fade)
  }
+ // Gold supplies four fields. The first is the entire thousands quotient,
+ // so values >= 10000 cannot be used directly as sprite indices.
+ let diveScore=0
+ function diveDigit(k,x,y){
+  diveScore=x===0?k:10*diveScore+k
+  if(x!==72)return
+  const old=t.classic||t.galleryVersion?.()
+  // DOS 103I-1: 134CD calls the six-column %6d renderer at 2A828.
+  const digits=String(diveScore).padStart(old?1:4,'0')
+  const left=old?144-24*digits.length:0
+  for(let i=0;i<digits.length;i++)graphics.tal[digits[i]](ctx,left+24*i,y)
+ }
+ let sinkMs=0,lastSink=-1
+ let riverKey=-1,riverFinish=false,riverHud=[],readingHud=false
  function paint(file,k,x=0,y=0,tileFade){
+  if(t.game==='lumberjack'&&(t.classic||t.galleryVersion?.())){
+   if(file==='hugofalderi_final'&&!t.gallery)sinkMs=waterFrameMs(k)
+   if(file==='hugoroterer+v'&&!t.gallery){
+    // Replace the first loop pose with the final still.
+    const hold=lastSink===57&&k===44
+    sinkMs=hold?1000:sinkTime(k+1)-sinkTime(k)
+    if(hold)k=57
+    lastSink=k
+   }
+   // DOS keeps the wooded river through the last log and the victory speech.
+   if(file==='numbers'){
+    if(!readingHud)riverHud=[]
+    riverHud.push([k,x,y])
+   }
+   readingHud=file==='numbers'
+   if(file==='kulisse'){
+    riverFinish=true
+    if(ctx){
+     movies.skov.draw(ctx,k%24)
+     graphics.vand[k%24](ctx,0,0)
+     for(const [digit,dx,dy] of riverHud)graphics.numbers[digit]?.(ctx,dx,dy)
+    }
+    return
+   }else if(file==='pile'&&riverFinish)return
+   else if(file==='eng'||file==='skov-eng_overg'||file==='eng-skov_overg'){
+    file='skov'
+    k%=24
+   }else if(file==='skov'||file==='mole')riverFinish=false
+   else if(file.startsWith('engsvup')||file.endsWith('eng-zoomclip'))file=file.replace('eng','skov')
+  }
   if(t.game==='applejack'&&t.orchard&&(file==='mainback'||file==='outro')){
    const active=file==='mainback'
    if(harvesting!==active){harvesting=active;t.orchard(active)}
   }
   // Hold each new boulder frame for two ticks, including in gallery exports.
   // HUD-only draws and the following dialogue keep the normal Forest rate.
+  if(earlyBalloon){
+   if(file==='background'||file==='background2')turnFrame=k>=979?1+k-979:0
+   else if(turnFrame&&file==='3dstand'){
+    file='hugo_setilbage'
+    k=Math.min(2,turnFrame-1)
+   }else if(movies[file])turnFrame=0
+  }
   if(forest&&(file==='hugo-rock'||file==='hgrock'))rockFrame=true
   // The bonus rounds retain the previous life count even on failure.
   if(t.game==='ropeoutro'&&(file==='caselive'||file==='casedie'))finalResult=file==='caselive'
   if(t.game==='key'&&(file==='kugleend'||file==='gitter'))finalResult=file==='kugleend'
   if(t.game==='witch'&&file==='timeout')finalResult=false
-  if(draws===now)t.pad?.reset()
+  if(t.classic&&t.game==='dolmen'&&file.includes('+tunnel')&&!playing('water-dos'))
+   audio('water-dos',-1,'cave-water')
+  if(!t.gallery&&file==='scyllaspellfin'&&k===20)audio('st-scylla',-1,'spell')
+  if(file==='slutbane'){gatePanel=null;gateFlash=0;gateScore.bg=null}
+  if(draws===now&&!(gatePanel&&t.game==='icecavern'))t.pad?.reset()
   observe(file)
   draws++
   // 108B sequences 445200 / 4452C8 play the chosen animal two
@@ -89,7 +186,18 @@ export function host(t){
    audio(k===24?'frog':'owl',-1,'lock-animal')
   }
   if(t.classic?.flight?.paint(ctx,file,k))return
+  if(file==='hoptilud')atGate=true
+  // 103I-1 5D56 plays the mechanism only when the gate opens.
+  if(t.game==='icecavern'&&t.classic&&file==='gate'&&k===0&&!gateOpened){
+   gateOpened=true
+   audio('ia-59l',-1,'gate')
+  }
+  if(!t.gallery&&t.classic&&t.game==='icecavern'&&Object.hasOwn(iceCues,file)){
+   for(const [at,name] of iceCues[file])if(at===k)audio(name,-1,'ice-dos')
+  }
   if(!ctx)return
+  if(t.game==='scuba'&&file==='tal')return diveDigit(k,x,y)
+  if(t.classic?.snow?.paint(ctx,graphics,file,k))return
   const film=movies[file]
   // Both digit sheets use the current scene's palette. In particular,
   // SCORE2 indices 11 and 30 are grey and black only in ENDSCENE.
@@ -116,9 +224,20 @@ export function host(t){
    ctx.rect(clip[0],clip[1],clip[2]-clip[0],clip[3]-clip[1])
    ctx.clip()
   }
-  t.pad?.register(file,k,img,x,y,clip)
+  if(file==='slutpile'&&k>=3&&gatePanel){
+   ctx.putImageData(gatePanel,15,18)
+   gateFlash=3
+  }else t.pad?.register(file,k,img,x,y,clip)
   const digits=file==='score'||file==='score2'
-  img(ctx,x,y,tileFade?tilePalette(tileFade):digits?witchScorePalette:undefined)
+  if(t.classic?.leftCrab&&file==='krabbezoomnycut'){
+   ctx.save()
+   ctx.translate(320,0)
+   ctx.scale(-1,1)
+   img(ctx,x,y)
+   ctx.restore()
+  }else img(ctx,x,y,tileFade?tilePalette(tileFade):digits?witchScorePalette:undefined)
+  if(file==='2dbackground')t.classic?.drawRavine?.(ctx,x+img.x,y+img.y)
+  if(file==='slutpile'&&k===2)gatePanel=ctx.getImageData(15,18,93,32)
   if(clip)ctx.restore()
  }
  function fill(i){
@@ -129,18 +248,46 @@ export function host(t){
   draws++
  }
  // Core groups multiple simultaneous voices under the same channel number.
+ let caveIntro=false
  function audio(file,volume,channel,offset=0){
   if((t.classic||t.galleryVersion?.())&&t.game==='dolmen'&&file==='skull-open')return
   // 108B triggers the canopy sounds from the movement frames instead.
   if(t.classic?.flight&&(file==='35-knirk'||file==='37-ritzz'))return
+  if(t.classic||t.galleryVersion?.()){
+   if(t.game==='lumberjack'){
+    if(file==='st-tubular')return
+    if(file==='dizzy')file='st-tubular'
+   }
+   if(t.game==='lumberjack'&&file==='wood'&&channel!=='hopla')return
+   if(t.game==='lumberjack'&&['alarm!','st-fugle-lp','010-10'].includes(file))return
+   if(!t.gallery&&t.game==='balloon'){
+    // 105B ShowUL starts lsd2 and 018-07 together, not one tick apart.
+    if(file==='lsd'&&channel!=='spikes')return
+    if(file==='018-07')audio('lsd',-1,'spikes',offset)
+   }
+   if(t.game==='scuba'){
+    if(/^(fugle|008-07|hexehyl|sirene|smaske|pjask[1-4])$/.test(file))return
+    file=diveSound(file,channel)
+   }
+   if(t.game==='icecavern'){
+    if(file==='fa-155'||file==='ia-59r'||(!t.gallery&&atGate&&file==='ia-62'))return
+    if(!t.gallery&&channel!=='ice-dos'&&t.classic?.iceDeath?.())return
+   }
+   if(!t.gallery&&t.game==='dolmen'){
+    if(file==='019-01'||file==='organ')caveIntro=true
+    if(file==='rushing')caveIntro=false
+    if(caveIntro&&file==='lukke')return
+    if(caveIntro&&file==='sfx86')file='thunder'
+   }
+  }
   if(!t.audio?.[file])return
   if(deferred&&!t.loops.has(file)){
    deferred.push([file,volume,channel,offset])
    return
   }
-  if(!t.gallery&&/^\d{3}-/.test(file))speech=dialogue(file,t.sync)
   const loop=t.loops.has(file)
-  if(loop&&playing(file,channel))return
+  if((loop||/^\d{3}-/.test(file)||file==='hexehyl')&&playing(file,channel))return
+  if(!t.gallery&&/^\d{3}-/.test(file))speech=dialogue(file,t.sync)
   const gain=volume<0?1:Math.min(1,volume/127)
   const player=t.sound(file,loop,gain*(levels.get(channel)??1),offset)
   const duration=t.durationMs?.[file]
@@ -163,6 +310,7 @@ export function host(t){
   for(const v of voices)if(v.file===file)discard(v)
  }
  function stopAll(){
+  caveIntro=false
   speech=null
   for(const v of voices)discard(v)
   levels.clear()
@@ -189,15 +337,29 @@ export function host(t){
   ctx.fillText(value,x,y+12)
   ctx.restore()
  }
- return {settings,label,paint,clips,fill,streams,volume,stopAll,stop,stopFile,audio,playing,
+ return {gateTick,gateScore,settings,label,paint,clips,fill,streams,volume,stopAll,stop,stopFile,audio,playing,
+  project(file,index,x,y,sx,sy,dx=0){
+   if(!ctx){this.paint(file,index);return}
+   ctx.save()
+   ctx.translate(x+dx,y)
+   ctx.scale(sx,sy)
+   ctx.translate(-x,-y)
+   this.paint(file,index)
+   ctx.restore()
+  },
   foreground(...args){const loop=streams.get('bird_loop');if(loop)loop.pose=args;else this.paint(...args)},
   startFilm(name){film={name,start:clock,frame:-1}},
   // Forest uses SetupPoll(2,20). The scheduler compares integer milliseconds
   // and skips the callback while timeGetTime() <= previous + period.
   time(v){if(v>0&&v<=500)ms=forest?v+1:v},
-  get ms(){return rockFrame?2*ms:(speech?.interval(ms)??ms)},get clock(){return clock},get ended(){return ended},
+  get ms(){return sinkMs||(turnFrame?turnMs:rockFrame?2*ms:(speech?.interval(ms)??ms))},get clock(){return clock},get ended(){return ended},
   get code(){return code},check(name){return key!==-1&&(buttons[name]===key||name===String(key))},
   key(n,physical=false){
+   // DOS reads lateral input after showhugo, for the next simulation step.
+   if(t.classic&&t.game==='lumberjack'&&(n===4||n===6)){
+    riverKey=n
+    return
+   }
    key=n;code=mapping[n]??n+1
    held=physical&&(t.continuousKeys||forest&&(n===8||n===2))
    sampled=false
@@ -238,6 +400,7 @@ export function host(t){
    }
   },
   before(state){
+   gateTick()
    state.fill(0,0,t.game==='stones'?512:400)
    // Dolmen polls both the scan table (43EB50) and named actions (43EC67).
    // Its default scan branch 43EBE6 calls the lift, even for Digit2/8.
@@ -247,10 +410,15 @@ export function host(t){
    observed=false
    now=draws
    speech?.advance(ms)
-   clock+=rockFrame?2*ms:ms
+   clock+=sinkMs||(turnFrame?turnMs:rockFrame?2*ms:ms)
+   sinkMs=0
    rockFrame=false
   },
   after(){
+   if(t.classic?.hopla){
+    t.classic.hopla=false
+    this.audio('wood',-1,'hopla')
+   }
    if(draws!==now)skipPending=0
    // Wild River runs the looping film independently of the mouth poses.
    const roll=streams.get('bird_loop')
@@ -269,6 +437,13 @@ export function host(t){
     if(!held&&(sampled||!ttl)){key=-1;code=0}
    }else if(!held&&ttl&&draws!==now&&!--ttl){key=-1;code=0}
 
+   if(riverKey!==-1){
+    key=riverKey
+    code=mapping[key]??key+1
+    riverKey=-1
+    ttl=1
+    held=false
+   }
    if(t.classic?.flight?.landed&&!ended){
     ended=true
     t.complete?.(true,t.classic.flight.points)

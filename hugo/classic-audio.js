@@ -64,6 +64,22 @@ export const earlyAudio={
   "tstikker": [
    "classic/dolmen/tstikker",
    5907
+  ],
+  "water-dos": [
+   "classic/dolmen/baggrund",
+   3852
+  ],
+  "pumpkinclose": [
+   "classic/dolmen/luk-grin",
+   5695
+  ],
+  "hugo-jump-0": [
+   "classic/dolmen/010-03",
+   781
+  ],
+  "hugo-jump-1": [
+   "classic/dolmen/010-03",
+   781
   ]
  },
  "nimbus": {
@@ -316,6 +332,22 @@ export const earlyAudio={
   "xplo1-lofi": [
    "classic/snowboard/bom",
    2834
+  ],
+  "wind-st-lp": [
+   "classic/snowboard/susen",
+   7555
+  ],
+  "sne-sus2-st-lp": [
+   "classic/snowboard/bag_snow",
+   10000
+  ],
+  "bulder": [
+   "classic/snowboard/snerul",
+   2320
+  ],
+  "bag-normal-st": [
+   "classic/snowboard/sacklyd",
+   1369
   ]
  },
  "parachute": {
@@ -386,6 +418,34 @@ export const earlyAudio={
   "st-scylla": [
    "classic/lumberjack/slaugh",
    3841
+  ],
+  "st-sub-lp": [
+   "classic/lumberjack/bag_nois",
+   1965
+  ],
+  "st-vand3-lp": [
+   "classic/lumberjack/river",
+   3271
+  ],
+  "st-bag-norm": [
+   "classic/lumberjack/treasure",
+   1369
+  ],
+  "plask2": [
+   "classic/lumberjack/splash",
+   2614
+  ],
+  "knock": [
+   "classic/lumberjack/scrnbank",
+   191
+  ],
+  "wood": [
+   "classic/lumberjack/010-03",
+   849
+  ],
+  "st-tubular": [
+   "classic/lumberjack/godown",
+   5936
   ]
  },
  "key": {
@@ -402,6 +462,96 @@ export const earlyAudio={
   "flute": [
    "classic/scuba/bobble",
    739
+  ],
+  "undervand2": [
+   "classic/scuba/mainidle",
+   2528
+  ],
+  "bag_hmmm-st": [
+   "classic/scuba/treasure",
+   1369
+  ],
+  "bank": [
+   "classic/scuba/scrnbank",
+   191
+  ],
+  "zoo-st-lp": [
+   "classic/scuba/kluck",
+   3271
+  ],
+  "noise-st-lp": [
+   "classic/scuba/waterfal",
+   1965
+  ],
+  "indfisk-dos": [
+   "classic/scuba/indfisk",
+   2945
+  ],
+  "burp": [
+   "classic/scuba/indfisk2",
+   883
+  ],
+  "bph!": [
+   "classic/scuba/kluck",
+   3271
+  ]
+ },
+ "balloon": {
+  "fire2-dos": [
+   "classic/balloon/fire2",
+   1790
+  ],
+  "sfx96-dos": [
+   "classic/balloon/sfx96",
+   2562
+  ],
+  "lsd": [
+   "classic/balloon/lsd2",
+   985
+  ],
+  "28_banke": [
+   "classic/balloon/sfx58",
+   210
+  ]
+ },
+ "skate": {
+  "toside": [
+   "classic/skate/06-12",
+   1308
+  ],
+  "wind": [
+   "classic/skate/06-31",
+   3505
+  ],
+  "gold": [
+   "classic/skate/ca-57l",
+   1369
+  ],
+  "intowood": [
+   "classic/skate/06-32",
+   1046
+  ],
+  "finish-forest-dos": [
+   "classic/skate/06-18",
+   4904
+  ],
+  "finish-board-dos": [
+   "classic/skate/06-02",
+   478
+  ]
+ },
+ "icecavern": {
+  "ca-57st": [
+   "classic/icecavern/ca-57l",
+   1369
+  ],
+  "ea-118st": [
+   "classic/icecavern/ea-118l",
+   2501
+  ],
+  "ia-70": [
+   "classic/icecavern/ia-70",
+   5762
   ]
  }
 }

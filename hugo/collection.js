@@ -90,6 +90,14 @@ export async function loadResources(game,preload){
   }
   const files=Object.fromEntries(Object.entries(extra||catalog[game]||{}).map(([k,v])=>[k.toLowerCase(),v]))
   const loops=new Set(entries.filter(r=>r[2]).map(([p])=>p.split('/').pop().slice(0,-4)))
+  if(game==='dolmen'){
+    loops.add('sfx71')
+    loops.add('water-dos')
+  }
+  for(const [name,[path]] of Object.entries(earlyAudio[game]||{})){
+    if(name.endsWith('-dos'))Object.defineProperty(audio,name,{value:path})
+  }
+  if(game==='balloon')loops.add('sfx96-dos')
   return {audio,graphics,balloons,movies,sync,durationMs,files,loops,partsCatalog:catalog}
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
@@ -123,13 +131,13 @@ export async function loadGame(api){
   const galleryVersion=()=>early
   const galleryData=translated?(await import('./gold_gallery.js')).goldGallery(
     {game,ctx,graphics,movies,sync,audio,sound,loops,durationMs,galleryVersion,showArrows:true},
-    await (await fetch('./'+game+'_scenes.json?v=forest-42-1')).json()
+    await (await fetch('./'+game+'_scenes.json?v=classic-tv-2')).json()
   ):null
   const recorded=[]
   if(!translated){
     const {goldGallery}=await import('./gold_gallery.js')
     for(const name of game==='rope'?['ropeintro','ropeoutro']:[game]){
-      const table=await (await fetch('./'+name+'_scenes.json?v='+(name==='witch'?'witch-light-1':'forest-42-1'))).json()
+      const table=await (await fetch('./'+name+'_scenes.json?v=classic-tv-2')).json()
       recorded.push(...goldGallery({game:name,ctx,graphics,movies,sync,audio,sound,loops,durationMs,galleryVersion,showArrows:true},table).cards)
     }
   }
@@ -137,7 +145,7 @@ export async function loadGame(api){
   const variants=new Map()
   if(['applejack','balloon','cliffhanger','icecavern','labyrinth','logbridge','magich','parachute','river','stones','witch'].includes(game)){
     const {goldGallery}=await import('./gold_gallery.js')
-    const table=await (await fetch('./'+game+'_takes.json?v=digits-1')).json()
+    const table=await (await fetch('./'+game+'_takes.json?v=classic-tv-2')).json()
     const cards=galleryData?.cards??recorded
     const resources={game,ctx,graphics,movies,sync,audio,sound,loops,durationMs,galleryVersion,showArrows:true}
     for(const [title,scenes] of Object.entries(table)){
@@ -183,7 +191,7 @@ export async function loadGame(api){
   function movie(name,i=0){movies[name].draw(target,clamp(Math.floor(i),0,movies[name].count-1))}
   function sound(name,loop=false,volume=1,offset=0){
     if(!name)return
-    const group=name==='32!skov1'?'environment':/^\d{3}-/.test(name)?'voice':/ambien|birds|wind|susen|suuus|bagg2|baevsne|sne-sus|vand-lp|st-sub|afgrund|vogels|fugle|brusen|atmos|vand1|vind|water|hulelyd|undervand|kvidr|cikader/.test(name)?'environment':/mus|midi/.test(name)?'music':'effects'
+    const group=name==='32!skov1'?'environment':(/^\d{3}-/.test(name)||early&&game==='lumberjack'&&name==='wood')?'voice':/ambien|birds|wind|susen|suuus|bagg2|baevsne|sne-sus|vand-lp|st-sub|afgrund|vogels|fugle|brusen|atmos|vand1|vind|water|hulelyd|undervand|kvidr|cikader/.test(name)?'environment':/mus|midi/.test(name)?'music':'effects'
     if(!audio[name])throw Error('Audio: '+name)
     return play((early&&effects[name]?.[0])||audio[name],loop,volume,group,offset)
   }
@@ -443,9 +451,9 @@ export async function loadGame(api){
     early=value
     if(balloons)Object.assign(graphics,early?balloons.classic:balloons.late)
     for(const [id,[,duration]] of Object.entries(effects))durationMs[id]=early?duration:normalDurations[id]
-    if(fixedTakes){
+    if(fixedTakes||game==='scuba'){
       for(const card of action.cards){
-        if(!variants.has(card[0])&&!descent?.scenes.has(card[0]))continue
+        if(card[0]!=='Водопад'&&!variants.has(card[0])&&!descent?.scenes.has(card[0]))continue
         const button=$('cards').querySelector('[data-scene-index="'+action.cards.indexOf(card)+'"]')
         button?.replaceWith(makeCard(card))
       }
@@ -511,6 +519,7 @@ export async function loadGame(api){
       }
       const paths=[...new Set(Object.values(effects).map(([path])=>path))]
       if(descent)paths.push(audio['32!skov1'],audio['36-klik'],audio['43-skarm'],audio['44-skam2'])
+      if(game==='balloon')paths.push(audio.fanfare,audio.sfx57)
       if(game==='logbridge')paths.push(audio.frog,audio.owl)
       if(game==='sledge')paths.push(audio['30_adah'])
       for(let i=0;i<paths.length;i+=6)await Promise.all(paths.slice(i,i+6).map(path=>api.preload(path)))
